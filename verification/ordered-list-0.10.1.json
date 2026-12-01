@@ -1,7 +1,7 @@
 {
   "version": "0.10.1",
   "date": "2026-12-02",
-  "status": "tested-document-review-pending",
+  "status": "tested-ready-for-publication",
   "discoveredAfterPublishing": "0.10.0",
   "rootCause": "Intl.Segmenter가 번호 목록의 마침표 뒤에서 문장을 나눴다. 번호만 받은 검토는 이를 중복으로 판정했고 원본 수치 보존 검사는 번호 삭제를 차단했다.",
   "observed": "인수인계의 목록 번호 다섯 개에 pass와 necessity:redundant가 함께 왔다. 패키지는 모순된 승인을 거절했다. 이어진 번호 삭제 후보도 수치 보존 검사에서 거절했다. 잘못된 후보는 소비하지 않았다.",
@@ -122,6 +122,17 @@
     "upgradeRollback": {
       "previous": "0.10.0 public GitHub tarball",
       "result": "PASS"
+    },
+    "publicCI": {
+      "run": 46698561184,
+      "source": "fef2ecc5e8720ea84f37f0f664ddc1696fa63d54",
+      "url": "https://github.com/gelb2/writing-authoring/actions/runs/46698561184",
+      "linux20": "PASS",
+      "linux22": "PASS",
+      "windows20": "PASS",
+      "windows22": "PASS",
+      "macOS20intel": "PASS",
+      "macOS22intel": "PASS"
     }
   },
   "replay": {
@@ -133,7 +144,291 @@
     "scope": "번호 목록이 없는 두 기존 사례의 요청·결과가 일치했다. 새 모델 품질 시험으로 계산하지 않는다."
   },
   "pending": [
-    "변경 문서의 게시된 패키지 검토",
-    "최종 공개 CI와 새 버전 게시·재설치"
-  ]
+    "최종 소스 CI·새 버전 게시·재설치",
+    "게시 이후 인수인계 갱신"
+  ],
+  "checkpointCompatibility": {
+    "old": "0.10.0",
+    "new": "0.10.1",
+    "oldNumberedListCheckpointRejected": true,
+    "newReviews": 0,
+    "newConsumes": 0,
+    "mode": "protocol fixture; not a model quality test"
+  },
+  "observedModelErrors": [
+    {
+      "document": "README.md",
+      "package": "published 0.10.0",
+      "error": "Passing sentence referred only to rules marked not_applicable; runtime rejected the response.",
+      "recovery": "Reused the exact valid first review and retried only the invalid second review."
+    }
+  ],
+  "sourceCIStatus": "PASS for fef2ecc5e8720ea84f37f0f664ddc1696fa63d54",
+  "liveModel": {
+    "version": "0.10.1",
+    "mode": "live",
+    "status": "delivered",
+    "elapsedMs": 249354,
+    "writes": 1,
+    "seededWrites": 1,
+    "reviews": 2,
+    "consumes": 1,
+    "modelCalls": 2,
+    "usage": {
+      "input_tokens": 84795,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 13459,
+      "reasoning_output_tokens": 151
+    },
+    "finalHash": "5ea84a8e7ebb3021e1f84ef9f525be1f2d89cba963baa670451f747711cb2b85",
+    "units": [
+      [
+        {
+          "id": "U001",
+          "slot": "body",
+          "start": 0,
+          "end": 18,
+          "text": "1. 담당자가 설정을 처리합니다.",
+          "allowsStructure": false
+        },
+        {
+          "id": "U002",
+          "slot": "body",
+          "start": 19,
+          "end": 40,
+          "text": "2. 사용자가 본인 확인을 진행합니다.",
+          "allowsStructure": false
+        },
+        {
+          "id": "U003",
+          "slot": "body",
+          "start": 41,
+          "end": 65,
+          "text": "3. 추가 비용은 아직 확인되지 않았습니다.",
+          "allowsStructure": false
+        }
+      ],
+      [
+        {
+          "id": "U001",
+          "slot": "body",
+          "start": 0,
+          "end": 18,
+          "text": "1. 담당자가 설정을 처리합니다.",
+          "allowsStructure": false
+        },
+        {
+          "id": "U002",
+          "slot": "body",
+          "start": 19,
+          "end": 40,
+          "text": "2. 사용자가 본인 확인을 진행합니다.",
+          "allowsStructure": false
+        },
+        {
+          "id": "U003",
+          "slot": "body",
+          "start": 41,
+          "end": 65,
+          "text": "3. 추가 비용은 아직 확인되지 않았습니다.",
+          "allowsStructure": false
+        }
+      ]
+    ],
+    "model": "gpt-6-sol",
+    "reviewModuleSHA256": "bdc026cc69598d8db82dacbc8e32a5bd97c1183cc6a383a6ecac5934a1a3d354",
+    "scope": "승인된 원문을 첫 작성 응답으로 주입하고 실제 모델 검토 두 번을 실행했다. 새 작성 모델 호출은 없다. 번호·순서·본문이 그대로 소비됐으며 세 문장은 구조 예외를 쓰지 않았다.",
+    "exactReplay": {
+      "replayedModelCalls": 2,
+      "newModelCalls": 0,
+      "status": "delivered"
+    },
+    "finalText": "verification/examples/numbered-guide-0.10.1.txt"
+  },
+  "reviewScheduling": {
+    "cancelledInFlightReview": 1,
+    "reason": "독립된 문서 검토를 병행하도록 작업을 나눴다. 유효한 첫 검토는 정확한 요청에서 재사용하고 중단한 두 번째 검토는 새로 실행했다. 중단한 결과는 승인으로 세지 않는다."
+  },
+  "documentReview": {
+    "packageVersion": "0.10.0",
+    "state": "all 5 canonical documents approved, manually compared and applied",
+    "receipts": [
+      {
+        "file": "README.md",
+        "packageVersion": "0.10.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-27"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 16,
+        "changed": false,
+        "sourceHash": "c4aa77473238306407e91f98949499783485fbf3993f37cd86994d2710310605",
+        "resultHash": "c4aa77473238306407e91f98949499783485fbf3993f37cd86994d2710310605"
+      },
+      {
+        "file": "packages/writing-authoring/CHANGELOG.md",
+        "packageVersion": "0.10.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25",
+              "part-27",
+              "part-29",
+              "part-31",
+              "part-33",
+              "part-35"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 19,
+        "changed": false,
+        "sourceHash": "919c70c2c6d5111b586a84d21d3f64500b17b0f718811e669eca9311c1d90ed2",
+        "resultHash": "919c70c2c6d5111b586a84d21d3f64500b17b0f718811e669eca9311c1d90ed2"
+      },
+      {
+        "file": "packages/writing-authoring/LIFECYCLE.md",
+        "packageVersion": "0.10.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25",
+              "part-27",
+              "part-29",
+              "part-31"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 17,
+        "changed": false,
+        "sourceHash": "b9c6a684b2ba4816c9770ad8a7488cf2875344287c9265f5c7db7f85afa625c7",
+        "resultHash": "b9c6a684b2ba4816c9770ad8a7488cf2875344287c9265f5c7db7f85afa625c7"
+      },
+      {
+        "file": "packages/writing-authoring/README.md",
+        "packageVersion": "0.10.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 13,
+        "changed": false,
+        "sourceHash": "746d8134f3420923586445ddb82b687cb419409e69351a95ebeb56cf00c52e90",
+        "resultHash": "746d8134f3420923586445ddb82b687cb419409e69351a95ebeb56cf00c52e90"
+      },
+      {
+        "file": "packages/writing-authoring/docs/INSTALLATION.md",
+        "packageVersion": "0.10.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-21",
+              "part-23",
+              "part-27",
+              "part-29",
+              "part-31",
+              "part-33"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 19,
+        "changed": false,
+        "sourceHash": "37a6bf77ef076eb062b04cae69a1e35208e3eb93c7999e74a8da237c15db2c7a",
+        "resultHash": "37a6bf77ef076eb062b04cae69a1e35208e3eb93c7999e74a8da237c15db2c7a"
+      }
+    ],
+    "reviewsPerGroup": 2,
+    "changedByReviewer": false
+  },
+  "packagedChanges": [
+    ".claude-plugin/plugin.json",
+    ".codex-plugin/plugin.json",
+    "CHANGELOG.md",
+    "LIFECYCLE.md",
+    "README.md",
+    "docs/INSTALLATION.md",
+    "package.json",
+    "skills/write-with-voice/scripts/authoring/review.mjs"
+  ],
+  "publicAPITypesChanged": false
 }

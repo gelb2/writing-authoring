@@ -91,5 +91,16 @@
     "Codex·Claude 데스크톱 앱 설치·자동 스킬 선택",
     "100장 실제 모델 윤문 품질",
     "반복 품질·비용 비교"
-  ]
+  ],
+  "postPublicationDocuments": {
+    "packageVersion": "0.10.0",
+    "state": "approved-and-applied",
+    "files": [
+      "docs/maintainers/HANDOVER.md",
+      "TODO.md",
+      "docs/maintainers/OPERATIONS.md"
+    ],
+    "changedByReviewer": false
+  },
+  "followup": "verification/ordered-list-0.10.1.json"
 }

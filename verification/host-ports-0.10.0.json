@@ -1,6 +1,6 @@
 {
   "version": "0.10.0",
-  "status": "published-postrelease-document-review-pending",
+  "status": "published-verified",
   "date": "2026-12-02",
   "reference": {
     "source": "사용자가 지정한 참조 패키지의 ADR-001, 코어 포트, 어댑터와 AST 의존 검사",
@@ -86,9 +86,7 @@
     ],
     "scope": "최종 tarball, GitHub 재다운로드, npm 레지스트리 설치본에서 실제 요청·응답과 최종 결과를 대조했다. 새 모델 품질 측정으로 계산하지 않는다."
   },
-  "pending": [
-    "게시 이후 인수인계·TODO·운영 문서 검토"
-  ],
+  "pending": [],
   "knownUnchanged": [
     "100장 실제 모델 품질",
     "데스크톱 앱 설치·자동 스킬 선택",
@@ -706,5 +704,19 @@
     "finalText": "verification/examples/lolita-review-0.10.0.txt",
     "scope": "실제 모델 실행은 원본 유지 문장 추가 전 설치본이다. 이 fixture는 그 옵션을 쓰지 않는다. 최종 설치본에서 모든 요청·결과의 정확한 재생 일치를 확인했다."
   },
-  "publication": "verification/release-0.10.0.json"
+  "publication": "verification/release-0.10.0.json",
+  "postPublicationDocumentReview": {
+    "packageVersion": "0.10.0",
+    "state": "approved-and-manually-compared",
+    "files": [
+      "docs/maintainers/HANDOVER.md",
+      "TODO.md",
+      "docs/maintainers/OPERATIONS.md"
+    ],
+    "reviewsPerGroup": 2,
+    "sourceChanged": false,
+    "handoverGroups": 2,
+    "handoverFirstGroupAttempts": 3,
+    "observed": "목록 번호의 의미 판정 때문에 번호 삭제 후보가 발생했으나 수치 보존 검사에서 거부됐다. 최종 승인 원고는 원본과 같다. 0.10.1에서 번호 분할을 수정한다."
+  }
 }

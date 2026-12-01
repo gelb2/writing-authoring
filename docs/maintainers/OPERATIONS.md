@@ -37,7 +37,7 @@ node scripts/verify-document-model.mjs
 
 ### 작성·검토 근거 재현
 
-0.9.0 설치본을 `WRITING_INSTALLED_ROOT`로 지정한다. 새 실행 폴더를 사용하며 모델 호출 기록은 `.local/`에만 저장한다.
+검사할 배포 설치본을 `WRITING_INSTALLED_ROOT`로 지정하고 실행 기록에 대상 버전을 남긴다. 새 실행 폴더를 사용하며 모델 호출 기록은 `.local/`에만 저장한다.
 
 ```sh
 node scripts/measure-authoring.mjs verification/fixtures/lolita-review-0.9.0.json .local/lolita-new
