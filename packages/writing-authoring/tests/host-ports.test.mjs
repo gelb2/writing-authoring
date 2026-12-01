@@ -30,8 +30,8 @@ for(const inspect of [()=>({accepted:true,issues:[]}),()=>({issues:['']}),()=>nu
 test('document check port revises before review and reruns on checkpoint resume',async()=>{
  let writes=0,checks=0,reviews=0,consumes=0;let allow=true
  const store=new Map()
- const config={prepare,hash:s=>s,write:r=>{writes++;if(writes===2)assert.match(r.input.revision.issues[0],/host-count/);return written({'part-0':writes===1?'120':'12'})},review:r=>{reviews++;return pass(r)},checks:[{id:'host-count',inspect:r=>{checks++;return {issues:allow&&r.candidate['part-0']==='12'?[]:['수치 변경']}}}],consume:()=>consumes++,checkpoint:{load:k=>store.get(k),save:(k,v)=>store.set(k,v)},cacheKey:'host-policy-v1'}
- const run=createDocumentWorkflow(config),request={task:'수치를 보존한다.',text:'12'}
+ const config={prepare,hash:s=>s,write:r=>{writes++;if(writes===2)assert.match(r.input.revision.issues[0],/host-count/);return written({'part-0':writes===1?'검토 전':'승인 원문'})},review:r=>{reviews++;return pass(r)},checks:[{id:'host-count',inspect:r=>{checks++;return {issues:allow&&r.candidate['part-0']==='승인 원문'?[]:['수치 변경']}}}],consume:()=>consumes++,checkpoint:{load:k=>store.get(k),save:(k,v)=>store.set(k,v)},cacheKey:'host-policy-v1'}
+ const run=createDocumentWorkflow(config),request={task:'승인 문구를 적용한다.',text:'원문'}
  assert.equal((await run(request)).status,'delivered');assert.equal(writes,2);assert.equal(reviews,2);assert.equal(consumes,1)
  allow=false
  assert.equal((await run(request)).status,'blocked');assert.equal(writes,2);assert.equal(consumes,1);assert.equal(checks,3)

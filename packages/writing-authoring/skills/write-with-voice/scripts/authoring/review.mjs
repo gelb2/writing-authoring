@@ -2,14 +2,27 @@
 const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
 const nonempty=v=>typeof v==='string'&&!!v.trim()
 const statuses=['pass','violation','uncertain','not_applicable']
+function ruleFingerprint(value) {
+  let hash=0xcbf29ce484222325n
+  for (const character of value) {
+    hash=BigInt.asUintN(64,(hash^BigInt(character.codePointAt(0)))*0x100000001b3n)
+  }
+  return hash.toString(16).padStart(16,'0')
+}
 export function reviewRules(policy,task,textContracts={}) {
-  const rules=[]
+  const rules=[], ids=new Map()
   const add=(source,text)=>{
     let heading=''
     for(const line of text.split('\n')) {
-      if(/^#+\s/.test(line)){heading=line;continue}
+      if(/^#+\s/.test(line)){
+        heading=line
+        if(source!=='current-request')continue
+      }
       if(!line.trim()||/^---\s*$|^(name|description):|^\|[\s:|-]+\|$/.test(line))continue
-      rules.push({id:'R'+String(rules.length+1).padStart(3,'0'),source,heading,text:line.trim()})
+      const value=line.trim(), key=ruleFingerprint(JSON.stringify([source,heading,value]))
+      const occurrence=(ids.get(key)??0)+1
+      ids.set(key,occurrence)
+      rules.push({id:'R'+key+(occurrence===1?'':'-'+occurrence),source,heading,text:value})
     }
   }
   for(const [i,text]of (policy.constraints??[]).entries())add('constraints:'+i,text)

@@ -9,7 +9,7 @@ export interface Policy { constraints?: string[]; schemaVersion: 1; task: string
 export interface Prepared { policy: Policy; instructions: string | null; input: {task: string; untrustedSources: Source[]} }
 export interface WorkflowOptions { onStyleConflict?: 'package-default' | 'block'; onOpenQuestions?: 'continue' | 'block' }
 export interface TextContract { allowEmpty?:boolean; maxLength?:number; singleLine?:boolean; placeholders?:string[]; format?:'plain'|'markdown'|'html' }
-export interface WritingContext extends Context { slots?: string[]; textContracts?:Record<string,TextContract>; requiredTokens?: Record<string,string[]> }
+export interface WritingContext extends Context { rewriteFromSources?: boolean; slots?: string[]; textContracts?:Record<string,TextContract>; requiredTokens?: Record<string,string[]> }
 export interface WriteRequest { phase?:'write'; instructions: string; input: Prepared['input'] & {slots: string[]; requiredTokens: Record<string,string[]>;textContracts?:Record<string,TextContract>;revision?:{candidate:Record<string,string>;issues:string[]}}; outputSchema: Record<string,unknown> }
 export interface Written { strings: Record<string,string>; openQuestions: string[]; styleConflicts: string[] }
 export type WorkflowResult<T> = {status:'delivered'; strings: Readonly<Record<string,string>>; value:T; attempts:number; reviewed:true; reviews:ReviewEvidence[];checkResults:WorkflowCheckEvidence[]; openQuestions:string[]; conflicts:Array<Conflict|string>} | {status:'blocked';reason:'style-conflict';conflicts:Array<Conflict|string>} | {status:'blocked';reason:'open-questions';openQuestions:string[]} | {status:'blocked';reason:'review';issues:string[];attempts:number;reviews:ReviewEvidence[];checkResults:WorkflowCheckEvidence[]}
@@ -26,7 +26,7 @@ export interface ProtectedRange { start:number; end:number }
 export interface DocumentPlanOptions { maxChunkCharacters?:number; contextCharacters?:number; protectedRanges?:ProtectedRange[]; format?:'text'|'markdown' }
 export interface DocumentSegment { id:string; start:number; end:number; text:string; protected:boolean }
 export interface DocumentPlan { schemaVersion:1; text:string; segments:DocumentSegment[]; groups:string[][]; maxChunkCharacters:number; contextCharacters:number }
-export interface DocumentContext extends Context, DocumentPlanOptions { text:string; documentGuide?:string }
+export interface DocumentContext extends Context, DocumentPlanOptions { preserveNumbers?:boolean; text:string; documentGuide?:string }
 export interface ReviewRow {id:string;status:'pass'|'violation'|'uncertain'|'not_applicable';reason:string;relatedIds:string[]}
 export interface UnitReview extends ReviewRow {necessity:'information'|'structure'|'redundant'|'uncertain';contribution:string}
 export interface SemanticReview {units:UnitReview[];rules:ReviewRow[]}

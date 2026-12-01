@@ -26,6 +26,8 @@ function check(){
   for(const match of text.matchAll(/writing-authoring-kit@(\d+\.\d+\.\d+(?:-[a-z0-9.]+)?)/g))assert.equal(match[1],v,'Installation version mismatch: '+path.relative(root,file))
  }
  assert.ok(fs.readFileSync(path.join(pkg,'LIFECYCLE.md'),'utf8').includes(`## ${v}`))
+ const clean=file=>{const target=path.join(pkg,file);if(!fs.existsSync(target))return;if(fs.statSync(target).isDirectory()){for(const entry of fs.readdirSync(target))clean(path.join(file,entry));return}assert.ok(!/^(?:<<<<<<< |=======$|>>>>>>> )/m.test(fs.readFileSync(target,'utf8')),'Unresolved merge marker: '+file)}
+ for(const file of p.files??[])clean(file)
  assert.equal(p.private,false,'Public release must not be private');assert.equal(p.publishConfig?.access,'public');assert.equal(p.publishConfig?.registry,'https://registry.npmjs.org/');assert.ok(p.repository?.url?.startsWith('git+https://github.com/'));assert.equal(p.license,'MIT');assert.ok(fs.readFileSync(path.join(pkg,'LICENSE'),'utf8').startsWith('MIT License'))
  for(const key of ['dependencies','optionalDependencies','peerDependencies'])assert.equal(Object.keys(p[key]||{}).length,0)
  for(const hook of ['preinstall','install','postinstall','prepare'])assert.equal(p.scripts?.[hook],undefined)

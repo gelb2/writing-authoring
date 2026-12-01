@@ -26,6 +26,8 @@ const result = await editDocument({
 
 예제의 모델 호출·저장 함수와 `manuscript`, `quoteStart`, `quoteEnd`는 호출하는 프로그램에서 제공합니다. 범위는 JavaScript 문자열의 인덱스로 지정하며 `end`는 포함하지 않습니다. 보호할 범위가 없으면 `protectedRanges`를 생략합니다.
 
+장문 실행기는 원문을 기준으로 작성·검토 요청 크기를 미리 계산해 필요하면 조각을 줄입니다. 편집·번역에서 원문의 숫자와 직접 인용을 보존합니다. 숫자를 고치라는 사용자 지시가 있을 때만 `preserveNumbers: false`를 전달합니다. Markdown 인용 줄은 원문 그대로 둡니다.
+
 ## 분할과 재결합
 
 페이지 수는 글꼴과 여백에 따라 달라집니다. 분할 기준은 `maxChunkCharacters`이며 JavaScript 문자열 길이로 계산합니다. 기본값은 8,000입니다. 문단과 줄 경계를 우선하고, 긴 문단은 공백이나 문자열 경계에서 나눕니다. 이모지의 서로게이트 쌍은 나누지 않습니다.

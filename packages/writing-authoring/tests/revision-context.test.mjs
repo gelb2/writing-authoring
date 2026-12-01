@@ -5,19 +5,20 @@ import {createAuthoringWorkflow} from '../skills/write-with-voice/scripts/core.m
 
 test('each revision receives only its preceding draft and findings, isolated from callbacks',async()=>{
  const candidates=['첫 초안','두 번째 초안','최종 원고'],reasons=['첫 지적','둘째 지적']
- let writes=0,reviews=0,consumes=0
+ let writes=0,reviews=0,consumes=0,firstRule
  const context={task:'제공 자료로 원고를 작성한다.',sources:[{id:'source',text:'보존할 사실'}]}
  const original=structuredClone(context)
  const run=createAuthoringWorkflow({maxRevisions:2,write:r=>{
   if(writes===0)assert.equal(r.input.revision,undefined)
   else{
-   assert.deepEqual(r.input.revision,{candidate:{body:candidates[writes-1]},issues:[`U001 [R001]: ${reasons[writes-1]}`]})
+   assert.deepEqual(r.input.revision,{candidate:{body:candidates[writes-1]},issues:[`U001 [${firstRule}]: ${reasons[writes-1]}`]})
    r.input.revision.candidate.body='콜백이 바꾼 값'
    r.input.revision.issues.push('외부 변경')
   }
   assert.deepEqual(r.input.untrustedSources,context.sources)
   return {strings:{body:candidates[writes++]},styleConflicts:[],openQuestions:[]}
  },review:r=>{
+  firstRule=r.input.rules[0].id
   assert.equal(r.input.revision,undefined)
   assert.equal(r.input.task,context.task)
   assert.deepEqual(r.input.candidate,{body:candidates[Math.min(reviews,2)]})

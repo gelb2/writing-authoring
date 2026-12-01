@@ -19,7 +19,7 @@ export function markdownProtectedRanges(text) {
     if(fence) {
       if(closesFence(line, fence)) {ranges.push({start,end:offset+line.length});fence=null}
     } else if(marker) {fence=marker;start=offset}
-    else if(/^#{1,6}\s/.test(line)) ranges.push({start:offset,end:offset+line.length})
+    else if(/^#{1,6}\s|^ {0,3}>/.test(line)) ranges.push({start:offset,end:offset+line.length})
     offset+=line.length
   }
   if(fence) ranges.push({start,end:text.length})
@@ -68,6 +68,15 @@ export function assembleDocument(plan, strings) {
   if(!plain(strings)||Object.keys(strings).length!==editable.length||editable.some(s=>!Object.hasOwn(strings,s.id)||typeof strings[s.id]!=='string')) throw new Error('Document parts missing or unexpected')
   return plan.segments.map(s=>s.protected?s.text:strings[s.id]).join('')
 }
+function sourceLiteralIssues(parts, result, preserveNumbers) {
+  const numbers=value=>value.match(/[+−-]?\p{Nd}+(?:[.,:/-]\p{Nd}+)*/gu)??[]
+  const quotes=value=>value.match(/“[^”\n]*”|‘[^’\n]*’/gu)??[]
+  const same=(left,right)=>JSON.stringify(left.sort())===JSON.stringify(right.sort())
+  return parts.flatMap(({id,text})=>[
+    ...(preserveNumbers&&!same(numbers(text),numbers(result[id]))?[id+': source numbers changed']:[]),
+    ...(!same(quotes(text),quotes(result[id]))?[id+': direct quotations changed']:[])
+  ])
+}
 function preserveSpacing(source, result) {
   const leading=source.match(/^\s*/)[0],trailing=source.match(/\s*$/)[0]
   return leading+result.trim()+trailing
@@ -81,28 +90,71 @@ export function createDocumentWorkflow({prepare,write,review,consume,checks,hash
   return async function authorDocument(context) {
     const request=structuredClone(context)
     if(!['edit','translate'].includes(request.intent??'edit'))throw new Error('Document workflow supports edit and translate; supply a manuscript or section drafts')
-    const {text,documentGuide='',maxChunkCharacters,contextCharacters,protectedRanges,format,...base}=request
+    const {text,documentGuide='',maxChunkCharacters,contextCharacters,protectedRanges,format,preserveNumbers=true,...base}=request
     if(typeof documentGuide!=='string')throw new TypeError('Invalid documentGuide')
-    const plan=planDocument(text,{maxChunkCharacters,contextCharacters,protectedRanges,format})
+    if(typeof preserveNumbers!=='boolean')throw new TypeError('Invalid preserveNumbers')
     const prepared=structuredClone(await prepare(structuredClone({...base,intent:request.intent??'edit',conflictPolicy:settings.onStyleConflict})))
     if(!prepared.policy.ready)return {status:'blocked',reason:'style-conflict',conflicts:prepared.policy.conflicts}
-    // Bind caches to source, instructions, settings, model identity and exact document plan.
-    const binding=hash(JSON.stringify({request,policy:prepared,options:settings,cacheKey,maxRevisions,maxRequestCharacters,protocol:4,checks:inspections.map(check=>check.id)}))
     if((base.sources??[]).some(s=>s.id==='document-adjacent-context'||/^part-\d+$/.test(s.id)))throw new Error('Reserved document source ID')
     const frozenPrepare=context=>({...structuredClone(prepared),input:{task:context.task,untrustedSources:structuredClone(context.sources??[])}})
+    const rules=reviewRules(prepared.policy,base.task+'\n'+documentGuide)
+
+    function groupContext(parts, before, after, previous, issues) {
+      const slots=parts.map(part=>part.id)
+      const requiredTokens=Object.fromEntries(parts.map(s=>[s.id,format==='markdown'?[...s.text.matchAll(/`+[^`\n]+`+|\]\([^\n)]*\)/g)].map(m=>m[0]):[]]))
+      return {...base,intent:request.intent??'edit',
+        task:`${base.task}\n문서 일부를 편집한다. 각 슬롯은 같은 ID의 원문 부분에만 대응한다. 순서와 문단 경계를 보존하고 다른 슬롯이나 문맥을 복사하지 않는다. 원고의 인용·조건·참조·코드를 보존하고 요약하지 않는다. ${preserveNumbers?'숫자를 보존한다.':'숫자를 사용자 요청의 범위에서만 변경한다.'} 실제 API 동작과 설치 조건을 유지하고 각 조각에 도입·결론을 새로 붙이지 않는다.\n문서 공통 지침: ${documentGuide}\n재검토 지적: ${JSON.stringify(issues)}`,
+        sources:[...(base.sources??[]),...parts.map(p=>({id:p.id,text:p.text})),{id:'document-adjacent-context',text:JSON.stringify({before,after,previousEditedTail:previous})}],
+        slots,requiredTokens}
+    }
+    function edges(parts, plan) {
+      return [
+        text.slice(boundary(text,Math.max(0,parts[0].start-plan.contextCharacters)),parts[0].start),
+        text.slice(parts.at(-1).end,boundary(text,Math.min(text.length,parts.at(-1).end+plan.contextCharacters)))
+      ]
+    }
+    function reviewRequestFor(writeRequest,candidate,pass,group,totalGroups) {
+      return makeReviewRequest({instructions:writeRequest.instructions,input:{...writeRequest.input,task:base.task},candidate,rules,pass,strings:structuredClone(candidate),documentGuide,group,totalGroups})
+    }
+    async function fits(plan) {
+      const byId=new Map(plan.segments.map(part=>[part.id,part]))
+      let tail=''
+      for(let index=0;index<plan.groups.length;index++) {
+        const parts=plan.groups[index].map(id=>byId.get(id))
+        const strings=Object.fromEntries(parts.map(part=>[part.id,part.text]))
+        let draft
+        const preview=await createAuthoringWorkflow({prepare:frozenPrepare,options:settings,write:input=>{
+          draft={...input,phase:'write'}
+          return {strings,openQuestions:[],styleConflicts:[]}
+        },consume:s=>s})(groupContext(parts,...edges(parts,plan),tail,[]))
+        if(preview.status!=='delivered')throw new Error('Document request preflight failed')
+        const reviewRequest=reviewRequestFor(draft,strings,1,index,plan.groups.length)
+        if(JSON.stringify(draft).length>maxRequestCharacters||JSON.stringify(reviewRequest).length>maxRequestCharacters)return false
+        const joined=parts.map(part=>part.text).join('')
+        tail=joined.slice(boundary(joined,Math.max(0,joined.length-plan.contextCharacters)))
+      }
+      return true
+    }
+    let limit=maxChunkCharacters??8000
+    let plan=planDocument(text,{maxChunkCharacters:limit,contextCharacters,protectedRanges,format})
+    while(!await fits(plan)) {
+      if(limit===2)throw new Error('Document preflight exceeds maxRequestCharacters; reduce context or reference size')
+      limit=Math.max(2,Math.floor(limit/2))
+      plan=planDocument(text,{maxChunkCharacters:limit,contextCharacters,protectedRanges,format})
+    }
+    // Bind caches to source, instructions, settings, model identity and exact document plan.
+    const binding=hash(JSON.stringify({request,policy:prepared,options:settings,cacheKey,maxRevisions,maxRequestCharacters,planLimit:limit,protocol:5,checks:inspections.map(check=>check.id)}))
     const strings={},receipts=[],notices=[],checkResults=[];let previous=''
     const segmentMap=new Map(plan.segments.map(s=>[s.id,s]))
     for(let index=0;index<plan.groups.length;index++) {
       const ids=plan.groups[index],parts=ids.map(id=>segmentMap.get(id)),key=hash(`${binding}:${index}`)
-      const before=text.slice(boundary(text,Math.max(0,parts[0].start-plan.contextCharacters)),parts[0].start)
-      const after=text.slice(parts.at(-1).end,boundary(text,Math.min(text.length,parts.at(-1).end+plan.contextCharacters)))
-      const tokens=Object.fromEntries(parts.map(s=>[s.id,format==='markdown'?[...s.text.matchAll(/`+[^`\n]+`+|\]\([^\n)]*\)/g)].map(m=>m[0]):[]]))
+      const [before,after]=edges(parts,plan)
+      const tokens=groupContext(parts,before,after,previous,[]).requiredTokens
       const validStrings=value=>plain(value)&&Object.keys(value).length===ids.length&&ids.every(id=>Object.hasOwn(value,id)&&typeof value[id]==='string'&&tokens[id].every(t=>value[id].includes(t)))
       const cached=checkpoint?structuredClone(await checkpoint.load(key)):null
       let accepted,metadata,evidence=[],attempts=0
       if(cached!=null) {
-        if(!plain(cached)||!plain(cached.metadata)||!Array.isArray(cached.metadata.openQuestions)||cached.metadata.openQuestions.some(q=>typeof q!=='string')||!Array.isArray(cached.metadata.conflicts)||cached.key!==key||!validStrings(cached.strings)||!Array.isArray(cached.reviews)||cached.reviews.length!==2||cached.digest!==hash(JSON.stringify(cached.strings)))throw new Error('Invalid document checkpoint')
-        const rules=reviewRules(prepared.policy,base.task+'\n'+documentGuide)
+        if(!plain(cached)||!plain(cached.metadata)||!Array.isArray(cached.metadata.openQuestions)||cached.metadata.openQuestions.some(q=>typeof q!=='string')||!Array.isArray(cached.metadata.conflicts)||cached.key!==key||!validStrings(cached.strings)||sourceLiteralIssues(parts,cached.strings,preserveNumbers).length||!Array.isArray(cached.reviews)||cached.reviews.length!==2||cached.digest!==hash(JSON.stringify(cached.strings)))throw new Error('Invalid document checkpoint')
         for(let pass=1;pass<=2;pass++) {
           const check=makeReviewRequest({instructions:'',input:{},candidate:cached.strings,rules,pass})
           if(reviewIssues(check,cached.reviews[pass-1]).length)throw new Error('Invalid document checkpoint review')
@@ -122,23 +174,23 @@ export function createDocumentWorkflow({prepare,write,review,consume,checks,hash
             if(JSON.stringify(r).length>maxRequestCharacters)throw new Error('Document request exceeds maxRequestCharacters; reduce chunk, context or reference size')
             writeRequest=structuredClone(r);return write(r)
           },consume:result=>result})
-          const result=await run({...base,intent:request.intent??'edit',task:`${base.task}\n문서 일부를 편집한다. 각 슬롯은 같은 ID의 원문 부분에만 대응한다. 순서와 문단 경계를 보존하고 다른 슬롯이나 문맥을 복사하지 않는다. 원고의 사실·조건·참조·코드·숫자를 보존하며 요약하지 않는다. 불필요한 부정 설명과 대조를 제거하되 실제 API 동작과 설치 조건은 유지한다. 각 조각에 도입·결론을 새로 붙이지 않는다.\n문서 공통 지침: ${documentGuide}\n재검토 지적: ${JSON.stringify(issues)}`,
-            sources:[...(base.sources??[]),...parts.map(p=>({id:p.id,text:p.text})),{id:'document-adjacent-context',text:JSON.stringify({before,after,previousEditedTail:previous})}],slots:ids,requiredTokens:tokens})
+          const result=await run(groupContext(parts,before,after,previous,issues))
           if(result.status!=='delivered')return {...result,completedGroups:receipts.length,totalGroups:plan.groups.length,checkResults}
           const revision=Object.fromEntries(parts.map(p=>[p.id,preserveSpacing(p.text,result.strings[p.id])]))
           previousCandidate=structuredClone(revision)
-          const checked=await inspectCandidate(inspections,{...request,group:index,totalGroups:plan.groups.length},revision,attempts)
-          checkResults.push({group:index,attempt:attempts,checks:checked.evidence})
-          if(checked.issues.length){
+          evidence=[];issues=sourceLiteralIssues(parts,revision,preserveNumbers)
+          if(!issues.length){
+            const checked=await inspectCandidate(inspections,{...request,group:index,totalGroups:plan.groups.length},revision,attempts)
             issues=checked.issues
-            if(attempts>maxRevisions)return {status:'blocked',reason:'review',issues,group:index,completedGroups:receipts.length,totalGroups:plan.groups.length,checkResults}
-            continue
+            checkResults.push({group:index,attempt:attempts,checks:checked.evidence})
           }
-          const rules=reviewRules(prepared.policy,base.task+'\n'+documentGuide)
-          evidence=[];issues=[]
-          for(let pass=1;pass<=2;pass++) {
-            const reviewRequest=makeReviewRequest({instructions:writeRequest.instructions,input:{...writeRequest.input,task:base.task},candidate:revision,rules,pass,strings:structuredClone(revision),documentGuide,group:index,totalGroups:plan.groups.length})
-            if(JSON.stringify(reviewRequest).length>maxRequestCharacters)throw new Error('Document review exceeds maxRequestCharacters')
+          for(let pass=1;pass<=2&&!issues.length;pass++) {
+            const reviewRequest=reviewRequestFor(writeRequest,revision,pass,index,plan.groups.length)
+            if(JSON.stringify(reviewRequest).length>maxRequestCharacters){
+              issues=['Document review exceeds maxRequestCharacters; shorten the candidate without omitting source information']
+              previousCandidate=undefined
+              break
+            }
             const verdict=await review(structuredClone(reviewRequest))
             issues=reviewIssues(reviewRequest,verdict)
             evidence.push(structuredClone(verdict))

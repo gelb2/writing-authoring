@@ -26,7 +26,7 @@ WRITING_PREVIOUS_TARBALL=.local/previous/writing-authoring-kit-0.9.0.tgz npm run
 
 ```sh
 mkdir -p .local/consumer
-npm install --prefix .local/consumer --ignore-scripts --no-audit --no-fund ./artifacts/release/writing-authoring-kit-0.9.1.tgz
+npm install --prefix .local/consumer --ignore-scripts --no-audit --no-fund ./artifacts/release/writing-authoring-kit-0.10.0.tgz
 export WRITING_INSTALLED_ROOT="$PWD/.local/consumer/node_modules/writing-authoring-kit"
 node scripts/verify-ui-model.mjs
 node scripts/verify-ui-repair.mjs
@@ -84,7 +84,7 @@ node scripts/prepare-platform-fixtures.mjs
 3. Git 차이와 제작자의 변 보존을 확인하고 커밋·push한다. 릴리스는 해당 소스 커밋을 가리킨다.
 4. gh release create로 새 태그에 tgz, 두 ZIP, SHA256SUMS를 올린다. 공개 배포용 저장소에서 릴리스를 게시한다. 비공개 개발 이력과 원본 자료를 복사하지 않는다.
 5. 새 폴더로 배포 자산을 다시 내려받아 모든 해시를 검증한다. 받은 tgz를 별도 소비 폴더에 설치한다. 그 폴더에 내용이 `해요체로 쓴다.`인 voice.md를 만들고 scripts/release-consumer.mjs를 check.mjs로 복사한다. 소비 폴더를 현재 작업 경로로 삼아 node check.mjs를 실행한다. 이 시험은 해당 폴더의 voice.md를 읽는다.
-6. 원격 main·릴리스 대상·비공개 상태와 인계 문서를 다시 읽는다. 검사 기록에 버전·자산 해시·명령·결과와 미실행 항목을 남긴다.
+6. 원격 main·릴리스 대상·공개 상태와 인계 문서를 다시 읽는다. 검사 기록에 버전·자산 해시·명령·결과와 미실행 항목을 남긴다.
 
 게시한 자산은 덮어쓰지 않는다. 수정이 필요하면 버전을 올린다. npm 게시 준비는 [TODO](../../TODO.md)에 있다.
 
@@ -93,8 +93,8 @@ node scripts/prepare-platform-fixtures.mjs
 `npm whoami --registry=https://registry.npmjs.org`로 게시 계정을 확인한다. 로그인과 2FA 승인은 배포 환경에서 수행한다. 토큰을 저장소나 검증 기록에 넣지 않는다.
 
 ```sh
-npm publish artifacts/release/writing-authoring-kit-0.9.1.tgz --access public --registry=https://registry.npmjs.org/
-npm view writing-authoring-kit@0.9.1 version dist.integrity --registry=https://registry.npmjs.org/
+npm publish artifacts/release/writing-authoring-kit-0.10.0.tgz --access public --registry=https://registry.npmjs.org/
+npm view writing-authoring-kit@0.10.0 version dist.integrity --registry=https://registry.npmjs.org/
 ```
 
 게시한 압축물의 SHA-512와 레지스트리의 `dist.integrity`를 비교한다. 새 소비 폴더에 레지스트리의 정확한 버전을 설치한 뒤 타입·실행과 스킬 설치를 검사한다. npm 게시와 GitHub 공개 상태는 각각 확인한다.

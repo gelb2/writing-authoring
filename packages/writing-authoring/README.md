@@ -34,7 +34,7 @@ npm 패키지는 `writing-authoring-kit`입니다. 공개 소스와 릴리스는
 
 ## 스킬로 사용하기
 
-Claude·Codex에 글이나 화면 작성을 요청하는 방식입니다. 아래 npm 설치는 스킬 설치용 명령을 준비하는 단계입니다.
+Claude·Codex에 글이나 화면 작성을 맡기려면 먼저 아래와 같이 npm 패키지를 설치해 스킬 설치 명령을 준비합니다.
 
 ```sh
 npm install --save-dev writing-authoring-kit@0.10.0
@@ -76,7 +76,7 @@ await author({
 })
 ```
 
-`generateWithYourModel`에는 기존 모델 호출을, `renderYourScreen`에는 문자열을 화면에 넣는 코드를 연결해 주세요. 작성 응답은 `{ strings, openQuestions, styleConflicts }` 형식이며, 화면에는 `strings`만 전달합니다. 검토 호출에는 문장·규칙별 근거를 담는 `{ units, rules }` 응답 스키마를 전달합니다. 동일 후보가 두 검토를 통과해야 화면에 전달합니다. 모델 함수는 호출마다 받은 스키마를 적용합니다. 자세한 입력·출력은 [API 안내](docs/USAGE.md)에 있습니다.
+`generateWithYourModel`에는 기존 모델 호출을, `renderYourScreen`에는 문자열을 화면에 넣는 코드를 연결해 주세요. 작성 응답은 `{ strings, openQuestions, styleConflicts }` 형식이며, 화면에는 `strings`만 전달합니다. 검토 호출에는 문장·규칙별 근거를 담는 `{ units, rules }` 응답 스키마를 전달합니다. 같은 후보가 두 검토를 모두 통과해야 화면에 전달합니다. 모델 함수는 호출마다 받은 스키마를 적용합니다. 자세한 입력·출력은 [API 안내](docs/USAGE.md)에 있습니다.
 
 ## 문서
 
@@ -89,7 +89,7 @@ await author({
 
 ## 적용 범위
 
-원고·보고서·웹·앱 문구에 사용합니다. 사실과 인용, 사용자가 의도한 거친 표현, 기능에 필요한 안내는 남깁니다. 모바일 앱에서는 작성한 문자열을 UIKit·SwiftUI·Compose·XML 등에 전달합니다.
+사실과 인용, 사용자가 의도한 거친 표현, 기능에 필요한 안내는 남깁니다. 모바일 앱에서는 작성한 문자열을 UIKit·SwiftUI·Compose·XML 등에 전달합니다.
 
 문구 검사기는 알려진 표현을 찾습니다. 문맥과 어조는 작성 모델이 원문과 대조합니다.
 

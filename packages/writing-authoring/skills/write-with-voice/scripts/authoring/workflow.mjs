@@ -13,6 +13,11 @@ export function createAuthoringWorkflow({prepare,write,review,consume,checks,opt
   return async function author(context) {
     const original=structuredClone(context),slots=original.slots??['body']
     if(!Array.isArray(slots)||!slots.length||slots.some(s=>typeof s!=='string'||!s.trim())||new Set(slots).size!==slots.length)throw new Error('slots must contain unique nonempty names')
+    const fromSources=original.rewriteFromSources ?? false
+    if(typeof fromSources!=='boolean')throw new TypeError('Invalid rewriteFromSources')
+    const task=fromSources
+      ? original.task+'\n최신 요청과 제공 원본에서 논점, 사례, 문단 순서를 새로 정한다. 이전 응답이나 초안의 논지·구성·문구를 기본값으로 삼지 않는다. 확인된 사실·수치·인용과 명시적으로 보존할 내용을 유지한다.'
+      : original.task
     const contracts=normalizeTextContracts(slots,original.textContracts)
     // One policy snapshot for both writing and review throughout the operation.
     let snapshot,writeRequest,previousStrings,issues=[]
@@ -24,12 +29,12 @@ export function createAuthoringWorkflow({prepare,write,review,consume,checks,opt
     for(let attempt=1;attempt<=maxRevisions+1;attempt++) {
       const draft=createDraft({prepare:frozenPrepare,options,write:async r=>{
         r.input.textContracts=structuredClone(contracts)
-        if(previousStrings)r.input.revision={candidate:structuredClone(previousStrings),issues:[...issues]}
+        if(previousStrings&&!fromSources)r.input.revision={candidate:structuredClone(previousStrings),issues:[...issues]}
         r.phase='write'
         writeRequest=structuredClone(r)
         return write(bounded(r))
       },consume:s=>s})
-      const result=await draft({...original,task:original.task+'\n각 문구의 지정 조건을 지킨다.\n문자열 조건 / Text contracts: '+JSON.stringify(contracts)+'\n수정 지적 / Revision issues: '+JSON.stringify(issues)})
+      const result=await draft({...original,task:task+'\n각 문구의 지정 조건을 지킨다.\n문자열 조건 / Text contracts: '+JSON.stringify(contracts)+'\n수정 지적 / Revision issues: '+JSON.stringify(issues)})
       if(result.status!=='delivered')return result
       previousStrings=structuredClone(result.strings)
       issues=validateText(result.strings,contracts)
@@ -39,9 +44,9 @@ export function createAuthoringWorkflow({prepare,write,review,consume,checks,opt
         checkResults.push({attempt,candidate:structuredClone(result.strings),checks:checked.evidence})
       }
       if(!issues.length) {
-        const rules=reviewRules(snapshot.policy,original.task,contracts)
+        const rules=reviewRules(snapshot.policy,task,contracts)
         for(let pass=1;pass<=2;pass++) {
-          const request=bounded(makeReviewRequest({instructions:writeRequest.instructions,input:{...writeRequest.input,task:original.task},candidate:result.strings,rules,pass}))
+          const request=bounded(makeReviewRequest({instructions:writeRequest.instructions,input:{...writeRequest.input,task},candidate:result.strings,rules,pass}))
           const verdict=await (review??write)(structuredClone(request))
           issues=reviewIssues(request,verdict)
           reviews.push({attempt,pass,candidate:structuredClone(result.strings),verdict:structuredClone(verdict)})

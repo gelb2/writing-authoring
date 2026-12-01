@@ -79,13 +79,13 @@ test('version updates discover every guide, preserve the author statement, and r
   const statement='## 제작자의 변\nKeep writing-authoring-kit-0.8.2.tgz and writing-authoring-kit@0.8.2 verbatim.\n'
   for(const file of ['README.md','packages/writing-authoring/README.md'])save(file,'Version 0.8.2\nnpm install writing-authoring-kit@0.8.2\n'+statement)
   const source='packages/writing-authoring/docs/EXTRA.md',mirror='docs/user/EXTRA.md'
-  save(source,'writing-authoring-kit-0.8.2.tgz');save(mirror,'edited mirror')
+  save(source,'writing-authoring-kit-0.8.2.tgz\nnpm install writing-authoring-kit@0.8.2');save(mirror,'edited mirror')
   const invoke=()=>spawnSync(process.execPath,['scripts/release.mjs','version','0.8.3'],{cwd:base,encoding:'utf8'})
   assert.equal(invoke().status,1)
   assert.equal(JSON.parse(fs.readFileSync(path.join(base,'packages/writing-authoring/package.json'))).version,'0.8.2')
   save(mirror,fs.readFileSync(path.join(base,source)))
   const result=invoke();assert.equal(result.status,0,result.stderr)
-  for(const file of [source,mirror])assert.equal(fs.readFileSync(path.join(base,file),'utf8'),'writing-authoring-kit-0.8.3.tgz')
+  for(const file of [source,mirror])assert.equal(fs.readFileSync(path.join(base,file),'utf8'),'writing-authoring-kit-0.8.3.tgz\nnpm install writing-authoring-kit@0.8.3')
   for(const file of ['README.md','packages/writing-authoring/README.md'])assert.equal(fs.readFileSync(path.join(base,file),'utf8'),'Version 0.8.3\nnpm install writing-authoring-kit@0.8.3\n'+statement)
  } finally {fs.rmSync(base,{recursive:true,force:true})}
 })
@@ -102,6 +102,7 @@ test('release verification refuses modified, added or removed package sources af
   const staleGuide=invoke('check');assert.equal(staleGuide.status,1);assert.match(staleGuide.stderr,/Installation version mismatch/)
   for(const file of [guide,mirrorGuide])fs.writeFileSync(file,guideText)
   const target=path.join(base,'packages/writing-authoring/skills/write-with-voice/scripts/core/markdown.mjs'),original=fs.readFileSync(target)
+  fs.appendFileSync(target,'\n<<<<<<< HEAD\n');const conflict=invoke('check');assert.equal(conflict.status,1);assert.match(conflict.stderr,/Unresolved merge marker/);fs.writeFileSync(target,original)
   for(const mutation of ['modified','added','removed']){
    const extra=path.join(base,'packages/writing-authoring/docs/EXTRA.md'),mirror=path.join(base,'docs/user/EXTRA.md')
    if(mutation==='modified')fs.writeFileSync(target,'throw new Error("stale source");')

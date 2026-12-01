@@ -20,7 +20,9 @@ export function auditTextWithRules(text, ruleSet, { profile = 'public', file = '
     for(const rule of ruleSet.rules){
       if(!rule.profiles.includes(profile)||(rule.openingOnly&&!opening))continue
       const re=new RegExp(rule.pattern,'gu')
-      for(const hit of line.matchAll(re)) findings.push({ruleId:rule.id,file,line:index+1,column:hit.index+1,excerpt:hit[0],message:rule.message,severity:'review'})
+      const target=rule.openingOnly?line.trimStart():line
+      const offset=line.length-target.length
+      for(const hit of target.matchAll(re)) findings.push({ruleId:rule.id,file,line:index+1,column:offset+hit.index+1,excerpt:hit[0],message:rule.message,severity:'review'})
     }
     if(!/^#{1,6}\s/.test(prose))opening=false
   })
