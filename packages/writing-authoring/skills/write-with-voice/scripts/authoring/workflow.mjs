@@ -16,7 +16,7 @@ export function createAuthoringWorkflow({prepare,write,review,consume,checks,opt
     const fromSources=original.rewriteFromSources ?? false
     if(typeof fromSources!=='boolean')throw new TypeError('Invalid rewriteFromSources')
     const task=fromSources
-      ? original.task+'\n최신 요청과 제공 원본에서 논점, 사례, 문단 순서를 새로 정한다. 이전 응답이나 초안의 논지·구성·문구를 기본값으로 삼지 않는다. 확인된 사실·수치·인용과 명시적으로 보존할 내용을 유지한다.'
+      ? original.task+'\n최신 요청과 제공 원본에서 논점, 사례, 문단 순서를 새로 정한다. 이전 응답이나 초안의 논지·구성·문구를 기본값으로 삼지 않는다. 원문의 표현과 순서가 현재 요청과 내용에 맞으면 유지할 수 있다. 확인된 사실·수치·인용과 명시적으로 보존할 내용을 유지한다.'
       : original.task
     const contracts=normalizeTextContracts(slots,original.textContracts)
     // One policy snapshot for both writing and review throughout the operation.

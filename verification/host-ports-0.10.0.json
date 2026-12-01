@@ -1,6 +1,6 @@
 {
   "version": "0.10.0",
-  "status": "integrated-tested-document-review-pending",
+  "status": "tested-ready-for-publication",
   "date": "2026-12-02",
   "reference": {
     "source": "사용자가 지정한 참조 패키지의 ADR-001, 코어 포트, 어댑터와 AST 의존 검사",
@@ -18,7 +18,7 @@
     "버전 변경이 npm 설치 명령에도 반영되도록 고치고 배포 검사에서 잘못된 설치 버전을 거부한다."
   ],
   "automated": {
-    "source": "56a7b73",
+    "source": "31e7209",
     "macOS": {
       "node20": {
         "version": "v20.20.2",
@@ -34,13 +34,26 @@
       }
     },
     "publicCI": {
-      "status": "PENDING",
+      "status": "PASS",
+      "run": 46684588305,
+      "source": "7d2948ca3fe9c9ac51673f7322c9c93b2bd1aaf8",
+      "url": "https://github.com/gelb2/writing-authoring/actions/runs/46684588305",
+      "linux20": "PASS",
+      "linux22": "PASS",
+      "windows20": "PASS",
+      "windows22": "PASS",
+      "macOS20": "PASS",
+      "macOS22": "PASS",
       "macOSRunner": "macos-15-intel",
-      "runnerReference": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+      "scope": "원본 표현 유지 지침 한 문장을 추가하기 전의 152개 검사 소스. 최종 소스 CI는 게시 기록에 별도 기록한다."
     },
     "package": {
-      "status": "PENDING final rebuild after document review",
-      "previous": "0.9.0 published GitHub tarball"
+      "status": "PASS",
+      "version": "0.10.0",
+      "sourceDigest": "0959dcaf243279795b4d83c863273212eeac605a162d50807be7ba7562668f92",
+      "installTypesRuntimePreservation": "PASS",
+      "updateRollback": "PASS",
+      "previous": "0.9.0"
     }
   },
   "hostTests": {
@@ -57,14 +70,28 @@
     "architectureGuard": "정상 소스와 정적 import·re-export·동적 import·계산된 import·require·타입 import·호스트 전역·없는 의존 위반 예를 대조했다."
   },
   "modelReplay": {
-    "status": "NOT RUN for integrated candidate",
-    "reason": "규칙 ID와 작성·검토 입력이 바뀌어 이전 요청 재생을 통합 후보의 검사로 사용할 수 없다."
+    "status": "PASS",
+    "mode": "exact-request-replay",
+    "newModelCalls": 0,
+    "fixtures": [
+      {
+        "name": "lolita-false-accept",
+        "replayedModelCalls": 12,
+        "attempts": 6,
+        "consumes": 1
+      },
+      {
+        "name": "source-reset-host-check",
+        "replayedModelCalls": 3,
+        "consumes": 1
+      }
+    ],
+    "scope": "최종 0.10.0 tarball 설치본에서 실제 요청·응답과 최종 결과를 대조했다. 새 모델 품질 측정으로 계산하지 않는다."
   },
   "pending": [
-    "변경 문서 검토·직접 대조·적용",
-    "통합 후보의 공개 CI와 최종 빌드 확인",
-    "최종 설치본의 실제 모델 시험",
-    "0.10.0 첫 npm 게시·재설치 검증"
+    "첫 npm 게시·레지스트리 재설치 검증",
+    "최종 공개 소스 CI",
+    "게시 이후 인수인계·TODO 검토"
   ],
   "knownUnchanged": [
     "100장 실제 모델 품질",
@@ -74,13 +101,388 @@
   ],
   "documentReview": {
     "packageVersion": "0.9.0",
-    "state": "incomplete",
+    "state": "14 canonical changed documents approved; final handover deferred until publication",
     "observedErrors": [
       "공유 스킬 디렉터리 설치 충돌",
       "Codex 모델 요청 600초 시간 초과",
       "최소 요청 1개에서 429 Too Many Requests 재현"
     ],
-    "action": "진행 중인 문서 검토 호출을 중단하고 기존 요청·응답을 로컬에 보존했다. 이 결과를 통과나 새 문체 품질 측정으로 기록하지 않는다."
+    "action": "유효한 첫 검토는 정확히 같은 요청에서만 재사용했다. 잘못된 형식의 응답을 통과로 계산하지 않았다. 승인된 후보와 원문을 직접 대조하고 적용했다.",
+    "validReviewsPerDocument": 2,
+    "model": "gpt-6-sol",
+    "changes": [
+      "embedded-workflow.md의 중복 지시 두 문장을 삭제했다. 같은 요구를 설명하는 기존 단계는 보존했다.",
+      "나머지 13개 문서의 최종 승인 후보는 현재 원문과 같다."
+    ],
+    "receipts": [
+      {
+        "file": "packages/writing-authoring/README.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 12,
+        "changed": false,
+        "sourceHash": "e718443fb196ea7fe4713567cb43df43668530d771f4fbdea36b5b40493e3687",
+        "resultHash": "e718443fb196ea7fe4713567cb43df43668530d771f4fbdea36b5b40493e3687"
+      },
+      {
+        "file": "packages/writing-authoring/docs/INSTALLATION.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-25",
+              "part-27",
+              "part-29",
+              "part-31"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 17,
+        "changed": false,
+        "sourceHash": "647d7116d15191108924c206905cc00a1627d76bc2087b02eaf4c57ff415ff6c",
+        "resultHash": "647d7116d15191108924c206905cc00a1627d76bc2087b02eaf4c57ff415ff6c"
+      },
+      {
+        "file": "packages/writing-authoring/LIFECYCLE.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25",
+              "part-27",
+              "part-29"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 16,
+        "changed": false,
+        "sourceHash": "ae117f2c8ced33771f2b96728dacddca46c900cfe4713ef14a37f1216c940714",
+        "resultHash": "ae117f2c8ced33771f2b96728dacddca46c900cfe4713ef14a37f1216c940714"
+      },
+      {
+        "file": "README.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-25"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 15,
+        "changed": false,
+        "sourceHash": "781078ac5572c798522fe9908625fd57257a07f6a2e65d04ac5051f54998086c",
+        "resultHash": "781078ac5572c798522fe9908625fd57257a07f6a2e65d04ac5051f54998086c"
+      },
+      {
+        "file": "packages/writing-authoring/docs/ARCHITECTURE.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 6,
+        "changed": false,
+        "sourceHash": "0566b8b4e72b5a47fc953d716beb987eaebdd6bd3299bd9da3a1ad4f09506a65",
+        "resultHash": "0566b8b4e72b5a47fc953d716beb987eaebdd6bd3299bd9da3a1ad4f09506a65"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/reader-actions-evidence.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 4,
+        "changed": false,
+        "sourceHash": "d2567eaaddf9261ddac33cea2ab3a4c3c9aa191bc6742d4bf2fcc3f751155305",
+        "resultHash": "d2567eaaddf9261ddac33cea2ab3a4c3c9aa191bc6742d4bf2fcc3f751155305"
+      },
+      {
+        "file": "packages/writing-authoring/CHANGELOG.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25",
+              "part-27",
+              "part-29",
+              "part-31",
+              "part-33"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 18,
+        "changed": false,
+        "sourceHash": "075f95272a1dae51f1f0b600ef436d3c7f2627417a8934b1e5cb3f5edc0e4b82",
+        "resultHash": "075f95272a1dae51f1f0b600ef436d3c7f2627417a8934b1e5cb3f5edc0e4b82"
+      },
+      {
+        "file": "packages/writing-authoring/docs/LONG_DOCUMENTS.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 7,
+        "changed": false,
+        "sourceHash": "daef06982d314502b107211606b76c02afe3795a3510f6d1e05fe8ba48767e08",
+        "resultHash": "daef06982d314502b107211606b76c02afe3795a3510f6d1e05fe8ba48767e08"
+      },
+      {
+        "file": "packages/writing-authoring/docs/USAGE.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-17",
+              "part-21",
+              "part-23",
+              "part-25"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 16,
+        "changed": false,
+        "sourceHash": "9d1b6063cf07f61ff2686c0907404173550ed2ec5ecd979382ad8fde5ae0196b",
+        "resultHash": "9d1b6063cf07f61ff2686c0907404173550ed2ec5ecd979382ad8fde5ae0196b"
+      },
+      {
+        "file": "TODO.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 4,
+        "changed": false,
+        "sourceHash": "c114a29fb4051271834ba53ca977118dbd719c94a0f13455cee0ee9c58308d67",
+        "resultHash": "c114a29fb4051271834ba53ca977118dbd719c94a0f13455cee0ee9c58308d67"
+      },
+      {
+        "file": "AGENTS.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 5,
+        "changed": false,
+        "sourceHash": "46a8c0fb2ec93fc48699288081c730e609312c27d9c56695c20bce2afe898b88",
+        "resultHash": "46a8c0fb2ec93fc48699288081c730e609312c27d9c56695c20bce2afe898b88"
+      },
+      {
+        "file": "docs/maintainers/OPERATIONS.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25",
+              "part-27",
+              "part-29"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 17,
+        "changed": false,
+        "sourceHash": "bde4a639b176eff288cb74cd5aaa1f9e67f4a4177b116211bba15af34cbdda2b",
+        "resultHash": "bde4a639b176eff288cb74cd5aaa1f9e67f4a4177b116211bba15af34cbdda2b"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/long-documents.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 1,
+        "changed": false,
+        "sourceHash": "5b401ee5fde564d065db305d40fcd16290d51eb693fab769d806c9427eb57cb2",
+        "resultHash": "5b401ee5fde564d065db305d40fcd16290d51eb693fab769d806c9427eb57cb2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/embedded-workflow.md",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 2,
+        "changed": true,
+        "sourceHash": "78ea1355cdd38a18a3b4c9107bc0a5691a19d5eabb72ad5ac99db5cfa9b0d44b",
+        "resultHash": "d94b866d0ca68eb9519dcc3c1802bc31a20af887267fd5575c8df8ba758f5b07"
+      }
+    ]
   },
   "historicalCandidate": {
     "source": "f861e1f08afede94c772ba4436831c4d62a51549",
@@ -145,7 +547,7 @@
       ],
       "meaning": "과거 요청·응답과 새 설치본의 요청·최종 결과 일치를 검사했다. 새 모델 품질 측정으로 표시하지 않는다."
     },
-    "note": "최신 작성 검사 수정을 합치기 전 145개 검사 후보의 실행이다. 현재 151개 검사 후보의 모델 재생 결과로 표시하지 않는다."
+    "note": "최신 작성 검사 수정을 합치기 전 145개 검사 후보의 실행이다. 현재 후보의 모델 재생 결과로 표시하지 않는다."
   },
   "integratedCorrections": [
     "rewriteFromSources는 재시도에도 직전 후보를 전달하지 않는다.",
@@ -205,7 +607,107 @@
       "package": "published 0.9.0",
       "error": "Passing sentences referenced only rules marked not_applicable. The package rejected the response.",
       "correction": "0.10.0 review instructions now state the existing applicability invariant explicitly."
+    },
+    {
+      "document": "README.md",
+      "package": "published 0.9.0",
+      "error": "A passing rule had no required sentence reference. The package rejected the response.",
+      "recovery": "Retained the valid first review and repeated only the invalid second review."
     }
   ],
-  "releaseDecision": "0.9.1 remained unpublished. Its corrections and the host-port refactor are combined in the first public npm version 0.10.0."
+  "releaseDecision": "0.9.1 remained unpublished. Its corrections and the host-port refactor are combined in the first public npm version 0.10.0.",
+  "liveHostModel": {
+    "mode": "live",
+    "packageFilesHash": "d947c5c0ff08bba36c3f4b396b42f50625883324248177c2563b9083882793e0",
+    "model": "gpt-6-sol",
+    "status": "delivered",
+    "elapsedMs": 276186,
+    "writes": 2,
+    "seededWrites": 1,
+    "modelCalls": 3,
+    "reviews": 2,
+    "checks": 2,
+    "consumes": 1,
+    "usage": {
+      "input_tokens": 110137,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 14746,
+      "reasoning_output_tokens": 333
+    },
+    "events": [
+      {
+        "phase": "write",
+        "attempt": 1,
+        "previousCandidateProvided": false
+      },
+      {
+        "phase": "check",
+        "attempt": 1,
+        "issues": [
+          "자료에 있는 담당 역할·본인 확인·비용 미확인 상태를 보존한다."
+        ]
+      },
+      {
+        "phase": "write",
+        "attempt": 2,
+        "previousCandidateProvided": false
+      },
+      {
+        "phase": "check",
+        "attempt": 2,
+        "issues": []
+      },
+      {
+        "phase": "review",
+        "pass": 1,
+        "unitCount": 3,
+        "ruleCount": 131
+      },
+      {
+        "phase": "review",
+        "pass": 2,
+        "unitCount": 3,
+        "ruleCount": 131
+      }
+    ],
+    "correction": "원본에서 새로 쓸 때 적절한 표현과 순서를 유지할 수 있다고 명시했다. 이전 후보를 전달하지 않는 계약은 유지했다.",
+    "beforeCorrection": {
+      "status": "delivered",
+      "elapsedMs": 428401,
+      "modelCalls": 5,
+      "reviews": 3,
+      "checks": 3,
+      "consumes": 1
+    },
+    "interpretation": "동일한 한 사례에서 호출이 5회에서 3회로 줄었다. 반복 품질·비용 전체의 개선율로 일반화하지 않는다."
+  },
+  "liveLolitaRegression": {
+    "model": "gpt-6-astra",
+    "status": "delivered",
+    "elapsedMs": 1768431,
+    "calls": 13,
+    "modelCalls": 12,
+    "seededWrites": 1,
+    "writes": 6,
+    "reviews": 7,
+    "rejectedReviews": 5,
+    "runtimeErrors": 0,
+    "consumes": 1,
+    "attempts": 6,
+    "usage": {
+      "input_tokens": 468194,
+      "cached_input_tokens": 13696,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 78673,
+      "reasoning_output_tokens": 914
+    },
+    "knownFailuresDetected": 5,
+    "knownFailuresRemoved": 5,
+    "finalIndependentPasses": 2,
+    "originalQuoteAndSourceLinksPreserved": true,
+    "fixture": "verification/fixtures/lolita-false-accept.json",
+    "finalText": "verification/examples/lolita-review-0.10.0.txt",
+    "scope": "실제 모델 실행은 원본 유지 문장 추가 전 설치본이다. 이 fixture는 그 옵션을 쓰지 않는다. 최종 설치본에서 모든 요청·결과의 정확한 재생 일치를 확인했다."
+  }
 }
