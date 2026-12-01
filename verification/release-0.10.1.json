@@ -1,0 +1,274 @@
+{
+  "version": "0.10.1",
+  "date": "2026-12-02",
+  "source": {
+    "repository": "https://github.com/gelb2/writing-authoring",
+    "visibility": "PUBLIC",
+    "commit": "aae3343c8d1f9416c930934a2a8e0fbfad2ce50c",
+    "release": "https://github.com/gelb2/writing-authoring/releases/tag/v0.10.1",
+    "tag": "v0.10.1",
+    "assetRedownloadSHA256": "PASS"
+  },
+  "sourceDigest": "dc0d7cccb7e592f28cb8b08421c4e0fc5641f3368f55b91541b7c2b61379d294",
+  "artifacts": [
+    {
+      "name": "writing-authoring-kit-0.10.1.tgz",
+      "sha256": "8c0bf5999bb71ec68380b1e635f5be090fce64942837492c813a632678fdbe7f"
+    },
+    {
+      "name": "writing-authoring-0.10.1.zip",
+      "sha256": "10685a0606fa05183d3be0ef83e0327919d9988a7c3ffd3ae29cd868c44c6b97"
+    },
+    {
+      "name": "write-with-voice-0.10.1.zip",
+      "sha256": "ef3d98e880e673e8f3ed0e7fb2af863600b0d4aaa46227ddb33dc6ba2c836e30"
+    }
+  ],
+  "npm": {
+    "status": "not-published-auth-check-failed",
+    "expectedIntegrity": "sha512-aVtyS4ToLO8mRhv3RTu0QNzW4W0ISr2A9W+jk8Aj/tsV5QGqqG0GyJ2v0BeyAo/9FfQfXDfRexbvcUFpBw2YBA==",
+    "publishExitCode": 1,
+    "errorCode": "E404",
+    "failure": "GET registry authentication completion endpoint returned 404. The exact cause is not established.",
+    "registryVersionAvailable": false,
+    "latest": "0.10.0",
+    "newAuthenticationOpenedAfterFailure": false
+  },
+  "automated": {
+    "localTests": {
+      "node20.20.2": 153,
+      "node22.19.0": 153,
+      "failed": 0
+    },
+    "publicCI": {
+      "run": 46702860070,
+      "source": "aae3343c8d1f9416c930934a2a8e0fbfad2ce50c",
+      "url": "https://github.com/gelb2/writing-authoring/actions/runs/46702860070",
+      "linux20": "PASS",
+      "linux22": "PASS",
+      "windows20": "PASS",
+      "windows22": "PASS",
+      "macOS20intel": "PASS",
+      "macOS22intel": "PASS"
+    },
+    "installTypesRuntimePreservation": "PASS",
+    "upgradeRollback": {
+      "previous": "0.10.0 published GitHub tarball",
+      "result": "PASS"
+    },
+    "secretScan": "PASS",
+    "githubDownloadedConsumer": {
+      "runtime": "PASS",
+      "types": "PASS",
+      "exactReplay": {
+        "lolitaCalls": 12,
+        "hostCalls": 3,
+        "numberedListCalls": 2,
+        "newModelCalls": 0,
+        "result": "PASS"
+      },
+      "skillInstallDoctor": {
+        "codex": "PASS",
+        "claude": "PASS",
+        "hostOwnedFiles": "PASS"
+      }
+    }
+  },
+  "writingEvidence": "verification/ordered-list-0.10.1.json",
+  "refactorEvidence": "verification/host-ports-0.10.0.json",
+  "notRun": [
+    "Codex·Claude 데스크톱 앱 설치·자동 스킬 선택",
+    "100장 실제 모델 윤문 품질",
+    "반복 품질·비용 비교"
+  ],
+  "postPublicationDocuments": {
+    "packageVersion": "0.10.1",
+    "packageSource": "published GitHub asset; SHA256SUMS verified",
+    "status": "approved-manually-compared-and-applied",
+    "reviewsPerGroup": 2,
+    "readmeReviewModels": [
+      "gpt-6-sol",
+      "gpt-6-astra"
+    ],
+    "otherReviewModel": "gpt-6-sol",
+    "receipts": [
+      {
+        "file": "README.md",
+        "packageVersion": "0.10.1",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-27"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 16,
+        "changed": false,
+        "sourceHash": "b62b5f3c57e4817a6d542064b38da263ed172b43a5b40d2c698cd427ed106c85",
+        "resultHash": "b62b5f3c57e4817a6d542064b38da263ed172b43a5b40d2c698cd427ed106c85"
+      },
+      {
+        "file": "TODO.md",
+        "packageVersion": "0.10.1",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 4,
+        "changed": false,
+        "sourceHash": "18b84b37152eea69f07fdd5bf88e1883f2cfe21504596715ccbac04fc4db4412",
+        "resultHash": "18b84b37152eea69f07fdd5bf88e1883f2cfe21504596715ccbac04fc4db4412"
+      },
+      {
+        "file": "docs/maintainers/HANDOVER.md",
+        "packageVersion": "0.10.1",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          },
+          {
+            "group": 1,
+            "parts": [
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 9,
+        "changed": false,
+        "sourceHash": "b7bda4b6ac07fb5e28a294c2ead1eb0fb70f5b335354b691ad1f5b092b7d6e50",
+        "resultHash": "b7bda4b6ac07fb5e28a294c2ead1eb0fb70f5b335354b691ad1f5b092b7d6e50"
+      },
+      {
+        "file": "docs/maintainers/OPERATIONS.md",
+        "packageVersion": "0.10.1",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25",
+              "part-27",
+              "part-29"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 17,
+        "changed": false,
+        "sourceHash": "8c9ef3cfbf4d2b08c0dccf0611dfab7184ee530ef1bf4237e6d8c2e80ea0bc76",
+        "resultHash": "8c9ef3cfbf4d2b08c0dccf0611dfab7184ee530ef1bf4237e6d8c2e80ea0bc76"
+      }
+    ],
+    "protocolMeasurement": "verification/document-review-0.10.1.json"
+  },
+  "maintainerPostRelease": {
+    "publishedPackageChanged": false,
+    "changes": [
+      "개발용 CLI의 호스트 스킬 탐색을 끄고 apps·plugins·shell_tool·multi_agent 기능을 호출별 인자로 비활성화했다.",
+      "실패·시간 초과의 표준 출력과 표준 오류를 로컬에 보존하고, UTF-8 문자가 청크 경계에서 깨지지 않게 처리했다."
+    ],
+    "localTests": {
+      "node20.20.2": {
+        "passed": 156,
+        "failed": 0
+      },
+      "node22.19.0": {
+        "passed": 156,
+        "failed": 0
+      }
+    },
+    "addedTransportTests": [
+      "success and split UTF-8 evidence",
+      "nonzero exit evidence",
+      "timeout evidence"
+    ],
+    "actualCLISmoke": {
+      "version": "0.171.0-alpha.13",
+      "model": "gpt-6-sol",
+      "passed": true,
+      "newModelCalls": 1,
+      "itemTypes": [
+        "agent_message",
+        "error"
+      ],
+      "receipt": {
+        "model": "gpt-6-sol",
+        "requestHash": "7a2f50433b4aa1fcd582c4124f9291e61b62b166fffc4758a3aa1bec540cf00a",
+        "responseHash": "4062edaf750fb8074e7e83e0c9028c94e32468a8b6f1614774328ef045150f93",
+        "usage": {
+          "input_tokens": 14309,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15,
+          "reasoning_output_tokens": 0
+        }
+      },
+      "scope": "실행기 연결 확인용 JSON 시험이며 문체 품질 시험과 구분한다."
+    },
+    "featureFlagScope": "실행 인자만 사용했다. 사용자 전역 설정 파일은 바꾸지 않았다. 개발 중인 skip_host_skill_discovery는 기록한 CLI 버전에서 확인했다.",
+    "officialReference": "https://learn.chatgpt.com/docs/developer-commands?surface=cli",
+    "sourceHashes": {
+      "scripts/model-codex.mjs": "1834573e34e9b62dd04ac8603218c4d3f65244cf18d975c8c72c0bb9a0e7b32b",
+      "scripts/tests/model-codex.test.mjs": "5b5c0761f359109fa3cb604d7dfa0acfaab4bca3899eb84172c06060ddb12764"
+    }
+  },
+  "resume": {
+    "remaining": "npm 0.10.1 게시용 2FA와 레지스트리 재설치",
+    "assetRepository": "gelb2/writing-authoring",
+    "assetTag": "v0.10.1",
+    "assetName": "writing-authoring-kit-0.10.1.tgz",
+    "integrityMustMatch": "sha512-aVtyS4ToLO8mRhv3RTu0QNzW4W0ISr2A9W+jk8Aj/tsV5QGqqG0GyJ2v0BeyAo/9FfQfXDfRexbvcUFpBw2YBA==",
+    "reusePublishedAsset": true,
+    "authorization": "사용자가 npm 공개 게시를 이미 요청했다. 새 게시 연결에서는 사용자만 수행할 수 있는 2FA 승인이 필요하다."
+  }
+}

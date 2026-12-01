@@ -1,11 +1,11 @@
 // Development-only transport: the published library accepts the host's own model callback.
 import {spawn} from 'node:child_process'
-import {existsSync,readdirSync} from 'node:fs'
+import {existsSync,readdirSync,appendFileSync} from 'node:fs'
 import {mkdtemp,mkdir,readFile,writeFile,rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
-export function createCodexTransport({directory,timeoutMs=600000,model}) {
+export function createCodexTransport({directory,timeoutMs=600000,model,spawnProcess=spawn}) {
   let sequence=existsSync(directory)?Math.max(0,...readdirSync(directory).map(name=>Number(/^(\d+)-/.exec(name)?.[1]??0))):0
   return async function generate({instructions,input,outputSchema}) {
     const id=String(++sequence).padStart(4,'0'),temp=await mkdtemp(path.join(tmpdir(),'writing-model-'))
@@ -17,15 +17,27 @@ export function createCodexTransport({directory,timeoutMs=600000,model}) {
     await writeFile(path.join(directory,`${id}-request.json`),JSON.stringify(request,null,2))
     try {
       const log=await new Promise((resolve,reject)=>{
-        const child=spawn('codex',['exec',...(model?['--model',model]:[]),'--ignore-user-config','--ephemeral','--sandbox','read-only','--skip-git-repo-check','--cd',temp,'--json','--output-schema',schema,'--output-last-message',output,'-'],{stdio:['pipe','pipe','pipe']})
-        let stdout='',stderr='',timedOut=false
+        const child=spawnProcess('codex',['exec','--enable','skip_host_skill_discovery','--disable','apps','--disable','plugins','--disable','shell_tool','--disable','multi_agent',...(model?['--model',model]:[]),'--ignore-user-config','--ephemeral','--sandbox','read-only','--skip-git-repo-check','--cd',temp,'--json','--output-schema',schema,'--output-last-message',output,'-'],{stdio:['pipe','pipe','pipe']})
+        const stdout=[],stderr=[]
+        let timedOut=false,captureError
         const timer=setTimeout(()=>{timedOut=true;child.kill('SIGTERM')},timeoutMs)
-        child.stdout.on('data',b=>{stdout+=b});child.stderr.on('data',b=>{stderr+=b})
+        const capture=(chunks,suffix,b)=>{
+          const bytes=Buffer.from(b);chunks.push(bytes)
+          try{appendFileSync(path.join(directory,`${id}-${suffix}`),bytes)}
+          catch(error){captureError??=error;child.kill('SIGTERM')}
+        }
+        child.stdout.on('data',b=>capture(stdout,'events.jsonl',b))
+        child.stderr.on('data',b=>capture(stderr,'stderr.log',b))
         child.on('error',e=>{clearTimeout(timer);reject(e)})
-        child.on('close',code=>{clearTimeout(timer);if(code!==0||timedOut)reject(new Error(`Model call ${id} failed: ${timedOut?'timeout':code}; ${stderr.slice(-1500)}`));else resolve({stdout,stderr})})
+        child.on('close',code=>{
+          clearTimeout(timer)
+          const diagnostics=Buffer.concat(stderr).toString('utf8')
+          if(captureError)reject(captureError)
+          else if(code!==0||timedOut)reject(new Error(`Model call ${id} failed: ${timedOut?'timeout':code}; ${diagnostics.slice(-1500)}`))
+          else resolve({stdout:Buffer.concat(stdout).toString('utf8'),stderr:diagnostics})
+        })
         child.stdin.on('error',()=>{});child.stdin.end(prompt)
       })
-      await writeFile(path.join(directory,`${id}-events.jsonl`),log.stdout)
       const events=log.stdout.trim().split('\n').flatMap(s=>{try{return [JSON.parse(s)]}catch{return []}})
       if(events.some(e=>e.item?.type==='command_execution'||e.item?.type==='mcp_tool_call'))throw new Error('Model attempted tools during text-only editing')
       const response=JSON.parse(await readFile(output,'utf8'))

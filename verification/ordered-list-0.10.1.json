@@ -1,7 +1,7 @@
 {
   "version": "0.10.1",
   "date": "2026-12-02",
-  "status": "tested-ready-for-publication",
+  "status": "github-published-npm-auth-failed",
   "discoveredAfterPublishing": "0.10.0",
   "rootCause": "Intl.Segmenter가 번호 목록의 마침표 뒤에서 문장을 나눴다. 번호만 받은 검토는 이를 중복으로 판정했고 원본 수치 보존 검사는 번호 삭제를 차단했다.",
   "observed": "인수인계의 목록 번호 다섯 개에 pass와 necessity:redundant가 함께 왔다. 패키지는 모순된 승인을 거절했다. 이어진 번호 삭제 후보도 수치 보존 검사에서 거절했다. 잘못된 후보는 소비하지 않았다.",
@@ -144,8 +144,7 @@
     "scope": "번호 목록이 없는 두 기존 사례의 요청·결과가 일치했다. 새 모델 품질 시험으로 계산하지 않는다."
   },
   "pending": [
-    "최종 소스 CI·새 버전 게시·재설치",
-    "게시 이후 인수인계 갱신"
+    "npm 0.10.1 게시용 인증 재개와 레지스트리 재설치"
   ],
   "checkpointCompatibility": {
     "old": "0.10.0",
@@ -161,6 +160,12 @@
       "package": "published 0.10.0",
       "error": "Passing sentence referred only to rules marked not_applicable; runtime rejected the response.",
       "recovery": "Reused the exact valid first review and retried only the invalid second review."
+    },
+    {
+      "document": "README.md",
+      "package": "published GitHub 0.10.1",
+      "error": "Passing sentence referred only to rules marked not_applicable; runtime rejected the response.",
+      "recovery": "Kept valid review responses only for identical requests and retried the invalid response."
     }
   ],
   "sourceCIStatus": "PASS for fef2ecc5e8720ea84f37f0f664ddc1696fa63d54",
@@ -430,5 +435,156 @@
     "package.json",
     "skills/write-with-voice/scripts/authoring/review.mjs"
   ],
-  "publicAPITypesChanged": false
+  "publicAPITypesChanged": false,
+  "publication": "verification/release-0.10.1.json",
+  "observedSemanticMiss": {
+    "document": "TODO.md",
+    "previousPackage": "0.10.1",
+    "previousModel": "gpt-6-sol",
+    "previousIndependentPasses": 2,
+    "previousSourceHash": "e403d0ce4a8a7a47ec1783dd059a1ab51251a0260d88aef65fd4ccf94cb22506",
+    "missedSentence": "다음 검사는 데스크톱 앱 동선과 플랫폼 검사 자동화를 진행합니다.",
+    "laterFinding": "주어인 검사가 자동화를 진행한다는 연결이 어색하다.",
+    "mechanism": "코드는 ID·근거 형식·참조와 판정의 일관성을 검사한다. 한국어 주어·동사의 의미 관계를 별도 문법 분석기로 검증하지 않는다. 두 모델 호출이 이 관계를 모두 pass로 판정하면 형식 검사만으로 반증할 수 없다. 두 검토는 이전 판정을 공유하지 않지만 같은 모델과 규칙을 사용하므로 오류의 통계적 독립을 보장하지 않는다.",
+    "correction": [
+      {
+        "slot": "part-1",
+        "before": "\n현재 개발·배포 상태와 문서 정본·사본 관리 결과는 [인수인계](docs/maintainers/HANDOVER.md)와 [검사 기록](verification/release-0.10.1.json)에서 확인합니다. 다음 검사는 데스크톱 앱 동선과 플랫폼 검사 자동화를 진행합니다.\n\n",
+        "after": "\n현재 개발·배포 상태와 문서 정본·사본 관리 결과는 [인수인계](docs/maintainers/HANDOVER.md)와 [검사 기록](verification/release-0.10.1.json)에서 확인합니다. 다음에는 데스크톱 앱 동선을 검사하고 플랫폼 검사 자동화를 진행합니다.\n\n"
+      }
+    ],
+    "finalReview": "PASS: 중복 요약을 삭제한 최종 원문이 새 검토 두 번을 통과했다. 상세 과제는 직접 대조했다.",
+    "scope": "같은 문장이 과거 두 검토를 통과했고 이후 검토에서 지적됐다. 과거 통과를 무오류 증거로 바꾸지 않는다.",
+    "manualComparisonMiss": "앞선 직접 대조에서도 원문·후보의 동일성을 확인한 뒤 주어·서술어 관계를 놓쳤다. 최종 대조에서는 변경 문장의 주어·행동·조건을 따로 읽는다.",
+    "stoppedEarlierCorrectionReview": true,
+    "intermediateHumanCorrection": "다음에는 데스크톱 앱 동선을 검사하고 플랫폼 검사를 자동화합니다.",
+    "finalCorrection": "중복된 첫 문단의 다음 작업 요약을 삭제했다. 데스크톱 앱 검사와 플랫폼 검사 자동화의 상세 항목은 그대로 보존했다.",
+    "detailedTaskSectionSHA256": "2eefdd9f0f78962469704c1372d31bf8a27f6794ad65db465e3d674feeba0c97",
+    "observedOscillation": "한 검토는 상세 항목과 겹치는 요약을 삭제하라고 했고, 다음 검토는 상세 항목이 남아 있는데도 그 삭제를 계획 누락으로 판단했다. 서로 모순된 의미 판정은 기록에 보존했다. 최종 원본에서는 중복 요약만 삭제하고 두 상세 과제를 직접 대조했다.",
+    "stoppedIntermediateReview": true,
+    "finalSourceHash": "18b84b37152eea69f07fdd5bf88e1883f2cfe21504596715ccbac04fc4db4412"
+  },
+  "postPublicationDocumentReview": {
+    "status": "approved-and-applied",
+    "packageVersion": "0.10.1",
+    "receipts": [
+      {
+        "file": "README.md",
+        "packageVersion": "0.10.1",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-27"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 16,
+        "changed": false,
+        "sourceHash": "b62b5f3c57e4817a6d542064b38da263ed172b43a5b40d2c698cd427ed106c85",
+        "resultHash": "b62b5f3c57e4817a6d542064b38da263ed172b43a5b40d2c698cd427ed106c85"
+      },
+      {
+        "file": "TODO.md",
+        "packageVersion": "0.10.1",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 4,
+        "changed": false,
+        "sourceHash": "18b84b37152eea69f07fdd5bf88e1883f2cfe21504596715ccbac04fc4db4412",
+        "resultHash": "18b84b37152eea69f07fdd5bf88e1883f2cfe21504596715ccbac04fc4db4412"
+      },
+      {
+        "file": "docs/maintainers/HANDOVER.md",
+        "packageVersion": "0.10.1",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          },
+          {
+            "group": 1,
+            "parts": [
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 9,
+        "changed": false,
+        "sourceHash": "b7bda4b6ac07fb5e28a294c2ead1eb0fb70f5b335354b691ad1f5b092b7d6e50",
+        "resultHash": "b7bda4b6ac07fb5e28a294c2ead1eb0fb70f5b335354b691ad1f5b092b7d6e50"
+      },
+      {
+        "file": "docs/maintainers/OPERATIONS.md",
+        "packageVersion": "0.10.1",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25",
+              "part-27",
+              "part-29"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 17,
+        "changed": false,
+        "sourceHash": "8c9ef3cfbf4d2b08c0dccf0611dfab7184ee530ef1bf4237e6d8c2e80ea0bc76",
+        "resultHash": "8c9ef3cfbf4d2b08c0dccf0611dfab7184ee530ef1bf4237e6d8c2e80ea0bc76"
+      }
+    ],
+    "protocolMeasurement": "verification/document-review-0.10.1.json"
+  }
 }

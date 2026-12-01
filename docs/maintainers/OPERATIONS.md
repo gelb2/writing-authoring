@@ -11,13 +11,13 @@ npm run release:build
 npm run release:verify
 ```
 
-마지막 검사는 설치·타입·실행·호스트 파일 보존을 확인한다. 이전 tarball을 지정하지 않으면 업데이트·롤백은 NOT RUN으로 표시한다. 검증 시 현재 패키징 파일 목록·내용·모드가 빌드 manifest와 다르면 중단한다. 소스를 수정했다면 다시 빌드한다. 이전 버전에서 업데이트·롤백까지 검사하려면 아래처럼 이전 배포를 받는다. `<repository>`는 이전 배포 파일이 있는 저장소의 OWNER/REPO로 바꾼다. 0.9.0은 기존 비공개 배포이므로 해당 자산에 접근할 수 있어야 한다.
+마지막 검사는 설치·타입·실행·호스트 파일 보존을 확인한다. 이전 tarball을 지정하지 않으면 업데이트·롤백은 NOT RUN으로 표시한다. 검증 시 현재 패키징 파일 목록·내용·모드가 빌드 manifest와 다르면 중단한다. 소스를 수정했다면 다시 빌드한다. 이전 버전에서 업데이트·롤백까지 검사하려면 아래처럼 이전 배포를 받는다. 아래 명령은 공개 저장소에서 0.10.0 배포를 받는다.
 
 ```sh
 mkdir -p .local/previous
-gh release download v0.9.0 --repo <repository> --dir .local/previous
+gh release download v0.10.0 --repo gelb2/writing-authoring --dir .local/previous
 (cd .local/previous && shasum -a 256 -c SHA256SUMS)
-WRITING_PREVIOUS_TARBALL=.local/previous/writing-authoring-kit-0.9.0.tgz npm run release:verify
+WRITING_PREVIOUS_TARBALL=.local/previous/writing-authoring-kit-0.10.0.tgz npm run release:verify
 ```
 
 ## 실제 모델 검사
@@ -26,7 +26,7 @@ WRITING_PREVIOUS_TARBALL=.local/previous/writing-authoring-kit-0.9.0.tgz npm run
 
 ```sh
 mkdir -p .local/consumer
-npm install --prefix .local/consumer --ignore-scripts --no-audit --no-fund ./artifacts/release/writing-authoring-kit-0.10.0.tgz
+npm install --prefix .local/consumer --ignore-scripts --no-audit --no-fund ./artifacts/release/writing-authoring-kit-0.10.1.tgz
 export WRITING_INSTALLED_ROOT="$PWD/.local/consumer/node_modules/writing-authoring-kit"
 node scripts/verify-ui-model.mjs
 node scripts/verify-ui-repair.mjs
@@ -93,8 +93,8 @@ node scripts/prepare-platform-fixtures.mjs
 `npm whoami --registry=https://registry.npmjs.org`로 게시 계정을 확인한다. 로그인과 2FA 승인은 배포 환경에서 수행한다. 토큰을 저장소나 검증 기록에 넣지 않는다.
 
 ```sh
-npm publish artifacts/release/writing-authoring-kit-0.10.0.tgz --access public --registry=https://registry.npmjs.org/
-npm view writing-authoring-kit@0.10.0 version dist.integrity --registry=https://registry.npmjs.org/
+npm publish artifacts/release/writing-authoring-kit-0.10.1.tgz --access public --registry=https://registry.npmjs.org/
+npm view writing-authoring-kit@0.10.1 version dist.integrity --registry=https://registry.npmjs.org/
 ```
 
 게시한 압축물의 SHA-512와 레지스트리의 `dist.integrity`를 비교한다. 새 소비 폴더에 레지스트리의 정확한 버전을 설치한 뒤 타입·실행과 스킬 설치를 검사한다. npm 게시와 GitHub 공개 상태는 각각 확인한다.
