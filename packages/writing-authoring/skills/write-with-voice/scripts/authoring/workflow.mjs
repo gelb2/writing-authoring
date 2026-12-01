@@ -1,10 +1,12 @@
 import {createAuthoringWorkflow as createDraft} from './draft.mjs'
 import {normalizeTextContracts,validateText} from '../core/text-contract.mjs'
 
+import {validationPorts,inspectCandidate} from './ports.mjs'
 import {reviewRules,makeReviewRequest,reviewIssues} from './review.mjs'
-export function createAuthoringWorkflow({prepare,write,review,consume,options,maxRevisions=1,maxRequestCharacters=120000}) {
+export function createAuthoringWorkflow({prepare,write,review,consume,checks,options,maxRevisions=1,maxRequestCharacters=120000}) {
   if(![prepare,write,consume].every(f=>typeof f==='function')||review!==undefined&&typeof review!=='function')throw new TypeError('prepare, write, consume and optional review must be functions')
   if(!Number.isSafeInteger(maxRevisions)||maxRevisions<0||!Number.isSafeInteger(maxRequestCharacters)||maxRequestCharacters<1000)throw new TypeError('Invalid review limits')
+  const inspections=validationPorts(checks)
   // Validate workflow options now, even before the first invocation.
   createDraft({prepare,write,consume,options})
   const bounded=request=>{if(JSON.stringify(request).length>maxRequestCharacters)throw new Error('Authoring request exceeds maxRequestCharacters');return request}
@@ -14,9 +16,9 @@ export function createAuthoringWorkflow({prepare,write,review,consume,options,ma
     const contracts=normalizeTextContracts(slots,original.textContracts)
     // One policy snapshot for both writing and review throughout the operation.
     let snapshot,writeRequest,previousStrings,issues=[]
-    const reviews=[]
+    const reviews=[],checkResults=[]
     const frozenPrepare=async request=>{
-      if(!snapshot)snapshot=structuredClone(await prepare({...original,conflictPolicy:request.conflictPolicy}))
+      if(!snapshot)snapshot=structuredClone(await prepare(structuredClone({...original,conflictPolicy:request.conflictPolicy})))
       return {...structuredClone(snapshot),input:{...structuredClone(snapshot.input),task:request.task}}
     }
     for(let attempt=1;attempt<=maxRevisions+1;attempt++) {
@@ -32,6 +34,11 @@ export function createAuthoringWorkflow({prepare,write,review,consume,options,ma
       previousStrings=structuredClone(result.strings)
       issues=validateText(result.strings,contracts)
       if(!issues.length) {
+        const checked=await inspectCandidate(inspections,original,result.strings,attempt)
+        issues=checked.issues
+        checkResults.push({attempt,candidate:structuredClone(result.strings),checks:checked.evidence})
+      }
+      if(!issues.length) {
         const rules=reviewRules(snapshot.policy,original.task,contracts)
         for(let pass=1;pass<=2;pass++) {
           const request=bounded(makeReviewRequest({instructions:writeRequest.instructions,input:{...writeRequest.input,task:original.task},candidate:result.strings,rules,pass}))
@@ -44,9 +51,9 @@ export function createAuthoringWorkflow({prepare,write,review,consume,options,ma
       if(!issues.length) {
         const strings=Object.freeze({...result.strings})
         const value=await consume(strings)
-        return {...result,strings,value,attempts:attempt,reviewed:true,reviews}
+        return {...result,strings,value,attempts:attempt,reviewed:true,reviews,checkResults}
       }
-      if(attempt>maxRevisions)return {status:'blocked',reason:'review',issues:[...issues],attempts:attempt,reviews}
+      if(attempt>maxRevisions)return {status:'blocked',reason:'review',issues:[...issues],attempts:attempt,reviews,checkResults}
     }
   }
 }

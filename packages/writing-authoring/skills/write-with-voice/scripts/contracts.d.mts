@@ -12,9 +12,13 @@ export interface TextContract { allowEmpty?:boolean; maxLength?:number; singleLi
 export interface WritingContext extends Context { slots?: string[]; textContracts?:Record<string,TextContract>; requiredTokens?: Record<string,string[]> }
 export interface WriteRequest { phase?:'write'; instructions: string; input: Prepared['input'] & {slots: string[]; requiredTokens: Record<string,string[]>;textContracts?:Record<string,TextContract>;revision?:{candidate:Record<string,string>;issues:string[]}}; outputSchema: Record<string,unknown> }
 export interface Written { strings: Record<string,string>; openQuestions: string[]; styleConflicts: string[] }
-export type WorkflowResult<T> = {status:'delivered'; strings: Readonly<Record<string,string>>; value:T; attempts:number; reviewed:true; reviews:ReviewEvidence[]; openQuestions:string[]; conflicts:Array<Conflict|string>} | {status:'blocked';reason:'style-conflict';conflicts:Array<Conflict|string>} | {status:'blocked';reason:'open-questions';openQuestions:string[]} | {status:'blocked';reason:'review';issues:string[];attempts:number;reviews:ReviewEvidence[]}
+export type WorkflowResult<T> = {status:'delivered'; strings: Readonly<Record<string,string>>; value:T; attempts:number; reviewed:true; reviews:ReviewEvidence[];checkResults:WorkflowCheckEvidence[]; openQuestions:string[]; conflicts:Array<Conflict|string>} | {status:'blocked';reason:'style-conflict';conflicts:Array<Conflict|string>} | {status:'blocked';reason:'open-questions';openQuestions:string[]} | {status:'blocked';reason:'review';issues:string[];attempts:number;reviews:ReviewEvidence[];checkResults:WorkflowCheckEvidence[]}
 export type Awaitable<T> = T | PromiseLike<T>
-export interface WorkflowCallbacks<T> { write(request:WriteRequest|ReviewRequest):Awaitable<Written|SemanticReview>; review?(request:ReviewRequest):Awaitable<SemanticReview>; maxRevisions?:number; maxRequestCharacters?:number; consume(strings:Readonly<Record<string,string>>):Awaitable<T>; options?:WorkflowOptions }
+export interface CandidateCheck {id:string;inspect(input:{context:WritingContext|(DocumentContext & {group:number;totalGroups:number});candidate:Record<string,string>;attempt:number}):Awaitable<{issues:string[]}>}
+export interface WorkflowCheckEvidence {attempt:number;candidate:Record<string,string>;checks:CheckEvidence[]}
+export interface DocumentCheckEvidence {group:number;attempt:number;checks:CheckEvidence[]}
+export interface CheckEvidence {id:string;issues:string[]}
+export interface WorkflowCallbacks<T> { checks?:CandidateCheck[]; write(request:WriteRequest|ReviewRequest):Awaitable<Written|SemanticReview>; review?(request:ReviewRequest):Awaitable<SemanticReview>; maxRevisions?:number; maxRequestCharacters?:number; consume(strings:Readonly<Record<string,string>>):Awaitable<T>; options?:WorkflowOptions }
 export interface RuleSet {profiles:string[]; rules:Array<{id:string;profiles:string[];pattern:string;message:string;openingOnly?:boolean}>}
 export interface AuditResult {profile:string;file:string;findings:Array<{ruleId:string;file:string;line:number;column:number;excerpt:string;message:string;severity:string}>;requiresReview:boolean;scope:string}
 
@@ -32,12 +36,13 @@ export interface ReviewEvidence {attempt:number;pass:number;candidate:Record<str
 export interface DocumentReviewRequest extends ReviewRequest { strings:Record<string,string>; documentGuide:string; group:number; totalGroups:number }
 export interface DocumentCheckpoint { metadata:{openQuestions:string[];conflicts:Array<Conflict|string>}; key:string; strings:Record<string,string>; reviews:SemanticReview[]; digest:string }
 export interface DocumentCallbacks<T> {
+  checks?:CandidateCheck[];
   write(request:WriteRequest):Awaitable<Written>;
   review(request:DocumentReviewRequest):Awaitable<SemanticReview>;
   consume(text:string):Awaitable<T>;
   options?:WorkflowOptions; maxRevisions?:number; maxRequestCharacters?:number; cacheKey?:string;
   checkpoint?:{load(key:string):Awaitable<DocumentCheckpoint|null|undefined>;save(key:string,record:DocumentCheckpoint):Awaitable<void>};
 }
-export type DocumentResult<T> = {status:'delivered';text:string;value:T;groups:Array<{group:number;parts:string[];cacheHit:boolean;attempts:number}>;notices:Array<{group:number;openQuestions:string[];conflicts:Array<Conflict|string>}>;protectedSegments:number} | {status:'blocked';reason:string;issues?:string[];conflicts?:Array<Conflict|string>;openQuestions?:string[];group?:number;completedGroups?:number;totalGroups?:number}
+export type DocumentResult<T> = {status:'delivered';text:string;value:T;groups:Array<{group:number;parts:string[];cacheHit:boolean;attempts:number}>;checkResults:DocumentCheckEvidence[];notices:Array<{group:number;openQuestions:string[];conflicts:Array<Conflict|string>}>;protectedSegments:number} | {status:'blocked';reason:string;issues?:string[];conflicts?:Array<Conflict|string>;openQuestions?:string[];group?:number;completedGroups?:number;totalGroups?:number;checkResults?:DocumentCheckEvidence[]}
 
 export interface ReviewRequest {phase:'review';instructions:string;input:WriteRequest['input'] & {candidate:Record<string,string>;units:ReviewUnit[];rules:ReviewRule[];reviewPass:number;runtimeContext:{phase:'review';policyProvidedBeforeWrite:boolean;candidateReturned:boolean;completedReviewPasses:number;consumerCalled:boolean;deliveryCondition:string}};outputSchema:Record<string,unknown>}

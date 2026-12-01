@@ -21,6 +21,10 @@ function check(){
  assert.equal(read(path.join(root,'.claude-plugin/marketplace.json')).plugins[0].version,v)
  assert.ok(fs.readFileSync(path.join(root,'README.md'),'utf8').includes(`https://img.shields.io/badge/version-${v}-blue`))
  assert.ok(fs.readFileSync(path.join(pkg,'README.md'),'utf8').includes(`https://img.shields.io/badge/version-${v}-blue`))
+ for(const file of [path.join(root,'README.md'),path.join(pkg,'README.md'),path.join(pkg,'docs/INSTALLATION.md')]){
+  const text=fs.readFileSync(file,'utf8').split('## 제작자의 변')[0]
+  for(const match of text.matchAll(/writing-authoring-kit@(\d+\.\d+\.\d+(?:-[a-z0-9.]+)?)/g))assert.equal(match[1],v,'Installation version mismatch: '+path.relative(root,file))
+ }
  assert.ok(fs.readFileSync(path.join(pkg,'LIFECYCLE.md'),'utf8').includes(`## ${v}`))
  assert.equal(p.private,false,'Public release must not be private');assert.equal(p.publishConfig?.access,'public');assert.equal(p.publishConfig?.registry,'https://registry.npmjs.org/');assert.ok(p.repository?.url?.startsWith('git+https://github.com/'));assert.equal(p.license,'MIT');assert.ok(fs.readFileSync(path.join(pkg,'LICENSE'),'utf8').startsWith('MIT License'))
  for(const key of ['dependencies','optionalDependencies','peerDependencies'])assert.equal(Object.keys(p[key]||{}).length,0)
@@ -88,7 +92,7 @@ if(cmd==='version'){
  const guides=fs.readdirSync(path.join(pkg,'docs')).filter(name=>name.endsWith('.md'))
  for(const file of [path.join(root,'README.md'),path.join(pkg,'README.md'),...guides.map(name=>path.join(pkg,'docs',name))]){
   const original=fs.readFileSync(file,'utf8'),marker=original.indexOf('## 제작자의 변'),end=marker<0?original.length:marker
-  const updated=original.slice(0,end).replaceAll(`Version ${old}`,`Version ${v}`).replaceAll(`version-${old}-blue`,`version-${v}-blue`).replaceAll(`-${old}.tgz`,`-${v}.tgz`).replaceAll(`-${old}.zip`,`-${v}.zip`)+original.slice(end)
+  const updated=original.slice(0,end).replaceAll(`Version ${old}`,`Version ${v}`).replaceAll(`version-${old}-blue`,`version-${v}-blue`).replaceAll(`writing-authoring-kit@${old}`,`writing-authoring-kit@${v}`).replaceAll(`-${old}.tgz`,`-${v}.tgz`).replaceAll(`-${old}.zip`,`-${v}.zip`)+original.slice(end)
   fs.writeFileSync(file,updated)
  }
  for(const name of guides)fs.copyFileSync(path.join(pkg,'docs',name),path.join(root,'docs/user',name))

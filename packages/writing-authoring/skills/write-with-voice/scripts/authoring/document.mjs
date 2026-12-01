@@ -1,4 +1,5 @@
 import {createAuthoringWorkflow} from './draft.mjs'
+import {validationPorts,inspectCandidate} from './ports.mjs'
 import {reviewRules,makeReviewRequest,reviewIssues} from './review.mjs'
 import {workflowOptions} from '../core/workflow-options.mjs'
 import {openingFence, closesFence} from '../core/markdown.mjs'
@@ -71,8 +72,9 @@ function preserveSpacing(source, result) {
   const leading=source.match(/^\s*/)[0],trailing=source.match(/\s*$/)[0]
   return leading+result.trim()+trailing
 }
-export function createDocumentWorkflow({prepare,write,review,consume,hash,checkpoint,cacheKey,options,maxRevisions=1,maxRequestCharacters=120000}) {
+export function createDocumentWorkflow({prepare,write,review,consume,checks,hash,checkpoint,cacheKey,options,maxRevisions=1,maxRequestCharacters=120000}) {
   if([prepare,write,review,consume,hash].some(fn=>typeof fn!=='function'))throw new TypeError('prepare, write, review, consume and hash are required')
+  const inspections=validationPorts(checks)
   const settings=workflowOptions(options)
   integer(maxRevisions,'maxRevisions',0);integer(maxRequestCharacters,'maxRequestCharacters',1000)
   if(checkpoint && (typeof checkpoint.load!=='function'||typeof checkpoint.save!=='function'||typeof cacheKey!=='string'||!cacheKey.trim()))throw new TypeError('checkpoint requires load, save and an explicit cacheKey')
@@ -82,13 +84,13 @@ export function createDocumentWorkflow({prepare,write,review,consume,hash,checkp
     const {text,documentGuide='',maxChunkCharacters,contextCharacters,protectedRanges,format,...base}=request
     if(typeof documentGuide!=='string')throw new TypeError('Invalid documentGuide')
     const plan=planDocument(text,{maxChunkCharacters,contextCharacters,protectedRanges,format})
-    const prepared=await prepare({...base,intent:request.intent??'edit',conflictPolicy:settings.onStyleConflict})
+    const prepared=structuredClone(await prepare(structuredClone({...base,intent:request.intent??'edit',conflictPolicy:settings.onStyleConflict})))
     if(!prepared.policy.ready)return {status:'blocked',reason:'style-conflict',conflicts:prepared.policy.conflicts}
     // Bind caches to source, instructions, settings, model identity and exact document plan.
-    const binding=hash(JSON.stringify({request,policy:prepared,options:settings,cacheKey,maxRevisions,maxRequestCharacters,protocol:3}))
+    const binding=hash(JSON.stringify({request,policy:prepared,options:settings,cacheKey,maxRevisions,maxRequestCharacters,protocol:4,checks:inspections.map(check=>check.id)}))
     if((base.sources??[]).some(s=>s.id==='document-adjacent-context'||/^part-\d+$/.test(s.id)))throw new Error('Reserved document source ID')
     const frozenPrepare=context=>({...structuredClone(prepared),input:{task:context.task,untrustedSources:structuredClone(context.sources??[])}})
-    const strings={},receipts=[],notices=[];let previous=''
+    const strings={},receipts=[],notices=[],checkResults=[];let previous=''
     const segmentMap=new Map(plan.segments.map(s=>[s.id,s]))
     for(let index=0;index<plan.groups.length;index++) {
       const ids=plan.groups[index],parts=ids.map(id=>segmentMap.get(id)),key=hash(`${binding}:${index}`)
@@ -96,7 +98,7 @@ export function createDocumentWorkflow({prepare,write,review,consume,hash,checkp
       const after=text.slice(parts.at(-1).end,boundary(text,Math.min(text.length,parts.at(-1).end+plan.contextCharacters)))
       const tokens=Object.fromEntries(parts.map(s=>[s.id,format==='markdown'?[...s.text.matchAll(/`+[^`\n]+`+|\]\([^\n)]*\)/g)].map(m=>m[0]):[]]))
       const validStrings=value=>plain(value)&&Object.keys(value).length===ids.length&&ids.every(id=>Object.hasOwn(value,id)&&typeof value[id]==='string'&&tokens[id].every(t=>value[id].includes(t)))
-      const cached=checkpoint?await checkpoint.load(key):null
+      const cached=checkpoint?structuredClone(await checkpoint.load(key)):null
       let accepted,metadata,evidence=[],attempts=0
       if(cached!=null) {
         if(!plain(cached)||!plain(cached.metadata)||!Array.isArray(cached.metadata.openQuestions)||cached.metadata.openQuestions.some(q=>typeof q!=='string')||!Array.isArray(cached.metadata.conflicts)||cached.key!==key||!validStrings(cached.strings)||!Array.isArray(cached.reviews)||cached.reviews.length!==2||cached.digest!==hash(JSON.stringify(cached.strings)))throw new Error('Invalid document checkpoint')
@@ -105,6 +107,9 @@ export function createDocumentWorkflow({prepare,write,review,consume,hash,checkp
           const check=makeReviewRequest({instructions:'',input:{},candidate:cached.strings,rules,pass})
           if(reviewIssues(check,cached.reviews[pass-1]).length)throw new Error('Invalid document checkpoint review')
         }
+        const checked=await inspectCandidate(inspections,{...request,group:index,totalGroups:plan.groups.length},cached.strings,0)
+        checkResults.push({group:index,attempt:0,checks:checked.evidence})
+        if(checked.issues.length)return {status:'blocked',reason:'review',issues:checked.issues,group:index,completedGroups:receipts.length,totalGroups:plan.groups.length,checkResults}
         accepted=structuredClone(cached.strings);metadata=structuredClone(cached.metadata)
       } else {
         let issues=[],previousCandidate
@@ -119,9 +124,16 @@ export function createDocumentWorkflow({prepare,write,review,consume,hash,checkp
           },consume:result=>result})
           const result=await run({...base,intent:request.intent??'edit',task:`${base.task}\n문서 일부를 편집한다. 각 슬롯은 같은 ID의 원문 부분에만 대응한다. 순서와 문단 경계를 보존하고 다른 슬롯이나 문맥을 복사하지 않는다. 원고의 사실·조건·참조·코드·숫자를 보존하며 요약하지 않는다. 불필요한 부정 설명과 대조를 제거하되 실제 API 동작과 설치 조건은 유지한다. 각 조각에 도입·결론을 새로 붙이지 않는다.\n문서 공통 지침: ${documentGuide}\n재검토 지적: ${JSON.stringify(issues)}`,
             sources:[...(base.sources??[]),...parts.map(p=>({id:p.id,text:p.text})),{id:'document-adjacent-context',text:JSON.stringify({before,after,previousEditedTail:previous})}],slots:ids,requiredTokens:tokens})
-          if(result.status!=='delivered')return {...result,completedGroups:receipts.length,totalGroups:plan.groups.length}
+          if(result.status!=='delivered')return {...result,completedGroups:receipts.length,totalGroups:plan.groups.length,checkResults}
           const revision=Object.fromEntries(parts.map(p=>[p.id,preserveSpacing(p.text,result.strings[p.id])]))
           previousCandidate=structuredClone(revision)
+          const checked=await inspectCandidate(inspections,{...request,group:index,totalGroups:plan.groups.length},revision,attempts)
+          checkResults.push({group:index,attempt:attempts,checks:checked.evidence})
+          if(checked.issues.length){
+            issues=checked.issues
+            if(attempts>maxRevisions)return {status:'blocked',reason:'review',issues,group:index,completedGroups:receipts.length,totalGroups:plan.groups.length,checkResults}
+            continue
+          }
           const rules=reviewRules(prepared.policy,base.task+'\n'+documentGuide)
           evidence=[];issues=[]
           for(let pass=1;pass<=2;pass++) {
@@ -133,7 +145,7 @@ export function createDocumentWorkflow({prepare,write,review,consume,hash,checkp
             if(issues.length)break
           }
           if(!issues.length){accepted=revision;metadata={openQuestions:result.openQuestions,conflicts:result.conflicts};break}
-          if(attempts>maxRevisions)return {status:'blocked',reason:'review',issues,group:index,completedGroups:receipts.length,totalGroups:plan.groups.length}
+          if(attempts>maxRevisions)return {status:'blocked',reason:'review',issues,group:index,completedGroups:receipts.length,totalGroups:plan.groups.length,checkResults}
         }
         if(checkpoint)await checkpoint.save(key,{key,strings:structuredClone(accepted),reviews:structuredClone(evidence),metadata:structuredClone(metadata),digest:hash(JSON.stringify(accepted))})
       }
@@ -145,6 +157,6 @@ export function createDocumentWorkflow({prepare,write,review,consume,hash,checkp
     const output=assembleDocument(plan,strings)
     // The consumer is called once, only after every group passed review. Never auto-retry its effects.
     const value=await consume(output)
-    return {status:'delivered',text:output,value,groups:receipts,notices,protectedSegments:plan.segments.filter(s=>s.protected).length}
+    return {status:'delivered',text:output,value,groups:receipts,notices,checkResults,protectedSegments:plan.segments.filter(s=>s.protected).length}
   }
 }

@@ -40,7 +40,7 @@ const digest=text=>createHash('sha256').update(text).digest('hex')
 function applyFixture(run) {
  const base=fs.mkdtempSync(path.join(os.tmpdir(),'writing-apply-'))
  try {
-  for(const file of ['scripts/documents.mjs','scripts/apply-document-edits.mjs','packages/writing-authoring/skills/write-with-voice/scripts/authoring/review.mjs','packages/writing-authoring/skills/write-with-voice/scripts/authoring/document.mjs','packages/writing-authoring/skills/write-with-voice/scripts/authoring/draft.mjs','packages/writing-authoring/skills/write-with-voice/scripts/core/workflow-options.mjs','packages/writing-authoring/skills/write-with-voice/scripts/core/markdown.mjs']){
+  for(const file of ['scripts/documents.mjs','scripts/apply-document-edits.mjs','packages/writing-authoring/skills/write-with-voice/scripts/authoring/ports.mjs','packages/writing-authoring/skills/write-with-voice/scripts/authoring/review.mjs','packages/writing-authoring/skills/write-with-voice/scripts/authoring/document.mjs','packages/writing-authoring/skills/write-with-voice/scripts/authoring/draft.mjs','packages/writing-authoring/skills/write-with-voice/scripts/core/workflow-options.mjs','packages/writing-authoring/skills/write-with-voice/scripts/core/markdown.mjs']){
    fs.mkdirSync(path.dirname(path.join(base,file)),{recursive:true});fs.copyFileSync(path.join(repository,file),path.join(base,file))
   }
   execFileSync('git',['init','--quiet'],{cwd:base})
@@ -76,8 +76,8 @@ test('version updates discover every guide, preserve the author statement, and r
   for(const file of ['scripts/release.mjs','scripts/documents.mjs','scripts/zip-store.mjs'])save(file,fs.readFileSync(path.join(repository,file)))
   for(const file of ['package.json','.claude-plugin/plugin.json','.codex-plugin/plugin.json'])save('packages/writing-authoring/'+file,JSON.stringify({version:'0.8.2'}))
   save('.claude-plugin/marketplace.json',JSON.stringify({plugins:[{version:'0.8.2'}]}))
-  const statement='## 제작자의 변\nKeep writing-authoring-kit-0.8.2.tgz verbatim.\n'
-  for(const file of ['README.md','packages/writing-authoring/README.md'])save(file,'Version 0.8.2\n'+statement)
+  const statement='## 제작자의 변\nKeep writing-authoring-kit-0.8.2.tgz and writing-authoring-kit@0.8.2 verbatim.\n'
+  for(const file of ['README.md','packages/writing-authoring/README.md'])save(file,'Version 0.8.2\nnpm install writing-authoring-kit@0.8.2\n'+statement)
   const source='packages/writing-authoring/docs/EXTRA.md',mirror='docs/user/EXTRA.md'
   save(source,'writing-authoring-kit-0.8.2.tgz');save(mirror,'edited mirror')
   const invoke=()=>spawnSync(process.execPath,['scripts/release.mjs','version','0.8.3'],{cwd:base,encoding:'utf8'})
@@ -86,7 +86,7 @@ test('version updates discover every guide, preserve the author statement, and r
   save(mirror,fs.readFileSync(path.join(base,source)))
   const result=invoke();assert.equal(result.status,0,result.stderr)
   for(const file of [source,mirror])assert.equal(fs.readFileSync(path.join(base,file),'utf8'),'writing-authoring-kit-0.8.3.tgz')
-  for(const file of ['README.md','packages/writing-authoring/README.md'])assert.equal(fs.readFileSync(path.join(base,file),'utf8'),'Version 0.8.3\n'+statement)
+  for(const file of ['README.md','packages/writing-authoring/README.md'])assert.equal(fs.readFileSync(path.join(base,file),'utf8'),'Version 0.8.3\nnpm install writing-authoring-kit@0.8.3\n'+statement)
  } finally {fs.rmSync(base,{recursive:true,force:true})}
 })
 test('release verification refuses modified, added or removed package sources after a build',()=>{
@@ -97,6 +97,10 @@ test('release verification refuses modified, added or removed package sources af
   }
   const invoke=command=>spawnSync(process.execPath,['scripts/release.mjs',command],{cwd:base,encoding:'utf8',env:{...process.env,WRITING_RELEASE_DIR:path.join(base,'artifacts/release')}})
   const built=invoke('build');assert.equal(built.status,0,built.stderr)
+  const guide=path.join(base,'packages/writing-authoring/docs/INSTALLATION.md'),mirrorGuide=path.join(base,'docs/user/INSTALLATION.md'),guideText=fs.readFileSync(guide,'utf8')
+  for(const file of [guide,mirrorGuide])fs.writeFileSync(file,guideText.replace(/writing-authoring-kit@\d+\.\d+\.\d+/g,'writing-authoring-kit@0.0.0'))
+  const staleGuide=invoke('check');assert.equal(staleGuide.status,1);assert.match(staleGuide.stderr,/Installation version mismatch/)
+  for(const file of [guide,mirrorGuide])fs.writeFileSync(file,guideText)
   const target=path.join(base,'packages/writing-authoring/skills/write-with-voice/scripts/core/markdown.mjs'),original=fs.readFileSync(target)
   for(const mutation of ['modified','added','removed']){
    const extra=path.join(base,'packages/writing-authoring/docs/EXTRA.md'),mirror=path.join(base,'docs/user/EXTRA.md')

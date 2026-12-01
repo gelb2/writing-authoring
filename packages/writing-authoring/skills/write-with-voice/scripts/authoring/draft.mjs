@@ -12,7 +12,7 @@ export function createAuthoringWorkflow({prepare, write, consume, options}) {
     if (!Array.isArray(slots)||!slots.length||slots.some(s=>typeof s!=='string'||!s.trim())||new Set(slots).size!==slots.length) throw new Error('slots must contain unique nonempty names')
     const required=request.requiredTokens ?? {}
     if (!object(required)||Object.entries(required).some(([key,tokens])=>!slots.includes(key)||!Array.isArray(tokens)||tokens.some(t=>typeof t!=='string'||!t))) throw new Error('Invalid requiredTokens')
-    const prepared=await prepare({...request,conflictPolicy:settings.onStyleConflict})
+    const prepared=structuredClone(await prepare(structuredClone({...request,conflictPolicy:settings.onStyleConflict})))
     if (!prepared.policy.ready) return {status:'blocked',reason:'style-conflict',conflicts:prepared.policy.conflicts}
     const outputSchema={type:'object',additionalProperties:false,required:['strings','openQuestions','styleConflicts'],properties:{
       strings:{type:'object',additionalProperties:false,required:slots,properties:Object.fromEntries(slots.map(key=>[key,{type:'string'}]))},

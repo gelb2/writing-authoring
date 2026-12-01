@@ -21,7 +21,7 @@ const prepared = prepareAuthoring({
 
 ## 작성한 문자열을 화면·문서에 전달하기
 
-`createAuthoringWorkflow({ write, review, consume, baseDir, options, maxRevisions })`는 작성·조건 검사·의미 검토를 거친 문자열을 `consume`에 전달합니다. 검토 지적이 있으면 다시 작성하며 기본 재작성 횟수는 1회입니다. `maxRevisions`로 조정합니다.
+`createAuthoringWorkflow({ write, review, consume, baseDir, options, maxRevisions, prepare, checks })`는 작성·조건 검사·의미 검토를 거친 문자열을 `consume`에 전달합니다. 검토 지적이 있으면 다시 작성하며 기본 재작성 횟수는 1회입니다. `maxRevisions`로 조정합니다.
 
 `review`를 생략하면 `write`를 검토에도 사용합니다. 어댑터는 호출에 전달된 `instructions`, `input`, `outputSchema`를 모델에 전달합니다. `phase`는 작성 시 `write`, 검토 시 `review`입니다. 별도의 검토 모델을 쓰려면 `review`를 제공합니다. 검토 응답은 `units`와 `rules` 배열입니다. 각 행에 `id`, `status`, `reason`, `relatedIds`를 반환합니다. `status`는 `pass`, `violation`, `uncertain`, `not_applicable` 중 하나이며, 문장 행에는 `not_applicable`을 쓸 수 없습니다. 문장 행은 규칙 ID를, 규칙 행은 문장 ID를 참조합니다. 통과 판정에는 비어 있지 않은 근거와 관련 ID가 필요합니다. 모든 ID를 한 번씩 판정해야 하며, 실행기가 누락·중복과 잘못된 참조를 검사합니다.
 
@@ -103,3 +103,27 @@ await author({
 검토를 끝내지 못하면 `status: 'blocked', reason: 'review'`와 지적을 반환하고 `consume`을 호출하지 않습니다. 응답 형식 오류·모델 호출 실패·입출력 한도 초과는 오류로 전달합니다. `maxRequestCharacters`의 기본값은 120,000이며 요청 전체의 JSON 길이입니다. 소비 프로젝트는 기존 문구 유지나 재시도를 결정합니다. 부분 초안과 검토 기록을 화면에 표시하지 않습니다.
 
 문장 행에는 `necessity`와 `contribution`도 반환합니다. `necessity`는 `information`, `structure`, `redundant`, `uncertain` 중 하나입니다. `contribution`에는 삭제할 때 사라지는 정보를 적습니다. 중복·판정 보류를 통과 상태로 반환해도 실행기가 전달을 막습니다. `structure`는 입력의 `allowsStructure`가 참인 제목·출처·빈 슬롯에만 사용할 수 있습니다. `runtimeContext`에는 소비 호출 전 상태와 완료한 검토 횟수가 들어갑니다. 원고 내용과 실행 절차를 구분해 판정합니다.
+
+## 호스트 정책과 추가 검사 연결하기
+
+`prepare(context)`를 주입하면 루트 API는 파일이나 저장된 워크플로 설정을 찾지 않습니다. 준비 함수는 공통 작성 규칙과 프로젝트 자료·문체를 합친 `Prepared`를 반환합니다. 순수 `/workflow` 진입점에서는 `prepare`가 필수입니다. 파일 기반 기본값을 사용하려면 루트 API에서 `prepare`를 생략합니다.
+
+`checks`는 `{ id, inspect }` 배열입니다. ID는 영문·숫자로 시작하며 영문·숫자·마침표·밑줄·하이픈으로 128자까지 지정합니다. 중복 ID는 거부합니다. `inspect`는 `{ context, candidate, attempt }` 복사본을 받고 `{ issues: string[] }`를 반환합니다. 지적이 없으면 빈 배열을 반환합니다. 원문·인용·수치의 승인 기준은 호스트가 정합니다.
+
+```js
+const author = createAuthoringWorkflow({
+  prepare: prepareWithYourPolicy,
+  write: callYourModel,
+  checks: [{
+    id: 'approved-count',
+    inspect: ({ candidate }) => ({
+      issues: candidate.body.includes('12개') ? [] : ['승인한 수량 12개를 보존한다.']
+    })
+  }],
+  consume: strings => saveYourText(strings.body)
+})
+```
+
+예제의 준비·모델·저장 함수는 호스트에서 제공합니다. 수량 검사는 이 예제의 요청에만 해당합니다. 임의의 글에서 수치·의미 보존을 판정하는 일반 검사로 쓰지 않습니다.
+
+검사는 등록 순서로 실행하며 첫 지적에서 멈춥니다. 재작성에는 검사 ID와 이유를 전달하고, 수정 후보는 첫 검사부터 다시 실행합니다. 각 검사는 독립된 입력 복사본을 받습니다. 잘못된 반환 형식이나 콜백 오류는 호출자에게 전달하며 `consume`을 실행하지 않습니다. 결과의 `checkResults`에는 실행한 검사 ID와 지적이 남습니다. 호스트가 콜백 안에서 수행하는 외부 작업은 호스트가 관리합니다.

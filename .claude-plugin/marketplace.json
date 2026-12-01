@@ -8,7 +8,7 @@
       "name": "writing-authoring",
       "source": "./packages/writing-authoring",
       "description": "근거와 사용자 목소리를 보존하는 한국어 글쓰기",
-      "version": "0.9.1"
+      "version": "0.10.0"
     }
   ],
   "metadata": {
