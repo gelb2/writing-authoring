@@ -24,7 +24,7 @@ export function saveSettings(baseDir,options) {
   staging=mkdtempSync(path.join(base,'.writing-authoring-settings-'))
   const next=path.join(staging,'next.json')
   fs.writeFileSync(next,JSON.stringify({schemaVersion:1,owner:'writing-authoring-kit',options:value},null,2)+'\n',{flag:'wx',mode:0o600})
-  const fd=fs.openSync(next,'r');try{fs.fsyncSync(fd)}finally{fs.closeSync(fd)}
+  const fd=fs.openSync(next,'r+');try{fs.fsyncSync(fd)}finally{fs.closeSync(fd)}
   readSettings(base)
   const now=existsSync(file)?readFileSync(file):null
   if((before===null)!==(now===null)||(before&& !before.equals(now))) throw new Error('Settings changed during save; preserved')
