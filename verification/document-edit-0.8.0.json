@@ -1,0 +1,644 @@
+{
+  "schemaVersion": 1,
+  "packageVersionUsed": "0.8.0",
+  "downloadedTarballSha256": "3731ac5f639b98a75a7719791722ab970014ed6d7cd8767ed28875aa9ef7ee2f",
+  "documents": [
+    {
+      "file": "CONTRIBUTING.md",
+      "originalHash": "de0efbaef442a19b0387b29895bb45193b43fa80f71ce925bd34e7d822efde90",
+      "resultHash": "de0efbaef442a19b0387b29895bb45193b43fa80f71ce925bd34e7d822efde90",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-7",
+            "part-9"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "README.md",
+      "originalHash": "fe4ba38e8cbbfbe87d1d09b41aa16397ee68ecc5ec0d87734018df1a1892cd94",
+      "resultHash": "cf050ceae40f4d66eb6dce2465dff882f890ac8af698e782de5f23ecc423d633",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17",
+            "part-19",
+            "part-21",
+            "part-25"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "TODO.md",
+      "originalHash": "9f4a6002eecd0c238e73520b7a33f92164ddc02807aa8ef2e4af2c2cc4675a38",
+      "resultHash": "9f4a6002eecd0c238e73520b7a33f92164ddc02807aa8ef2e4af2c2cc4675a38",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "docs/user/ARCHITECTURE.md",
+      "originalHash": "9a971ade7e1eb82b922f68f2f2b5c0b172b91d53b18e48a995b7358dec072972",
+      "resultHash": "9a971ade7e1eb82b922f68f2f2b5c0b172b91d53b18e48a995b7358dec072972",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "docs/user/INSTALLATION.md",
+      "originalHash": "3b7727e197795b2120c7db131e305185ed0548b67d2260f0e139a2963dd9407b",
+      "resultHash": "c4e347acdd8347ca23c34ea487d528bfa53d21106a7cd2193dd11bc752227298",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17",
+            "part-19",
+            "part-21",
+            "part-25",
+            "part-27",
+            "part-29",
+            "part-31"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "docs/user/LONG_DOCUMENTS.md",
+      "originalHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+      "resultHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "docs/user/USAGE.md",
+      "originalHash": "09a6591f1b05540107ae6eff5e1626fae110d0c02dbd03fabc21c9558c99e77b",
+      "resultHash": "271f4b1105c749cb467860b7775804c9cb78c15432dbf64dce5066e9f4eb83a4",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-17",
+            "part-21"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/CHANGELOG.md",
+      "originalHash": "4571b66c4b980a4cc4992fe5e079ff6261a5199358bc69527c66bc8637045f19",
+      "resultHash": "4571b66c4b980a4cc4992fe5e079ff6261a5199358bc69527c66bc8637045f19",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17",
+            "part-19"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/LIFECYCLE.md",
+      "originalHash": "4bed6c571ea85e0951208c7a086bbbf22200b78497b4ef4cba006a741e920651",
+      "resultHash": "4bed6c571ea85e0951208c7a086bbbf22200b78497b4ef4cba006a741e920651",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/NOTICE.md",
+      "originalHash": "0b9d9a05d2e31fef3d4d3b3a490504d60aa2d21b6284eb302daeef3eba4f24aa",
+      "resultHash": "0b9d9a05d2e31fef3d4d3b3a490504d60aa2d21b6284eb302daeef3eba4f24aa",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/README.md",
+      "originalHash": "ca4c2a286390a18d022340a923dfef57d4bea4186c2961a5d338bd53ee6bb2c5",
+      "resultHash": "5f589871a5626d6fefa0d24feffd7ab6abf7158a13b8a9e50573ade1ec5b6501",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17",
+            "part-19",
+            "part-21"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/agents/writing-editor.md",
+      "originalHash": "6d55b334e4af63aff2723b87ef0b8be3e708f12659875a84a33174b9fc58ddb9",
+      "resultHash": "6d55b334e4af63aff2723b87ef0b8be3e708f12659875a84a33174b9fc58ddb9",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/agents/writing-reviewer.md",
+      "originalHash": "44cd0a957a29fa9da7314bd95855008dcb6d132f20f0f8c1051f43a78671df43",
+      "resultHash": "44cd0a957a29fa9da7314bd95855008dcb6d132f20f0f8c1051f43a78671df43",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/docs/ARCHITECTURE.md",
+      "originalHash": "9a971ade7e1eb82b922f68f2f2b5c0b172b91d53b18e48a995b7358dec072972",
+      "resultHash": "9a971ade7e1eb82b922f68f2f2b5c0b172b91d53b18e48a995b7358dec072972",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/docs/INSTALLATION.md",
+      "originalHash": "3b7727e197795b2120c7db131e305185ed0548b67d2260f0e139a2963dd9407b",
+      "resultHash": "c4e347acdd8347ca23c34ea487d528bfa53d21106a7cd2193dd11bc752227298",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17",
+            "part-19",
+            "part-21",
+            "part-25",
+            "part-27",
+            "part-29",
+            "part-31"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/docs/LONG_DOCUMENTS.md",
+      "originalHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+      "resultHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/docs/USAGE.md",
+      "originalHash": "09a6591f1b05540107ae6eff5e1626fae110d0c02dbd03fabc21c9558c99e77b",
+      "resultHash": "271f4b1105c749cb467860b7775804c9cb78c15432dbf64dce5066e9f4eb83a4",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-17",
+            "part-21"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/SKILL.md",
+      "originalHash": "1bc18f6527efe6c21505cd787bcd43c613af027c97cf6ddbfc4f9b74bbae256a",
+      "resultHash": "c34af938e02a81e474d2321eae28f61845844888decceb3fb79a3a29ad55147d",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/authoring-contract.md",
+      "originalHash": "1c1d679c4e4e7ff34411577ea91fa41b8bc13d8d2863362f2872b158d45d3b2b",
+      "resultHash": "6a995de5a24095d0cbca06193e3c472db85dec9c5e74826dfb12404c29e0a43d",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/automation.md",
+      "originalHash": "027749b47a3a8d87e909fc5483569eb911492a0fc5c35111c2a349474346d771",
+      "resultHash": "027749b47a3a8d87e909fc5483569eb911492a0fc5c35111c2a349474346d771",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/embedded-workflow.md",
+      "originalHash": "5d1d7f064ec6dfb31d96e3603257312a102983770602318dbbb6fde9ebea8a3f",
+      "resultHash": "b1ed05e6c68f9ef8c3605e2976f23215c957445ee378ded01f94c2a8d369dfe5",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/long-documents.md",
+      "originalHash": "b0a4f857d9d0710bffd8fa422aeb1862284802c02d1cb7d6d3ad59cdeff73df2",
+      "resultHash": "32dd4fe54337fb8687d8657de59c849bf9a48f3cf7d715b1da9f4590ad7789fc",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/principles.md",
+      "originalHash": "3458e7fc2be2fbec85dc4163128fdb6ce9eee6a5f54def94ab5c28befb4445a4",
+      "resultHash": "aa0e218d1719677a83d86cbb99228b473b4d86e27e63eec3813f24648035f13c",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/profiles.md",
+      "originalHash": "c082f35ff983e5f34bcfdbcce28d7d666219934095bfdf84c742ec6cd48aa6c0",
+      "resultHash": "c082f35ff983e5f34bcfdbcce28d7d666219934095bfdf84c742ec6cd48aa6c0",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/review.md",
+      "originalHash": "d3efd9e8ff80b6ed3aad07bd09ba22e2db08a3c404bfe0075b69f369ba1799f9",
+      "resultHash": "d3efd9e8ff80b6ed3aad07bd09ba22e2db08a3c404bfe0075b69f369ba1799f9",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/rhetorical-antipatterns.md",
+      "originalHash": "d35f992326fcb61ac96a614d5624e3ea1a352dcffa90bef584596398d5ba2551",
+      "resultHash": "6d56bf41933fb4881f1fb30e4f77ea740a447bff76279dd0aca4b8efa16394d5",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/style-sources.md",
+      "originalHash": "2c5464617fb0f732faac222dc7359651c513386b0bd4384006e68618bed941dc",
+      "resultHash": "2c5464617fb0f732faac222dc7359651c513386b0bd4384006e68618bed941dc",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5"
+          ],
+          "cacheHit": false,
+          "attempts": 2
+        }
+      ],
+      "packageVersion": "0.8.0"
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/ui-text.md",
+      "originalHash": "764ff711a0af2a1d1ca5abf45a20a4163e7f3ae1a9500368f15f34b1a153017a",
+      "resultHash": "64b7106520a184e16e49e6c7382e70daaba695cfb01e317a4139a5069d15bf9d",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "packageVersion": "0.8.0"
+    }
+  ],
+  "manifestoUnchanged": true,
+  "reviewRejections": [
+    {
+      "file": "packages__writing-authoring__skills__write-with-voice__references__style-sources.md",
+      "issues": [
+        "part-3에서 ‘참조 순환이 생기지 않는다’가 삭제되었습니다. 외부 참조·상속 미지원에 따른 기술적 동작 설명이므로 불필요한 부정 설명에 해당하지 않으며, 원문의 사실·기능 의미 보존 조건에 따라 유지해야 합니다."
+      ]
+    }
+  ],
+  "manualReview": [
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/style-sources.md",
+      "issue": "Initial accepted edit changed directive register to polite explanatory register.",
+      "action": "Restored original, specified agent-instruction register and both technical conditions, reran installed 0.8.0 editing and semantic review. Final source unchanged."
+    }
+  ],
+  "changedDocuments": 13,
+  "reviewedDocuments": 28,
+  "postReviewEdits": [
+    "Version references updated from 0.8.0 to 0.8.1.",
+    "0.8.1 CHANGELOG and LIFECYCLE reviewed with installed 0.8.0; final changed-document count set to 13."
+  ],
+  "releaseDocumentHashes": {
+    "CONTRIBUTING.md": "de0efbaef442a19b0387b29895bb45193b43fa80f71ce925bd34e7d822efde90",
+    "README.md": "0e0274dab1a43eafd4cfad7355b77d1cae1c42bd603eed33df6082db2573bf95",
+    "TODO.md": "9f4a6002eecd0c238e73520b7a33f92164ddc02807aa8ef2e4af2c2cc4675a38",
+    "docs/user/ARCHITECTURE.md": "9a971ade7e1eb82b922f68f2f2b5c0b172b91d53b18e48a995b7358dec072972",
+    "docs/user/INSTALLATION.md": "ea848e8d39db06165869f4609ebae1d0c9ecf71a75309dc45a743fbdde394703",
+    "docs/user/LONG_DOCUMENTS.md": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+    "docs/user/USAGE.md": "271f4b1105c749cb467860b7775804c9cb78c15432dbf64dce5066e9f4eb83a4",
+    "packages/writing-authoring/CHANGELOG.md": "81d301cd3b4e38093d3859715fadaf62d62a0227b97a23a1f51e566df3f3b119",
+    "packages/writing-authoring/LIFECYCLE.md": "577307dab597efd349fd677e696bf9a70f79392637e52517ebecee5b2a3dab46",
+    "packages/writing-authoring/NOTICE.md": "0b9d9a05d2e31fef3d4d3b3a490504d60aa2d21b6284eb302daeef3eba4f24aa",
+    "packages/writing-authoring/README.md": "3ce307051af4946dba1639c13f2616a108871d46ac3982d110281da15cdc561c",
+    "packages/writing-authoring/agents/writing-editor.md": "6d55b334e4af63aff2723b87ef0b8be3e708f12659875a84a33174b9fc58ddb9",
+    "packages/writing-authoring/agents/writing-reviewer.md": "44cd0a957a29fa9da7314bd95855008dcb6d132f20f0f8c1051f43a78671df43",
+    "packages/writing-authoring/docs/ARCHITECTURE.md": "9a971ade7e1eb82b922f68f2f2b5c0b172b91d53b18e48a995b7358dec072972",
+    "packages/writing-authoring/docs/INSTALLATION.md": "ea848e8d39db06165869f4609ebae1d0c9ecf71a75309dc45a743fbdde394703",
+    "packages/writing-authoring/docs/LONG_DOCUMENTS.md": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+    "packages/writing-authoring/docs/USAGE.md": "271f4b1105c749cb467860b7775804c9cb78c15432dbf64dce5066e9f4eb83a4",
+    "packages/writing-authoring/skills/write-with-voice/SKILL.md": "c34af938e02a81e474d2321eae28f61845844888decceb3fb79a3a29ad55147d",
+    "packages/writing-authoring/skills/write-with-voice/references/authoring-contract.md": "6a995de5a24095d0cbca06193e3c472db85dec9c5e74826dfb12404c29e0a43d",
+    "packages/writing-authoring/skills/write-with-voice/references/automation.md": "027749b47a3a8d87e909fc5483569eb911492a0fc5c35111c2a349474346d771",
+    "packages/writing-authoring/skills/write-with-voice/references/embedded-workflow.md": "b1ed05e6c68f9ef8c3605e2976f23215c957445ee378ded01f94c2a8d369dfe5",
+    "packages/writing-authoring/skills/write-with-voice/references/long-documents.md": "32dd4fe54337fb8687d8657de59c849bf9a48f3cf7d715b1da9f4590ad7789fc",
+    "packages/writing-authoring/skills/write-with-voice/references/principles.md": "aa0e218d1719677a83d86cbb99228b473b4d86e27e63eec3813f24648035f13c",
+    "packages/writing-authoring/skills/write-with-voice/references/profiles.md": "c082f35ff983e5f34bcfdbcce28d7d666219934095bfdf84c742ec6cd48aa6c0",
+    "packages/writing-authoring/skills/write-with-voice/references/review.md": "d3efd9e8ff80b6ed3aad07bd09ba22e2db08a3c404bfe0075b69f369ba1799f9",
+    "packages/writing-authoring/skills/write-with-voice/references/rhetorical-antipatterns.md": "6d56bf41933fb4881f1fb30e4f77ea740a447bff76279dd0aca4b8efa16394d5",
+    "packages/writing-authoring/skills/write-with-voice/references/style-sources.md": "2c5464617fb0f732faac222dc7359651c513386b0bd4384006e68618bed941dc",
+    "packages/writing-authoring/skills/write-with-voice/references/ui-text.md": "64b7106520a184e16e49e6c7382e70daaba695cfb01e317a4139a5069d15bf9d"
+  }
+}

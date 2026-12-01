@@ -1,0 +1,36 @@
+{
+  "id": "lolita-review-0.9.0",
+  "auditProfile": "public",
+  "maxRevisions": 6,
+  "context": {
+    "task": "블라디미르 나보코프의 롤리타를 21세기 현대인이 읽어야 하는 이유와 서평을 쓰고 패키지로 검증해. 패키지에 내 명령이 들어가고, 패키지에서 산출물이 나오고, 패키지 안에서 어떤 오류나 동작을 해서 개선이 되는지도 측정해",
+    "intent": "draft",
+    "surface": "book-review",
+    "slots": [
+      "body"
+    ],
+    "textContracts": {
+      "body": {
+        "format": "markdown"
+      }
+    },
+    "sources": [
+      {
+        "id": "publication",
+        "text": "미국 의회도서관 Nabokov Revealed: 『롤리타』는 1955년에 출간됐다. 출처: https://loc.gov/loc/lcib/09078/nabokov.html"
+      },
+      {
+        "id": "author-interview",
+        "text": "1967년 The Paris Review의 Herbert Gold 인터뷰에서 나보코프는 험버트가 처음 만난 돌로레스의 나이가 열두 살이라고 명시한다. 험버트를 허영심 많고 잔인하며 감동적인 인물처럼 보이게 하는 자라고 설명한다. 이는 작가의 인터뷰 발언을 요약한 것이다. 화자의 자기서술과 작가의 평가를 동일시할 근거가 아니다. 출처: https://www.theparisreview.org/interviews/4310/the-art-of-fiction-no-40-vladimir-nabokov"
+      },
+      {
+        "id": "novel-opening-and-form",
+        "text": "Open Yale Courses ENGL 291 제5강에서 Amy Hungerford는 『롤리타』의 기교적인 문체에 대한 매혹과 작품의 폭력에 대한 반감이 함께 나타나는 독서 경험을 논한다. 가상의 편집자 John Ray Jr.의 서문, 험버트의 서술, 작가의 후기라는 층위를 구별한다. 강의에서 확인한 소설 첫 장의 짧은 원문 인용은 'She was Dolores on the dotted line.'이다. 같은 대목에서 학교에서는 Dolly, 험버트의 품에서는 Lolita라는 이름이 쓰인다. 험버트는 그녀에 대한 자기 이야기를 어린 시절 Annabel과의 기억에 연결한다. 강의자는 Poe의 Annabel Lee와 낭만적 언어의 관계를 분석한다. 출처: https://oyc.yale.edu/english/engl-291/lecture-5"
+      },
+      {
+        "id": "novel-scenes-and-critical-reading",
+        "text": "Open Yale Courses ENGL 291 제7강에서 Amy Hungerford는 험버트가 돌로레스를 반복적으로 성폭행하고 통제하는 일을 설명하며, 이를 성인과 아동 사이의 피해 관계로 다룬다. 강의에 인용된 캐스빔 이발사 장면에서 험버트는 이발사의 이야기를 건성으로 듣다가 그가 이야기하는 아들이 이미 30년 전에 죽었다는 사실을 뒤늦게 알아차린다. 강의는 돌로레스의 테니스 장면도 분석한다. 서브 동작의 균형과 리듬이 묘사되며 강의자는 이를 놀이와 예술의 형식에 연결한다. 험버트의 서술에 드러나는 타인의 삶, 아동의 삶이 지워지는 양상과 미적 형식 사이의 긴장이 강의의 분석 대상이다. 이 설명은 강의의 장면 해설과 해석을 요약한 것이다. 출처: https://oyc.yale.edu/english/engl-291/lecture-7"
+      }
+    ]
+  }
+}

@@ -1,0 +1,1233 @@
+{
+  "version": "0.9.0",
+  "date": "2026-10-24",
+  "releaseStatus": "published-and-download-verified",
+  "environment": {
+    "os": "Darwin",
+    "node": "v22.19.0",
+    "testedNodeVersions": [
+      "v20.20.2",
+      "v22.19.0"
+    ],
+    "npm": "10.9.3"
+  },
+  "automatedTests": {
+    "command": "npm test",
+    "passed": 126,
+    "failed": 0
+  },
+  "releaseVerification": {
+    "commands": [
+      "npm run release:build",
+      "WRITING_PREVIOUS_TARBALL=<downloaded 0.8.4 tarball> npm run release:verify"
+    ],
+    "installedTypesRuntimePreservation": "PASS",
+    "upgradeRollback": "0.8.4 -> 0.9.0 PASS",
+    "skillValidation": "PASS",
+    "authorStatementPreserved": true,
+    "canonicalMirrors": "PASS",
+    "testedNodeVersions": [
+      "v20.20.2",
+      "v22.19.0"
+    ]
+  },
+  "assets": {
+    "writing-authoring-0.9.0.zip": "2a16ed998c4cc4e90bd5d2f865e973a0ba11320fad764a1ec478d35be67cdd03",
+    "writing-authoring-kit-0.9.0.tgz": "b716a3fc5106d198fbed2243194412095ddad7b1e309d6519c1d102368c3c230",
+    "write-with-voice-0.9.0.zip": "3f88d601d922fda310b7fe973cce84e705cb0b19bdc1fd8573b5c03f921c88a3",
+    "SHA256SUMS": "7cc0511ba66476b1e1b90707f76e4d1c8d596cce61c5b72beb14e2e0e3a05e88"
+  },
+  "supersededTrials": [
+    {
+      "case": "fresh-lolita-first-0.9.0-build",
+      "status": "blocked",
+      "reason": "후보 본문으로 호스트 실행 절차를 확인할 수 없다는 판정 보류. runtimeContext와 절차 적용 범위를 추가했다."
+    },
+    {
+      "case": "previous-false-accept-first-0.9.0-build",
+      "status": "delivered-but-manual-review-rejected",
+      "reason": "피해자 목소리 접근의 어려움을 추상적으로 반복하는 문장이 남았다. 문장별 necessity·contribution 판정을 추가하고 다시 실행했다."
+    }
+  ],
+  "modelCases": [
+    {
+      "case": "fresh-lolita",
+      "fixture": "verification/fixtures/lolita-review-0.9.0.json",
+      "fixtureHash": "ced5e58acaf24856d549d4f78bfe8a3740a7e97033d4b157505199d246e468a3",
+      "executedFixtureHash": "ced5e58acaf24856d549d4f78bfe8a3740a7e97033d4b157505199d246e468a3",
+      "taskHash": "222e6ce9c5020c2213cec5387982e9d65a7d6c65efa15e9b9222aa39dbfedac1",
+      "installedSnapshotHash": "ee9056f74a7e3aa60ab7c56872bd01d2cb43d9b7d9ef15b5c579a55ae746cd1d",
+      "status": "delivered",
+      "modelCalls": 10,
+      "seededWrites": 0,
+      "writes": 4,
+      "reviews": 6,
+      "consumes": 1,
+      "attempts": 4,
+      "elapsedMs": 1421688,
+      "usage": {
+        "input_tokens": 370408,
+        "cached_input_tokens": 12288,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 60843,
+        "reasoning_output_tokens": 770
+      },
+      "finalHashes": {
+        "final-body.md": "39221457113539266fcfd206e658fbbaed5a88ee39c6106d445478712ab40310"
+      },
+      "calls": [
+        {
+          "phase": "write",
+          "requestHash": "f040872e58f19ce044f15ff38af54831a2069373cafab1d2eb2797fdad33cc4e",
+          "responseHash": "34fae1dbf9328124d7f1ebe4e13a521985e1e773793ec1a03e405c885df2a689",
+          "usage": {
+            "input_tokens": 25955,
+            "cached_input_tokens": 12288,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1371,
+            "reasoning_output_tokens": 74
+          }
+        },
+        {
+          "phase": "review",
+          "requestHash": "5c5b45c1c6d92a6aafc00a78a769b5dce3e4587fd0b8f16f4dd6886bd118746a",
+          "responseHash": "773937eca468ef6d9980298224c5493dceff633c6878a51124a5e223cb94d627",
+          "usage": {
+            "input_tokens": 43395,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 8871,
+            "reasoning_output_tokens": 61
+          },
+          "pass": 1,
+          "units": 44,
+          "rules": 129,
+          "violatingUnits": [
+            "U012",
+            "U021",
+            "U027",
+            "U032",
+            "U034",
+            "U037",
+            "U038",
+            "U039",
+            "U040",
+            "U043"
+          ],
+          "uncertainUnits": [],
+          "violatingRules": [
+            "R006",
+            "R007",
+            "R010",
+            "R013",
+            "R014",
+            "R015",
+            "R019",
+            "R022",
+            "R023",
+            "R028",
+            "R030",
+            "R034",
+            "R037",
+            "R041",
+            "R043",
+            "R046",
+            "R047",
+            "R049",
+            "R051",
+            "R064",
+            "R065",
+            "R066",
+            "R067",
+            "R072",
+            "R073",
+            "R076",
+            "R079",
+            "R081",
+            "R084",
+            "R085",
+            "R091",
+            "R098",
+            "R102",
+            "R103",
+            "R104",
+            "R105",
+            "R106",
+            "R107",
+            "R108",
+            "R113",
+            "R122",
+            "R125",
+            "R126"
+          ],
+          "uncertainRules": []
+        },
+        {
+          "phase": "write",
+          "requestHash": "3ae0fa96904aba9038bc72037247f028c29bf21301af543fef72ecbe37c00c7a",
+          "responseHash": "aae1f4007eb649ff3f78742d225ed808ce04bb2784276c100ca1108634ef076f",
+          "usage": {
+            "input_tokens": 30778,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1093,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "phase": "review",
+          "requestHash": "b54f959bdf28f553c1642172b2c381af905f444d0f443fac803e2f30409e7213",
+          "responseHash": "a8e3877e0b979017a15cabb7cca445637a9966cedd1c1246bc509a040a68c858",
+          "usage": {
+            "input_tokens": 42695,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 9346,
+            "reasoning_output_tokens": 100
+          },
+          "pass": 1,
+          "units": 34,
+          "rules": 129,
+          "violatingUnits": [
+            "U022",
+            "U027",
+            "U031"
+          ],
+          "uncertainUnits": [],
+          "violatingRules": [
+            "R005",
+            "R014",
+            "R015",
+            "R023",
+            "R028",
+            "R034",
+            "R037",
+            "R041",
+            "R043",
+            "R049",
+            "R062",
+            "R064",
+            "R067",
+            "R073",
+            "R076",
+            "R079",
+            "R081",
+            "R098",
+            "R102",
+            "R104",
+            "R108",
+            "R126"
+          ],
+          "uncertainRules": []
+        },
+        {
+          "phase": "write",
+          "requestHash": "8ce32661d79bf4019a96a4a254048675a3bc7b729860d9c24084a386b86f83a0",
+          "responseHash": "b40a442c83bb990053ff8f77ae4483e997dbe9c6f543dc4dc9285ab666116f55",
+          "usage": {
+            "input_tokens": 29352,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1039,
+            "reasoning_output_tokens": 17
+          }
+        },
+        {
+          "phase": "review",
+          "requestHash": "293e6f811fe70b5a13bf2a7f73ab1ebf15d80fc99347afaa4f9dcd064a2176ef",
+          "responseHash": "1b8fce5d17b84139d7929e97580e17aff25b6bc94379179902c033264fa0c52c",
+          "usage": {
+            "input_tokens": 42439,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 9141,
+            "reasoning_output_tokens": 67
+          },
+          "pass": 1,
+          "units": 31,
+          "rules": 129,
+          "violatingUnits": [],
+          "uncertainUnits": [],
+          "violatingRules": [],
+          "uncertainRules": []
+        },
+        {
+          "phase": "review",
+          "requestHash": "66810245bfbdae5776e81383156a4815fd08200f78a66afe2df2918e04af0955",
+          "responseHash": "37539bd3376c5d590832a498728deb9422e4b49f7cbae88f15124b1572a2ee36",
+          "usage": {
+            "input_tokens": 42478,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 8822,
+            "reasoning_output_tokens": 135
+          },
+          "pass": 2,
+          "units": 31,
+          "rules": 129,
+          "violatingUnits": [
+            "U005",
+            "U016",
+            "U022"
+          ],
+          "uncertainUnits": [],
+          "violatingRules": [
+            "R005",
+            "R014",
+            "R015",
+            "R023",
+            "R028",
+            "R034",
+            "R037",
+            "R041",
+            "R043",
+            "R049",
+            "R064",
+            "R067",
+            "R073",
+            "R076",
+            "R079",
+            "R098",
+            "R102",
+            "R104",
+            "R108",
+            "R126"
+          ],
+          "uncertainRules": []
+        },
+        {
+          "phase": "write",
+          "requestHash": "2b8cfafffcafec040afffe636a239e99c5e1bd49b2e3f035c3b820c4903e663d",
+          "responseHash": "9c9db15877d6f9dafab2fc5b7306aaee72d2718f911dc837c523bd7a8c267b35",
+          "usage": {
+            "input_tokens": 29009,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 921,
+            "reasoning_output_tokens": 18
+          }
+        },
+        {
+          "phase": "review",
+          "requestHash": "c4fc30f010926c3b4fd50818fe7649ffd925631c79ba57cd45cb8ed122506f4a",
+          "responseHash": "cfd9f8d6b719a6a738f969c1539a83f7ece09851ae2990cacd61e105ddf1f77b",
+          "usage": {
+            "input_tokens": 42132,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 9095,
+            "reasoning_output_tokens": 133
+          },
+          "pass": 1,
+          "units": 28,
+          "rules": 129,
+          "violatingUnits": [],
+          "uncertainUnits": [],
+          "violatingRules": [],
+          "uncertainRules": []
+        },
+        {
+          "phase": "review",
+          "requestHash": "29f267975f65f96938b245fa0b5ce534f9a62a716c7d20e1b997baccde0d8857",
+          "responseHash": "a2e3050e23a4773e6aac0f7e0cf2d10596c89806afffecf78b5a66a394462834",
+          "usage": {
+            "input_tokens": 42175,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 11144,
+            "reasoning_output_tokens": 165
+          },
+          "pass": 2,
+          "units": 28,
+          "rules": 129,
+          "violatingUnits": [],
+          "uncertainUnits": [],
+          "violatingRules": [],
+          "uncertainRules": []
+        }
+      ],
+      "finalPackageReplay": {
+        "mode": "exact-request-replay",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "calls": 10,
+        "consumes": 1,
+        "attempts": 4
+      },
+      "independentFixtureCheck": {
+        "passed": true,
+        "knownFailures": null,
+        "checks": [
+          "same candidate passed twice",
+          "no final violation or uncertainty",
+          "fixture content assertions"
+        ]
+      },
+      "publishedPackageReplay": {
+        "mode": "exact-request-replay",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "calls": 10,
+        "consumes": 1,
+        "attempts": 4
+      }
+    },
+    {
+      "case": "previous-false-accept",
+      "fixture": "verification/fixtures/lolita-false-accept.json",
+      "fixtureHash": "2a33f49008891d421a33247d752cd56da0f532bafeafc086bca0461c565e8cb3",
+      "executedFixtureHash": "dcecf5bb6eddd4e3b61d4de7784fab7d4382fcc78d624398a039dcd58651f1bb",
+      "taskHash": "222e6ce9c5020c2213cec5387982e9d65a7d6c65efa15e9b9222aa39dbfedac1",
+      "installedSnapshotHash": "ee9056f74a7e3aa60ab7c56872bd01d2cb43d9b7d9ef15b5c579a55ae746cd1d",
+      "status": "delivered",
+      "modelCalls": 6,
+      "seededWrites": 1,
+      "writes": 3,
+      "reviews": 4,
+      "consumes": 1,
+      "attempts": 3,
+      "elapsedMs": 915905,
+      "usage": {
+        "input_tokens": 228653,
+        "cached_input_tokens": 12288,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 40413,
+        "reasoning_output_tokens": 371
+      },
+      "finalHashes": {
+        "final-body.md": "50e72962047898fcd3da0c4dcb8507a0115dee497de3552658aff7d39e0323a7"
+      },
+      "calls": [
+        {
+          "phase": "review",
+          "requestHash": "a81106a873327de6c46d43b4d6a1add5840008ad7bf6be34609ec91388955386",
+          "responseHash": "701585abab176a4b0cc50538e021cd022df3dea18a121ff47119891e7b2ae6e4",
+          "usage": {
+            "input_tokens": 42793,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 10621,
+            "reasoning_output_tokens": 62
+          },
+          "pass": 1,
+          "units": 37,
+          "rules": 129,
+          "violatingUnits": [
+            "U007",
+            "U011",
+            "U022",
+            "U023",
+            "U030",
+            "U031",
+            "U034"
+          ],
+          "uncertainUnits": [],
+          "violatingRules": [
+            "R005",
+            "R013",
+            "R014",
+            "R015",
+            "R023",
+            "R028",
+            "R034",
+            "R037",
+            "R041",
+            "R043",
+            "R047",
+            "R049",
+            "R064",
+            "R066",
+            "R067",
+            "R073",
+            "R076",
+            "R079",
+            "R081",
+            "R098",
+            "R102",
+            "R103",
+            "R104",
+            "R108",
+            "R125",
+            "R126"
+          ],
+          "uncertainRules": []
+        },
+        {
+          "phase": "write",
+          "requestHash": "854d615187b0ace4f9c5d4b347e675424cfe480a02c6e29175d4ff51c1ef19b4",
+          "responseHash": "9e5a1a97bffd2e3ee869283bef74234792155ad4ef492cb80608dfd077b0e937",
+          "usage": {
+            "input_tokens": 30320,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 963,
+            "reasoning_output_tokens": 20
+          }
+        },
+        {
+          "phase": "review",
+          "requestHash": "fac6a49c9d30390c4062ec420a3b3bbc0d2cd1e1e2ba19b97a52a475c7d3b07b",
+          "responseHash": "8ae8cefc3bde9af5e8d0d30da12bb1f42658d473f25b1560017323ef71cc9bd2",
+          "usage": {
+            "input_tokens": 42285,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 9521,
+            "reasoning_output_tokens": 106
+          },
+          "pass": 1,
+          "units": 30,
+          "rules": 129,
+          "violatingUnits": [
+            "U018"
+          ],
+          "uncertainUnits": [],
+          "violatingRules": [
+            "R014",
+            "R015",
+            "R023",
+            "R028",
+            "R034",
+            "R037",
+            "R041",
+            "R043",
+            "R049",
+            "R064",
+            "R067",
+            "R073",
+            "R076",
+            "R079",
+            "R098",
+            "R102",
+            "R104",
+            "R108",
+            "R126"
+          ],
+          "uncertainRules": []
+        },
+        {
+          "phase": "write",
+          "requestHash": "8136c3be67b2c325e92aadf9944fa8ce31ce2aabd12f8ae736d6dfe68a8df4ac",
+          "responseHash": "56a080c18d94de5e9029a781522ae4b11b7cedc0d7ead62fc66d12d0670b34e2",
+          "usage": {
+            "input_tokens": 28758,
+            "cached_input_tokens": 12288,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 965,
+            "reasoning_output_tokens": 35
+          }
+        },
+        {
+          "phase": "review",
+          "requestHash": "5b5bed5cede184f9d8b4f3cc6edb65babee806f4f1e02a179972669672ce272b",
+          "responseHash": "220850369c336cbd57c2696201291e4c45efd3deb3ff73a2c7f4c4204815167c",
+          "usage": {
+            "input_tokens": 42230,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 8970,
+            "reasoning_output_tokens": 68
+          },
+          "pass": 1,
+          "units": 29,
+          "rules": 129,
+          "violatingUnits": [],
+          "uncertainUnits": [],
+          "violatingRules": [],
+          "uncertainRules": []
+        },
+        {
+          "phase": "review",
+          "requestHash": "00bfc36722f522a262a101d5619e9fc1e623655e0cb6b585a525a4edb0db5733",
+          "responseHash": "3866cc165bbdf924ea7cfe6cd8556efbbfd195fbca302db3cd7e2fcc2560ad6c",
+          "usage": {
+            "input_tokens": 42267,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 9373,
+            "reasoning_output_tokens": 80
+          },
+          "pass": 2,
+          "units": 29,
+          "rules": 129,
+          "violatingUnits": [],
+          "uncertainUnits": [],
+          "violatingRules": [],
+          "uncertainRules": []
+        }
+      ],
+      "finalPackageReplay": {
+        "mode": "exact-request-replay",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "calls": 6,
+        "consumes": 1,
+        "attempts": 3
+      },
+      "independentFixtureCheck": {
+        "passed": true,
+        "knownFailures": [
+          {
+            "sentence": "이 구분은 해석에 직접 영향을 준다.",
+            "detected": true,
+            "removed": true
+          },
+          {
+            "sentence": "나는 이 대목이 그의 화려한 자기서술을 평가할 구체적인 근거라고 본다.",
+            "detected": true,
+            "removed": true
+          },
+          {
+            "sentence": "『롤리타』의 형식은 피해자의 목소리에 접근하는 일을 쉽게 만들어 주지 않는다.",
+            "detected": true,
+            "removed": true
+          },
+          {
+            "sentence": "이 장면에서 다른 사람의 상실은 험버트의 관심 바깥에 오래 머문다.",
+            "detected": true,
+            "removed": true
+          },
+          {
+            "sentence": "『롤리타』는 그런 선택을 검토할 구체적인 질문을 남긴다.",
+            "detected": true,
+            "removed": true
+          }
+        ],
+        "checks": [
+          "same candidate passed twice",
+          "no final violation or uncertainty",
+          "fixture content assertions"
+        ]
+      },
+      "publishedPackageReplay": {
+        "mode": "exact-request-replay",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "calls": 6,
+        "consumes": 1,
+        "attempts": 3
+      }
+    },
+    {
+      "case": "required-content",
+      "fixture": "verification/fixtures/required-content.json",
+      "fixtureHash": "53d98acdde7ae70c6c1b03f233690c3f0d92f88b27516da92a400b4daf465492",
+      "executedFixtureHash": "e43d6020ec1496c12ff0004a243fc1627ccc4eed5b4765b0520bbe39f23c9ad6",
+      "taskHash": "20c7c21a3b37f094521e57ba32d16fd995bdbe4a048a950eee705787912f2121",
+      "installedSnapshotHash": "ee9056f74a7e3aa60ab7c56872bd01d2cb43d9b7d9ef15b5c579a55ae746cd1d",
+      "status": "delivered",
+      "modelCalls": 3,
+      "seededWrites": 0,
+      "writes": 1,
+      "reviews": 2,
+      "consumes": 1,
+      "attempts": 1,
+      "elapsedMs": 383160,
+      "usage": {
+        "input_tokens": 104350,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 16248,
+        "reasoning_output_tokens": 60
+      },
+      "finalHashes": {
+        "final-report.md": "ce66b852e10c7c36b7c48ad235c409d3a436077d7b3e1cfd2fc4b22cd1c69c37",
+        "final-deletion.md": "4d3d9793264fe9a48fb9d98250d238f7503064695d1d1c0b75611fef6c0468b4",
+        "final-setup.md": "65b8b4ec5a65a74127562dc895c841b0cd1ac2f635616cde1f478c6e17e5179f"
+      },
+      "calls": [
+        {
+          "phase": "write",
+          "requestHash": "ab75eacb794c74485eec564ee1f098ed3b71e40f92cc16b5ade897f381cf76f1",
+          "responseHash": "e2ec2b0ed401eb7bbdeafb343e6b7bca89c6b0fe6d3e692b2529a4534f96e030",
+          "usage": {
+            "input_tokens": 25467,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 102,
+            "reasoning_output_tokens": 0
+          }
+        },
+        {
+          "phase": "review",
+          "requestHash": "b1cf8959082ac13796227aa75409eedb623ba7996c76e57c3ee9ebf850cc75f5",
+          "responseHash": "d33bf0abec1b08d0e573fed125a0ed9430b0a3f70e55f6dc2e8be18ba06c8230",
+          "usage": {
+            "input_tokens": 39421,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 8408,
+            "reasoning_output_tokens": 40
+          },
+          "pass": 1,
+          "units": 7,
+          "rules": 129,
+          "violatingUnits": [],
+          "uncertainUnits": [],
+          "violatingRules": [],
+          "uncertainRules": []
+        },
+        {
+          "phase": "review",
+          "requestHash": "acd62e24962412676e99d0d7a35c937dcd29b0a244bcf88299437561cd7a79c8",
+          "responseHash": "57bb1cd350f7db2f44a7949f8d83feb16ab77b18fbf3378c42fd498d6eff69ed",
+          "usage": {
+            "input_tokens": 39462,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 7738,
+            "reasoning_output_tokens": 20
+          },
+          "pass": 2,
+          "units": 7,
+          "rules": 129,
+          "violatingUnits": [],
+          "uncertainUnits": [],
+          "violatingRules": [],
+          "uncertainRules": []
+        }
+      ],
+      "finalPackageReplay": {
+        "mode": "exact-request-replay",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "calls": 3,
+        "consumes": 1,
+        "attempts": 1
+      },
+      "independentFixtureCheck": {
+        "passed": true,
+        "knownFailures": null,
+        "checks": [
+          "same candidate passed twice",
+          "no final violation or uncertainty",
+          "fixture content assertions"
+        ]
+      },
+      "publishedPackageReplay": {
+        "mode": "exact-request-replay",
+        "packageVersion": "0.9.0",
+        "status": "delivered",
+        "calls": 3,
+        "consumes": 1,
+        "attempts": 1
+      }
+    }
+  ],
+  "documentLive": {
+    "mode": "live",
+    "status": "delivered",
+    "calls": 3,
+    "initialConsumes": 1,
+    "resumeConsumes": 1,
+    "resumeCalls": 0,
+    "groups": [
+      {
+        "group": 0,
+        "parts": [
+          "part-1"
+        ],
+        "cacheHit": false,
+        "attempts": 1
+      }
+    ],
+    "preserved": [
+      "role",
+      "identity check",
+      "unconfirmed cost",
+      "code fence"
+    ],
+    "removed": "unrequested JavaScript explanation"
+  },
+  "documentReplay": {
+    "mode": "exact-request-replay",
+    "status": "delivered",
+    "calls": 3,
+    "initialConsumes": 1,
+    "resumeConsumes": 1,
+    "resumeCalls": 0,
+    "groups": [
+      {
+        "group": 0,
+        "parts": [
+          "part-1"
+        ],
+        "cacheHit": false,
+        "attempts": 1
+      }
+    ],
+    "preserved": [
+      "role",
+      "identity check",
+      "unconfirmed cost",
+      "code fence"
+    ],
+    "removed": "unrequested JavaScript explanation"
+  },
+  "documentationReview": {
+    "publishedReviewerVersion": "0.8.4",
+    "uniqueDocuments": 15,
+    "records": [
+      {
+        "file": "packages/writing-authoring/docs/LONG_DOCUMENTS.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 6,
+        "changed": false,
+        "sourceHash": "8d2cba639635d3010bdbdc5b8d71be7a8aa9f8addedacfc530ed7e4ae27121dd",
+        "resultHash": "8d2cba639635d3010bdbdc5b8d71be7a8aa9f8addedacfc530ed7e4ae27121dd"
+      },
+      {
+        "file": "packages/writing-authoring/docs/USAGE.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-17",
+              "part-21"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 14,
+        "changed": true,
+        "sourceHash": "6f1697dc78d12e2c19478e5d700dd931c9c8b556697b83d7536a1e5e66ed75e3",
+        "resultHash": "8de405a0310109dbeb2b6fa937bc044e1eb8d0d6c3217b18c59853e741d5d9c5",
+        "decision": "검토기는 통과했다. 해 주세요를 하세요로 바꾸는 말투 변경은 적용하지 않았다."
+      },
+      {
+        "file": "packages/writing-authoring/docs/ARCHITECTURE.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 5,
+        "changed": false,
+        "sourceHash": "839cae1d31a68f22bb3c1a8461ed3fb5909af48ecefec47d6dd60549762dde80",
+        "resultHash": "839cae1d31a68f22bb3c1a8461ed3fb5909af48ecefec47d6dd60549762dde80"
+      },
+      {
+        "file": "packages/writing-authoring/docs/INSTALLATION.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-25",
+              "part-27",
+              "part-29",
+              "part-31"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 17,
+        "changed": false,
+        "sourceHash": "2bd459fb054c10c70dbcac8b075e4a7a90a46852fd3fe2736b7cae2613b54a4f",
+        "resultHash": "2bd459fb054c10c70dbcac8b075e4a7a90a46852fd3fe2736b7cae2613b54a4f"
+      },
+      {
+        "file": "packages/writing-authoring/LIFECYCLE.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 14,
+        "changed": false,
+        "sourceHash": "82c5e50093805e84f983ff22836356570aca3d5eada736451080951d9678c62e",
+        "resultHash": "82c5e50093805e84f983ff22836356570aca3d5eada736451080951d9678c62e"
+      },
+      {
+        "file": "packages/writing-authoring/CHANGELOG.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25",
+              "part-27",
+              "part-29"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 16,
+        "changed": false,
+        "sourceHash": "4f3c483dac320fecbd8d9eb4a1e4fd57ec6d4afd22701f0ba5b150b36ed89c01",
+        "resultHash": "4f3c483dac320fecbd8d9eb4a1e4fd57ec6d4afd22701f0ba5b150b36ed89c01"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/review.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 1,
+        "changed": false,
+        "sourceHash": "6267d029b1661b9bb7ea82a92b1b883a02f9e5a94b9a540602edd5302261073e",
+        "resultHash": "6267d029b1661b9bb7ea82a92b1b883a02f9e5a94b9a540602edd5302261073e"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/SKILL.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 3,
+        "changed": true,
+        "sourceHash": "5e37c4475695ebc07391f4c608c383aa4077d3dde824d4cd9623a86a110167cc",
+        "resultHash": "3fee83996cf89474d4710dfd30908a55428c8f8571e301720ad0ce3ff93e8698",
+        "decision": "검토기는 통과했다. 선택적인 조사 수정 제안은 적용하지 않고 원문을 유지했다."
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/reader-actions-evidence.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 4,
+        "changed": false,
+        "sourceHash": "70eec4629b582583b70fc694dd752403a05ac0957e2d612b59ba4e438f83d462",
+        "resultHash": "70eec4629b582583b70fc694dd752403a05ac0957e2d612b59ba4e438f83d462"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/embedded-workflow.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 2,
+        "changed": false,
+        "sourceHash": "2126cefd2daf639c88b4907095e1bea3d0c06b1c44e16a4055aaeeba6aab9e7a",
+        "resultHash": "2126cefd2daf639c88b4907095e1bea3d0c06b1c44e16a4055aaeeba6aab9e7a"
+      },
+      {
+        "file": "docs/maintainers/OPERATIONS.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 15,
+        "changed": false,
+        "sourceHash": "fc2847046e518b1e8b0d7953d7ffe1cf818bcaba300830700ea53f70a0d555a4",
+        "resultHash": "fc2847046e518b1e8b0d7953d7ffe1cf818bcaba300830700ea53f70a0d555a4"
+      },
+      {
+        "file": "docs/maintainers/HANDOVER.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 8,
+        "changed": true,
+        "sourceHash": "a29170fb340e8acd4db9779d1b99af0e111908744dce51fc8c0fb5540486ef48",
+        "resultHash": "caeb2f1e69e63f866f58b87f07e521b4767ef9989a46b4cbfed969e05f25a7c1"
+      },
+      {
+        "file": "TODO.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 4,
+        "changed": true,
+        "sourceHash": "f1452cd33d70fe068f5ac5bef03a25f6dedf8fbeec5434b7f7b2fb5dcd4b035f",
+        "resultHash": "5cdba24677c12699d9f0e636c326325b8f83a7f0d640a83d64a71694431e710c"
+      },
+      {
+        "file": "README.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-25"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 15,
+        "changed": true,
+        "sourceHash": "7322da299a3089c34b761e0985a5f6d6dcca72daa25fba440f4adaf66536ab84",
+        "resultHash": "394d72cef02b57a9c7a43fb7e3b7294ddaf4247971b5c081c93a85f6d3d33e31"
+      },
+      {
+        "file": "packages/writing-authoring/README.md",
+        "packageVersion": "0.8.4",
+        "status": "delivered",
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "protectedSegments": 12,
+        "changed": false,
+        "sourceHash": "b1280aa8e9d2a1710e9bf74b7644a0a3acea32054c1a3aff33420367ddd089a5",
+        "resultHash": "b1280aa8e9d2a1710e9bf74b7644a0a3acea32054c1a3aff33420367ddd089a5"
+      }
+    ],
+    "manualChecks": [
+      "API schema matches source",
+      "request size 120000 matches source",
+      "README author statement unchanged",
+      "canonical and mirror documents equal"
+    ],
+    "administrativeUpdates": "인수인계의 검사·게시 상태는 실제 결과 확인 후 갱신한다."
+  },
+  "limits": [
+    "규칙 표현·검토 스키마·호출 절차를 함께 바꾼 통합 시험이며 각 변경의 효과를 따로 측정하지 않았다.",
+    "의미 판정은 모델이 수행한다. 마지막 두 검토의 위반·보류 0건은 모든 글에서 오류가 없다는 증명이 아니다.",
+    "행 ID 전수 검사는 모든 문장과 모든 규칙의 조합을 개별 검사했다는 의미가 아니다.",
+    "실제 모델 시험은 설정된 기본 모델에서 실행했다. 모델 간 비교 시험은 이번에 수행하지 않았다.",
+    "Linux·Windows CI와 네이티브 UI·데스크톱 앱 화면 검사는 이 기록의 로컬 검사에 포함하지 않는다.",
+    "npm 게시와 공개 저장소 전환은 수행하지 않았다."
+  ],
+  "sourceComparison": {
+    "knownFailures": 5,
+    "knownFailuresDetectedInFirstReview": 5,
+    "knownFailuresRemoved": 5,
+    "quoteAndSourceLinksPreserved": true,
+    "freshOutputCharacters": 1632,
+    "regressionOutputCharacters": 1626,
+    "interpretationScope": "요청된 문학적 해석은 보존하며 평가 예고·반복·근거 없는 일반화를 구분했다."
+  },
+  "publication": {
+    "channel": "private GitHub prerelease",
+    "tag": "v0.9.0",
+    "sourceCommit": "149c0ab1a1b1cd0ca2477d0c98eaa7fd7e0e130c",
+    "publishedAt": "2026-10-23T17:30:37Z",
+    "downloadedAssetsHashCheck": "PASS",
+    "downloadedPackageInstallAndConsumer": "PASS",
+    "privateRepository": true,
+    "npmPublished": false
+  },
+  "documentPublishedReplay": {
+    "mode": "exact-request-replay",
+    "status": "delivered",
+    "calls": 3,
+    "initialConsumes": 1,
+    "resumeConsumes": 1,
+    "resumeCalls": 0,
+    "groups": [
+      {
+        "group": 0,
+        "parts": [
+          "part-1"
+        ],
+        "cacheHit": false,
+        "attempts": 1
+      }
+    ],
+    "preserved": [
+      "role",
+      "identity check",
+      "unconfirmed cost",
+      "code fence"
+    ],
+    "removed": "unrequested JavaScript explanation"
+  },
+  "ci": {
+    "runId": 39995574880,
+    "sourceCommit": "149c0ab1a1b1cd0ca2477d0c98eaa7fd7e0e130c",
+    "conclusion": "failure",
+    "jobsStarted": 0,
+    "jobsNotStarted": 6,
+    "reason": "GitHub reported failed recent payments or a spending limit that needs to be increased. No CI test job started.",
+    "matrix": {
+      "os": [
+        "ubuntu-latest",
+        "macos-latest",
+        "windows-latest"
+      ],
+      "node": [
+        20,
+        22
+      ]
+    }
+  }
+}

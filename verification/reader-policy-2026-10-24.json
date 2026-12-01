@@ -1,0 +1,169 @@
+{
+  "date": "2026-10-24",
+  "packageVersion": "0.8.4",
+  "scope": "unreleased working-tree changes",
+  "environment": {
+    "platform": "darwin",
+    "architecture": "arm64",
+    "node": "v22.19.0"
+  },
+  "changes": [
+    "독자에게 필요한 행동과 근거를 기존 작성 스킬에 통합",
+    "합의한 담당과 방식, 미확인 조건, 인용과 판단의 구분을 보존",
+    "현행 작성·검토·재작성과 이전 API에 공통 지침 연결"
+  ],
+  "sourceHashes": {
+    "packages/writing-authoring/skills/write-with-voice/SKILL.md": "5e37c4475695ebc07391f4c608c383aa4077d3dde824d4cd9623a86a110167cc",
+    "packages/writing-authoring/skills/write-with-voice/references/reader-actions-evidence.md": "70eec4629b582583b70fc694dd752403a05ac0957e2d612b59ba4e438f83d462",
+    "packages/writing-authoring/skills/write-with-voice/references/review.md": "5be337a8a7b4ce1173d6d0eef67a9f6ae7e07a67923260b2eddb4be24d31db58",
+    "packages/writing-authoring/skills/write-with-voice/scripts/adapters/node-authoring.mjs": "1d428be3dcec74cf92b7f684dbaa1f3f163afeb5a7ca226692846c8de4bcec76",
+    "packages/writing-authoring/skills/write-with-voice/scripts/core.mjs": "54ca113dfc9dfd9395267d2e23e1e78d731d92b8813c37cdb2d64091359fbcc0",
+    "packages/writing-authoring/tests/reader-policy.test.mjs": "749b0d311cb6711a3eb02dc3ee30f762ed8394199ab7821f92b33360982489cd"
+  },
+  "checks": [
+    {
+      "command": "npm test",
+      "passed": 105,
+      "failed": 0
+    },
+    {
+      "command": "node --test --test-reporter=dot packages/writing-authoring/tests/*.test.mjs scripts/tests/*.test.mjs",
+      "result": "PASS after document edits"
+    },
+    {
+      "command": "npm run release:check",
+      "result": "PASS"
+    },
+    {
+      "command": "quick_validate.py packages/writing-authoring/skills/write-with-voice",
+      "result": "PASS using uv with PyYAML; system Python lacked yaml"
+    },
+    {
+      "command": "npm pack --dry-run --json --ignore-scripts",
+      "result": "PASS: new reference included; no artifact published"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "liveModel": {
+    "model": "configured-default",
+    "fixture": "synthetic role agreement, unknown fee and quoted guide",
+    "status": "delivered",
+    "attempts": 2,
+    "consumes": 1,
+    "initialReview": "rejected",
+    "finalReview": "accepted",
+    "manualChecks": [
+      "담당자의 설정 대행과 독자의 본인 확인 보존",
+      "합의한 방법의 재선택 요구 제거",
+      "미확인 비용과 담당·시점을 확정하지 않음",
+      "제공한 짧은 인용·링크 보존",
+      "출처의 기능 설명과 업무상 선택 이유 구분"
+    ],
+    "receipts": [
+      {
+        "model": "configured-default",
+        "requestHash": "b2617641eaf22a56a9edef8761508133a673333ef9824719de58eb4b3714a8e6",
+        "responseHash": "409e4efaabc83cfaebe2f799c31d94cd76e5f8deae0302a8949b10bca0019b3c",
+        "usage": {
+          "input_tokens": 22713,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 198,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "model": "configured-default",
+        "requestHash": "c425c9d08241f50719350452c373ce1765ad107067cb800c57c9064a3a167f8a",
+        "responseHash": "2e3226d14d77711521d78c2c85b10e2c202ead75a4fc2eb2a2d0be2c28292ed2",
+        "usage": {
+          "input_tokens": 22702,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 122,
+          "reasoning_output_tokens": 0
+        }
+      },
+      {
+        "model": "configured-default",
+        "requestHash": "7182f5ba01878c22e39e5a042e3530ac240ce4acf286297c5771eb32bb11e5d4",
+        "responseHash": "796e4ebe9f38fb0c0ce3641743f6db9fdc8eb0d507c77c85a80e235031e42799",
+        "usage": {
+          "input_tokens": 22966,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 36,
+          "reasoning_output_tokens": 16
+        }
+      }
+    ]
+  },
+  "documentation": {
+    "reviewPackage": "published 0.8.4",
+    "publishedAssetsSha256": "all three assets passed",
+    "reviewed": [
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/reader-actions-evidence.md",
+        "status": "delivered"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/SKILL.md",
+        "status": "delivered"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/review.md",
+        "status": "delivered"
+      },
+      {
+        "file": "packages/writing-authoring/CHANGELOG.md",
+        "status": "delivered"
+      },
+      {
+        "file": "docs/maintainers/HANDOVER.md",
+        "status": "delivered"
+      }
+    ],
+    "manualComparison": "all five candidates compared; three applied, two unchanged",
+    "handoverFinalReview": {
+      "file": "docs/maintainers/HANDOVER.md",
+      "packageVersion": "0.8.4",
+      "status": "delivered",
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "protectedSegments": 8,
+      "changed": true,
+      "sourceHash": "e78dfb6a7168d7bbed1321c9ee8d46ef3a2472740033793fe70b2d979a8d3cf1",
+      "resultHash": "2671b1b64050d6df640d84029b63c2abdf21717bec9d488ddca970ecae0d2933",
+      "manualDecision": "Retained source: only candidate change rephrased unrelated historical evidence; new status and evidence link unchanged."
+    },
+    "finalHashes": {
+      "packages/writing-authoring/skills/write-with-voice/references/reader-actions-evidence.md": "70eec4629b582583b70fc694dd752403a05ac0957e2d612b59ba4e438f83d462",
+      "packages/writing-authoring/skills/write-with-voice/SKILL.md": "5e37c4475695ebc07391f4c608c383aa4077d3dde824d4cd9623a86a110167cc",
+      "packages/writing-authoring/skills/write-with-voice/references/review.md": "5be337a8a7b4ce1173d6d0eef67a9f6ae7e07a67923260b2eddb4be24d31db58",
+      "packages/writing-authoring/CHANGELOG.md": "b3406f8a67d933a069f82ea82a9ea30848f68549eac6d0ee23b2793166eb69e6",
+      "docs/maintainers/HANDOVER.md": "e78dfb6a7168d7bbed1321c9ee8d46ef3a2472740033793fe70b2d979a8d3cf1"
+    }
+  },
+  "notRun": [
+    "new release build/install/update/rollback",
+    "desktop automatic skill selection",
+    "Linux/Windows and native UI tests",
+    "publishing"
+  ]
+}

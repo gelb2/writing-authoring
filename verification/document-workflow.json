@@ -1,0 +1,576 @@
+{
+  "schemaVersion": 1,
+  "version": "0.7.0",
+  "documents": [
+    {
+      "file": "docs/user/LONG_DOCUMENTS.md",
+      "originalHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+      "resultHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/docs/LONG_DOCUMENTS.md",
+      "originalHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+      "resultHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/long-documents.md",
+      "originalHash": "b0a4f857d9d0710bffd8fa422aeb1862284802c02d1cb7d6d3ad59cdeff73df2",
+      "resultHash": "b0a4f857d9d0710bffd8fa422aeb1862284802c02d1cb7d6d3ad59cdeff73df2",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "CONTRIBUTING.md",
+      "originalHash": "de0efbaef442a19b0387b29895bb45193b43fa80f71ce925bd34e7d822efde90",
+      "resultHash": "de0efbaef442a19b0387b29895bb45193b43fa80f71ce925bd34e7d822efde90",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-7",
+            "part-9"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "README.md",
+      "originalHash": "21bb6747e76717c3e236d1cbc5fb65a0b7157f271ebb9884dce18ea68ac4bd06",
+      "resultHash": "c2006e8400aeae1ffb829578b79aa99e30ded7329cfe14f2d3960d67da608384",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17",
+            "part-19",
+            "part-21",
+            "part-25"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/user/ARCHITECTURE.md",
+      "originalHash": "06d1e0f197f48e45521996005205db47ff3e053d44d2f62548938bee65592b42",
+      "resultHash": "06d1e0f197f48e45521996005205db47ff3e053d44d2f62548938bee65592b42",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/user/INSTALLATION.md",
+      "originalHash": "7dc36b74b6bc69181400d1ff6c4a1d2cab7d1453d9bd9c07c25bcea9d2558313",
+      "resultHash": "a20fa0238662f2343d899166da2455d517c9bee28d52dacb9ce4d6a0af926e2f",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17",
+            "part-19",
+            "part-21",
+            "part-25",
+            "part-27",
+            "part-29",
+            "part-31"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "docs/user/USAGE.md",
+      "originalHash": "2247e25c63caac282373c2eefd5803f0c3d7041f2d8bb94fd24117c7dd6b279d",
+      "resultHash": "2247e25c63caac282373c2eefd5803f0c3d7041f2d8bb94fd24117c7dd6b279d",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-17"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/CHANGELOG.md",
+      "originalHash": "008e21349471678789f690c24a76f530a45c8511b0df5f75b7872e891d0cda0d",
+      "resultHash": "008e21349471678789f690c24a76f530a45c8511b0df5f75b7872e891d0cda0d",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/LIFECYCLE.md",
+      "originalHash": "2b8d61036f86ab117c9c085a616299ee6f49790e799340f8a533659e6b390ddc",
+      "resultHash": "2b8d61036f86ab117c9c085a616299ee6f49790e799340f8a533659e6b390ddc",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/NOTICE.md",
+      "originalHash": "0b9d9a05d2e31fef3d4d3b3a490504d60aa2d21b6284eb302daeef3eba4f24aa",
+      "resultHash": "0b9d9a05d2e31fef3d4d3b3a490504d60aa2d21b6284eb302daeef3eba4f24aa",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/README.md",
+      "originalHash": "57a1700def0530738a29f5c4da2da833f8ee078fc6a2f7abef484c92c27809b8",
+      "resultHash": "8a12924e65c163b96ae6592bd99b4d683ddd5d881a6c7b67cf0bcdffcb72282e",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17",
+            "part-19",
+            "part-21"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/agents/writing-editor.md",
+      "originalHash": "6d55b334e4af63aff2723b87ef0b8be3e708f12659875a84a33174b9fc58ddb9",
+      "resultHash": "6d55b334e4af63aff2723b87ef0b8be3e708f12659875a84a33174b9fc58ddb9",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/agents/writing-reviewer.md",
+      "originalHash": "44cd0a957a29fa9da7314bd95855008dcb6d132f20f0f8c1051f43a78671df43",
+      "resultHash": "44cd0a957a29fa9da7314bd95855008dcb6d132f20f0f8c1051f43a78671df43",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/docs/ARCHITECTURE.md",
+      "originalHash": "06d1e0f197f48e45521996005205db47ff3e053d44d2f62548938bee65592b42",
+      "resultHash": "06d1e0f197f48e45521996005205db47ff3e053d44d2f62548938bee65592b42",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/docs/INSTALLATION.md",
+      "originalHash": "7dc36b74b6bc69181400d1ff6c4a1d2cab7d1453d9bd9c07c25bcea9d2558313",
+      "resultHash": "a20fa0238662f2343d899166da2455d517c9bee28d52dacb9ce4d6a0af926e2f",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17",
+            "part-19",
+            "part-21",
+            "part-25",
+            "part-27",
+            "part-29",
+            "part-31"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/docs/USAGE.md",
+      "originalHash": "2247e25c63caac282373c2eefd5803f0c3d7041f2d8bb94fd24117c7dd6b279d",
+      "resultHash": "2247e25c63caac282373c2eefd5803f0c3d7041f2d8bb94fd24117c7dd6b279d",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-17"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/SKILL.md",
+      "originalHash": "5b2807a73f28894c1d5039a0aa8c52a4b3f7617ecbf61cfe4a377f6c9878f958",
+      "resultHash": "d0d7a36880a2c2feca326ead3e4ad25326d497daa82d104118ec8c1c8223116f",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3"
+          ],
+          "cacheHit": true,
+          "attempts": 0
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/authoring-contract.md",
+      "originalHash": "3ddeb03afdcb47fe6908e38ef2e46723f8f1a37967f3c0499b296f750658aef3",
+      "resultHash": "1c1d679c4e4e7ff34411577ea91fa41b8bc13d8d2863362f2872b158d45d3b2b",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/automation.md",
+      "originalHash": "58b2872f5aa1aca17953be26fd6ca100d78f752094898fd7d3f43374073fc75e",
+      "resultHash": "027749b47a3a8d87e909fc5483569eb911492a0fc5c35111c2a349474346d771",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3"
+          ],
+          "cacheHit": true,
+          "attempts": 0
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/embedded-workflow.md",
+      "originalHash": "7f81ee0db36c9bce7c8acdf96b31a4a35c176e8026ffd639448bda4bc30d850e",
+      "resultHash": "435a52bde13084a24cc1886bca4892921257ec8f14146d8591034ed65ea925be",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3"
+          ],
+          "cacheHit": true,
+          "attempts": 0
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/principles.md",
+      "originalHash": "2bb30a5cffc237c5cae42d815d302d5eedb6ad79b06218ce0f09f9c2e2ba5b08",
+      "resultHash": "3458e7fc2be2fbec85dc4163128fdb6ce9eee6a5f54def94ab5c28befb4445a4",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7"
+          ],
+          "cacheHit": true,
+          "attempts": 0
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/profiles.md",
+      "originalHash": "839dbc1aac882049d7c03e1f32f75ffb3e95a901c9cf1d24375267edc7a501ea",
+      "resultHash": "c082f35ff983e5f34bcfdbcce28d7d666219934095bfdf84c742ec6cd48aa6c0",
+      "changed": true,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9"
+          ],
+          "cacheHit": true,
+          "attempts": 0
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/review.md",
+      "originalHash": "d3efd9e8ff80b6ed3aad07bd09ba22e2db08a3c404bfe0075b69f369ba1799f9",
+      "resultHash": "d3efd9e8ff80b6ed3aad07bd09ba22e2db08a3c404bfe0075b69f369ba1799f9",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1"
+          ],
+          "cacheHit": true,
+          "attempts": 0
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/rhetorical-antipatterns.md",
+      "originalHash": "d35f992326fcb61ac96a614d5624e3ea1a352dcffa90bef584596398d5ba2551",
+      "resultHash": "d35f992326fcb61ac96a614d5624e3ea1a352dcffa90bef584596398d5ba2551",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7"
+          ],
+          "cacheHit": true,
+          "attempts": 0
+        }
+      ]
+    },
+    {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/style-sources.md",
+      "originalHash": "2c5464617fb0f732faac222dc7359651c513386b0bd4384006e68618bed941dc",
+      "resultHash": "2c5464617fb0f732faac222dc7359651c513386b0bd4384006e68618bed941dc",
+      "changed": false,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5"
+          ],
+          "cacheHit": true,
+          "attempts": 0
+        }
+      ]
+    }
+  ],
+  "manifestoUnchanged": true,
+  "liveModelRegression": {
+    "result": {
+      "status": "delivered",
+      "inputCharacters": 2578,
+      "outputCharacters": 2613,
+      "groups": [
+        {
+          "group": 0,
+          "parts": [
+            "part-1",
+            "part-3",
+            "part-5",
+            "part-7",
+            "part-9",
+            "part-11",
+            "part-13",
+            "part-15",
+            "part-17",
+            "part-19",
+            "part-21",
+            "part-23"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        },
+        {
+          "group": 1,
+          "parts": [
+            "part-25",
+            "part-27",
+            "part-29",
+            "part-31",
+            "part-33"
+          ],
+          "cacheHit": false,
+          "attempts": 1
+        }
+      ],
+      "protectedSegments": 18,
+      "unsolicitedNegativeRemoved": true,
+      "allIdsPreserved": true
+    },
+    "original": "# 목록 편집 안내\n\n스킬을 설치하고 프로젝트 지침에 연결합니다. JavaScript 코드를 작성할 필요는 없습니다.\n\n## 작업 1\n\n`item-1`은 목록의 1번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 2\n\n`item-2`은 목록의 2번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 3\n\n`item-3`은 목록의 3번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 4\n\n`item-4`은 목록의 4번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 5\n\n`item-5`은 목록의 5번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 6\n\n`item-6`은 목록의 6번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 7\n\n`item-7`은 목록의 7번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 8\n\n`item-8`은 목록의 8번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 9\n\n`item-9`은 목록의 9번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 10\n\n`item-10`은 목록의 10번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 11\n\n`item-11`은 목록의 11번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 12\n\n`item-12`은 목록의 12번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 13\n\n`item-13`은 목록의 13번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 14\n\n`item-14`은 목록의 14번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 15\n\n`item-15`은 목록의 15번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 작업 16\n\n`item-16`은 목록의 16번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력합니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름을 남기고 다시 시도할 수 있게 합니다.\n\n## 고정 원문\n이 문장은 편집하지 않습니다.\n",
+    "edited": "# 목록 편집 안내\n\n스킬을 설치하고 프로젝트 지침에 연결합니다.\n\n## 작업 1\n\n`item-1`은 목록의 1번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 2\n\n`item-2`는 목록의 2번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 3\n\n`item-3`은 목록의 3번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 4\n\n`item-4`는 목록의 4번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 5\n\n`item-5`는 목록의 5번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 6\n\n`item-6`은 목록의 6번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 7\n\n`item-7`은 목록의 7번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 8\n\n`item-8`은 목록의 8번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 9\n\n`item-9`는 목록의 9번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 10\n\n`item-10`은 목록의 10번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 11\n\n`item-11`은 목록의 11번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 12\n\n`item-12`는 목록의 12번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 13\n\n`item-13`은 목록의 13번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 14\n\n`item-14`는 목록의 14번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 15\n\n`item-15`는 목록의 15번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 작업 16\n\n`item-16`은 목록의 16번째 항목입니다. 이 항목의 이름을 바꾸면 목록과 검색 결과에 같은 이름이 표시됩니다. 이름은 40자까지 입력할 수 있습니다. 저장 버튼을 누르면 변경 내용이 반영됩니다. 저장에 실패하면 입력한 이름이 유지되며 다시 시도할 수 있습니다.\n\n## 고정 원문\n이 문장은 편집하지 않습니다.\n"
+  },
+  "largeDocumentTest": {
+    "characters": 200000,
+    "method": "deterministic split and lossless assembly; no live model run"
+  }
+}

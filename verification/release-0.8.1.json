@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "version": "0.8.1",
+  "tarballSha256": "3580a941b91a5db7f8b27b865d302f2e2037e6c901363d064466157af003d523",
+  "unitTests": {
+    "passed": 93,
+    "failed": 0
+  },
+  "installation": {
+    "passed": true,
+    "node": "v22.19.0",
+    "platform": "darwin",
+    "version": "0.8.1",
+    "previous": "0.8.0",
+    "logs": [
+      {
+        "command": "install",
+        "client": "codex",
+        "version": "0.8.0"
+      },
+      {
+        "command": "install",
+        "client": "claude",
+        "version": "0.8.0"
+      },
+      {
+        "command": "update",
+        "client": "codex",
+        "version": "0.8.1"
+      },
+      {
+        "command": "doctor",
+        "client": "codex",
+        "version": "0.8.1"
+      },
+      {
+        "command": "update",
+        "client": "claude",
+        "version": "0.8.1"
+      },
+      {
+        "command": "doctor",
+        "client": "claude",
+        "version": "0.8.1"
+      },
+      {
+        "command": "rollback",
+        "client": "codex",
+        "version": "0.8.0"
+      },
+      {
+        "command": "doctor",
+        "client": "codex",
+        "version": "0.8.0"
+      },
+      {
+        "command": "uninstall",
+        "client": "codex",
+        "version": null
+      },
+      {
+        "command": "rollback",
+        "client": "claude",
+        "version": "0.8.0"
+      },
+      {
+        "command": "doctor",
+        "client": "claude",
+        "version": "0.8.0"
+      },
+      {
+        "command": "uninstall",
+        "client": "claude",
+        "version": null
+      }
+    ]
+  },
+  "liveModels": [
+    {
+      "version": "0.8.1",
+      "model": "gpt-6-astra",
+      "repeat": 0,
+      "result": {
+        "status": "delivered",
+        "strings": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 주세요.",
+          "marketing": "인터넷 연결 없이도 떠오른 생각을 노트에 적어 보세요. 메모는 폴더로 정리해 보세요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제한 파일은 복구할 수 없어요.",
+          "count": "선택한 %1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 메모를 정리할 수 있어요."
+        },
+        "value": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 주세요.",
+          "marketing": "인터넷 연결 없이도 떠오른 생각을 노트에 적어 보세요. 메모는 폴더로 정리해 보세요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제한 파일은 복구할 수 없어요.",
+          "count": "선택한 %1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 메모를 정리할 수 있어요."
+        },
+        "openQuestions": [],
+        "conflicts": [],
+        "attempts": 1,
+        "reviewed": true
+      }
+    },
+    {
+      "version": "0.8.1",
+      "model": "gpt-6-astra",
+      "repeat": 1,
+      "result": {
+        "status": "delivered",
+        "strings": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 주세요.",
+          "marketing": "인터넷 연결 없이도 떠오른 생각을 기록해요. 쌓인 메모는 폴더로 깔끔하게 정리해요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제하면 복구할 수 없어요.",
+          "count": "선택한 %1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 메모를 정리해요."
+        },
+        "value": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 주세요.",
+          "marketing": "인터넷 연결 없이도 떠오른 생각을 기록해요. 쌓인 메모는 폴더로 깔끔하게 정리해요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제하면 복구할 수 없어요.",
+          "count": "선택한 %1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 메모를 정리해요."
+        },
+        "openQuestions": [],
+        "conflicts": [],
+        "attempts": 1,
+        "reviewed": true
+      }
+    },
+    {
+      "version": "0.8.1",
+      "model": "gpt-6-sol",
+      "repeat": 0,
+      "result": {
+        "status": "delivered",
+        "strings": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 주세요.",
+          "marketing": "인터넷 연결 없이 노트를 작성해 보세요. 폴더로 노트를 정리할 수 있어요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제하면 복구할 수 없어요.",
+          "count": "선택한 %1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save Draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 노트를 정리할 수 있어요."
+        },
+        "value": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 주세요.",
+          "marketing": "인터넷 연결 없이 노트를 작성해 보세요. 폴더로 노트를 정리할 수 있어요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제하면 복구할 수 없어요.",
+          "count": "선택한 %1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save Draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 노트를 정리할 수 있어요."
+        },
+        "openQuestions": [],
+        "conflicts": [],
+        "attempts": 1,
+        "reviewed": true
+      }
+    },
+    {
+      "version": "0.8.1",
+      "model": "gpt-6-sol",
+      "repeat": 1,
+      "result": {
+        "status": "delivered",
+        "strings": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 보세요.",
+          "marketing": "오프라인에서도 노트를 작성해요. 폴더로 메모를 정리해 보세요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제하면 복구할 수 없어요.",
+          "count": "%1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 메모를 정리해 보세요."
+        },
+        "value": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 보세요.",
+          "marketing": "오프라인에서도 노트를 작성해요. 폴더로 메모를 정리해 보세요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제하면 복구할 수 없어요.",
+          "count": "%1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 메모를 정리해 보세요."
+        },
+        "openQuestions": [],
+        "conflicts": [],
+        "attempts": 1,
+        "reviewed": true
+      }
+    }
+  ],
+  "liveRepair": [
+    {
+      "model": "gpt-6-astra",
+      "result": {
+        "status": "delivered",
+        "strings": {
+          "body": "저장했습니다."
+        },
+        "value": {
+          "body": "저장했습니다."
+        },
+        "openQuestions": [],
+        "conflicts": [],
+        "attempts": 2,
+        "reviewed": true
+      },
+      "consumes": 1,
+      "injectedDraft": "우리 시스템은 상시 정상동작을 보증하지 않습니다. JavaScript 코드를 작성할 필요는 없습니다."
+    },
+    {
+      "model": "gpt-6-sol",
+      "result": {
+        "status": "delivered",
+        "strings": {
+          "body": "저장했습니다."
+        },
+        "value": {
+          "body": "저장했습니다."
+        },
+        "openQuestions": [],
+        "conflicts": [],
+        "attempts": 2,
+        "reviewed": true
+      },
+      "consumes": 1,
+      "injectedDraft": "우리 시스템은 상시 정상동작을 보증하지 않습니다. JavaScript 코드를 작성할 필요는 없습니다."
+    }
+  ],
+  "finalBuildReplay": {
+    "passed": true,
+    "method": "Original live model requests matched final installed package requests exactly as JSON data; original model responses replayed through final validation and consumer."
+  },
+  "documents": {
+    "usedReleasedVersion": "0.8.0",
+    "reviewed": 28,
+    "changed": 13,
+    "manifestoUnchanged": true
+  },
+  "platformEvidence": "platform-ui-0.8.0.json",
+  "remaining": "TODO.md"
+}

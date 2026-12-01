@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "version": "0.8.2",
+  "date": "2026-09-28",
+  "scope": "Maintainer entrypoints, handover, reproduction and private release procedure; runtime and writing rules unchanged.",
+  "entrypoints": [
+    "AGENTS.md",
+    "CLAUDE.md"
+  ],
+  "handover": "docs/maintainers/HANDOVER.md",
+  "operations": "docs/maintainers/OPERATIONS.md",
+  "remaining": "TODO.md",
+  "unitTests": {
+    "passed": 93,
+    "failed": 0
+  },
+  "cleanWorkspace": {
+    "method": "Copied tracked and new source files without node_modules, .local or artifacts; installed dependencies from lockfile. Previous release tarball supplied separately.",
+    "commands": [
+      "npm ci --ignore-scripts --no-audit --no-fund",
+      "npm test",
+      "npm run release:build",
+      "WRITING_PREVIOUS_TARBALL=<downloaded-0.8.1.tgz> npm run release:verify"
+    ],
+    "passed": true,
+    "testsLogSha256": "8294d56a9cfbf7d385a5ce0b7a14dbb59c22424af84c8172923839f411ab510d",
+    "installation": {
+      "passed": true,
+      "node": "v22.19.0",
+      "platform": "darwin",
+      "version": "0.8.2",
+      "previous": "0.8.1",
+      "logs": [
+        {
+          "command": "install",
+          "client": "codex",
+          "version": "0.8.1"
+        },
+        {
+          "command": "install",
+          "client": "claude",
+          "version": "0.8.1"
+        },
+        {
+          "command": "update",
+          "client": "codex",
+          "version": "0.8.2"
+        },
+        {
+          "command": "doctor",
+          "client": "codex",
+          "version": "0.8.2"
+        },
+        {
+          "command": "update",
+          "client": "claude",
+          "version": "0.8.2"
+        },
+        {
+          "command": "doctor",
+          "client": "claude",
+          "version": "0.8.2"
+        },
+        {
+          "command": "rollback",
+          "client": "codex",
+          "version": "0.8.1"
+        },
+        {
+          "command": "doctor",
+          "client": "codex",
+          "version": "0.8.1"
+        },
+        {
+          "command": "uninstall",
+          "client": "codex",
+          "version": null
+        },
+        {
+          "command": "rollback",
+          "client": "claude",
+          "version": "0.8.1"
+        },
+        {
+          "command": "doctor",
+          "client": "claude",
+          "version": "0.8.1"
+        },
+        {
+          "command": "uninstall",
+          "client": "claude",
+          "version": null
+        }
+      ]
+    }
+  },
+  "manifesto": [
+    {
+      "file": "README.md",
+      "sha256": "484ad21bedf00efd9d508577fe7e53d12b9f23f587dbef50b20ca957c0b26dda",
+      "unchanged": true
+    },
+    {
+      "file": "packages/writing-authoring/README.md",
+      "sha256": "484ad21bedf00efd9d508577fe7e53d12b9f23f587dbef50b20ca957c0b26dda",
+      "unchanged": true
+    }
+  ],
+  "rawModelLogs": "Local-only; regenerate live calls on a fresh clone. Tracked summaries are not replay input.",
+  "notRun": [
+    "Codex and Claude desktop application flows",
+    "Linux and Windows CI matrix",
+    "New native platform run for this documentation-only patch",
+    "100-page live model quality evaluation",
+    "npm publication"
+  ],
+  "historicalEvidence": [
+    "verification/release-0.8.1.json",
+    "verification/platform-ui-0.8.0.json",
+    "verification/document-edit-0.8.0.json",
+    "verification/document-workflow.json"
+  ],
+  "maintainerLinks": {
+    "checked": 27,
+    "passed": true
+  },
+  "documentReview": {
+    "installedRelease": "0.8.1",
+    "tarballSha256": "3580a941b91a5db7f8b27b865d302f2e2037e6c901363d064466157af003d523",
+    "method": "Installed published package document workflow with real model writing and separate semantic review, followed by manual diff review.",
+    "files": [
+      {
+        "file": "AGENTS.md",
+        "originalHash": "df321e0412d13746f74c002f5280b4cfdb8be4fd1f1efad37ad097fbbc9071a1",
+        "resultHash": "c876662404988a998822339aa30ec182f2b618c800e1570f44a95cdb6a474787",
+        "changed": true,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.1"
+      },
+      {
+        "file": "CLAUDE.md",
+        "originalHash": "c32673d0dbd38b7295ab1a828af03e8a800e76be026dd50dffd02229c878283a",
+        "resultHash": "c32673d0dbd38b7295ab1a828af03e8a800e76be026dd50dffd02229c878283a",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.1"
+      },
+      {
+        "file": "docs/maintainers/HANDOVER.md",
+        "originalHash": "e2f75b9498c5239cbd9bfd61dc8ad42ec283e73c1c88f92cde545211ec480292",
+        "resultHash": "b66aa3535e34421bea6b916246feb449dbea25951695d7db0750dd52aad38c73",
+        "changed": true,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.1"
+      },
+      {
+        "file": "docs/maintainers/OPERATIONS.md",
+        "originalHash": "0f1901760d8dd8d1e58d5da94827cf82beaaf851c6a485a8963229de84de31ce",
+        "resultHash": "661ab2a8fe3de5d0d45f71ca9580300e2dc8c61ca4db6f55b4bd03da1ec1f617",
+        "changed": true,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.1"
+      },
+      {
+        "file": "CONTRIBUTING.md",
+        "originalHash": "2ccb5a26e34287406164aca7532bbeba657130a4b26a2f92a988f79548968d76",
+        "resultHash": "2ccb5a26e34287406164aca7532bbeba657130a4b26a2f92a988f79548968d76",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-7",
+              "part-9"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.1"
+      },
+      {
+        "file": "TODO.md",
+        "originalHash": "1d11545ebd86e7218deca66e69cffcc7a6f726339dab8592be0cd1eb379f5375",
+        "resultHash": "1d11545ebd86e7218deca66e69cffcc7a6f726339dab8592be0cd1eb379f5375",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.1"
+      },
+      {
+        "file": "README.md",
+        "originalHash": "c0565ab714470207cab7c4f07e691e8e81429b960e1837b51c1be4a1223d6acc",
+        "resultHash": "c0565ab714470207cab7c4f07e691e8e81429b960e1837b51c1be4a1223d6acc",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-25"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.1"
+      },
+      {
+        "file": "packages/writing-authoring/CHANGELOG.md",
+        "originalHash": "fa5e17845d1a65d8c576ed441d9b09f602f1277377e8c5d234b62750af1cf947",
+        "resultHash": "fa5e17845d1a65d8c576ed441d9b09f602f1277377e8c5d234b62750af1cf947",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.1"
+      },
+      {
+        "file": "packages/writing-authoring/LIFECYCLE.md",
+        "originalHash": "e4ab06de611d5066b4a19842d299c7bc69b13e5a448f5abcc4fc27df0d6c678a",
+        "resultHash": "e4ab06de611d5066b4a19842d299c7bc69b13e5a448f5abcc4fc27df0d6c678a",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.1"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "name": "writing-authoring-kit-0.8.2.tgz",
+      "sha256": "59470d7f4ee86c1f4557ba5ef05f0561bbed94c892e2f4c4cac5300b4eb09ffa"
+    },
+    {
+      "name": "writing-authoring-0.8.2.zip",
+      "sha256": "5b6b91136da866594f3e9e0f1d01411d04e94a7cd22d18073541c2091ac9ae0f"
+    },
+    {
+      "name": "write-with-voice-0.8.2.zip",
+      "sha256": "e8768fa2cd6a56ba3ed8827bc2b3c120193158b08c2a0aae42ffe72408e8de4b"
+    }
+  ],
+  "deployment": {
+    "url": "https://github.com/gelb2/writing-authoring-kit/releases/tag/v0.8.2",
+    "tag": "v0.8.2",
+    "visibility": "PRIVATE",
+    "prerelease": true,
+    "sourceCommit": "395e756ac9fd770e9b116824be53535713adca3f",
+    "downloadedAssetsVerified": true,
+    "installedDownloadedTarball": "0.8.2",
+    "consumerRuntimePassed": true,
+    "initialConsumerAttempt": "Failed because voice.md fixture and consumer working directory were omitted. Added the fixture, ran from the consumer directory, and passed. Handover procedure corrected.",
+    "ci": {
+      "runId": 36372153492,
+      "status": "failed-before-execution",
+      "reason": "Account payments failed or spending limit requires increase."
+    }
+  },
+  "postPublicationDocumentReview": {
+    "installedRelease": "0.8.2",
+    "files": [
+      {
+        "file": "docs/maintainers/OPERATIONS.md",
+        "originalHash": "d209585979c28155f1f9f40a3732d1a8edfe793282d70678722dad4a680ff9d1",
+        "resultHash": "d209585979c28155f1f9f40a3732d1a8edfe793282d70678722dad4a680ff9d1",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      }
+    ]
+  }
+}

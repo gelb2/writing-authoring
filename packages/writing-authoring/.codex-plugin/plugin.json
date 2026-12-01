@@ -1,0 +1,18 @@
+{
+  "name": "writing-authoring",
+  "version": "0.9.1",
+  "description": "근거와 사용자 목소리를 보존하는 한국어 글쓰기·문구 검토 도구",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Writing Authoring",
+    "shortDescription": "원문 목소리와 근거를 보존하는 글쓰기",
+    "longDescription": "기사·웹 문구·관리자 보고서·제안서·사용자 원고의 작성과 검토를 지원합니다.",
+    "developerName": "Writing Authoring contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "defaultPrompt": "원문과 근거를 보존하면서 이 글을 검토해 주세요."
+  }
+}

@@ -1,0 +1,749 @@
+{
+  "date": "2026-10-24",
+  "packageVersion": "0.8.4",
+  "releaseStatus": "unpublished working-tree snapshots; published assets unchanged",
+  "input": {
+    "fixture": "verification/fixtures/lolita-review.json",
+    "sha256": "74dda9e93d57ced194cdfaead2a30fdd4c058e121c7431d7110af9a6cfc5ca1d",
+    "taskSha256": "222e6ce9c5020c2213cec5387982e9d65a7d6c65efa15e9b9222aa39dbfedac1",
+    "commandPreserved": "original user task passed unchanged as prefix; workflow adds its own text-contract and revision instructions to writing calls"
+  },
+  "packageTarballs": {
+    "baseline": "d44e5a1408b3191583fdc162358ddedb890e00edc3c5dcdd3ec3030718a8e413",
+    "scopeFix": "56db96d80b97642c2ceab2c4397fb777bbea5aa15cac23a8d901348404e41d28",
+    "revisionFix": "8db6ce05e23bb9d50185d8249ddc988b9acd6f993b167d67bfd979fe524d7934"
+  },
+  "stages": {
+    "baseline": {
+      "packageVersion": "0.8.4",
+      "packageFilesHash": "39cb5194a09d444c62a65e370e8d0d2eb1a0c2142f16d7a774d280a3e745d708",
+      "taskHash": "222e6ce9c5020c2213cec5387982e9d65a7d6c65efa15e9b9222aa39dbfedac1",
+      "model": "configured-default",
+      "status": "blocked",
+      "elapsedMs": 214567,
+      "calls": 8,
+      "writes": 4,
+      "reviews": 4,
+      "rejectedReviews": 4,
+      "runtimeErrors": 0,
+      "consumes": 0,
+      "attempts": 4,
+      "usage": {
+        "input_tokens": 190339,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 6157,
+        "reasoning_output_tokens": 622
+      },
+      "events": [
+        {
+          "call": 1,
+          "phase": "write",
+          "requestCharacters": 15459,
+          "originalTaskPreserved": true,
+          "elapsedMs": 43901,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "a985b19304e32b1617fe6df7821675195b489b3d543381ec1fee6b683a0beb7b",
+            "responseHash": "cfa107f38b96e84075d9ca211e5c6ad405d8f247a975ea5e06c9e6e099fa6d3e",
+            "usage": {
+              "input_tokens": 23047,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1608,
+              "reasoning_output_tokens": 146
+            }
+          },
+          "draft": 1,
+          "characters": {
+            "body": 2463
+          },
+          "phraseFindings": {
+            "body": []
+          }
+        },
+        {
+          "call": 2,
+          "phase": "review",
+          "requestCharacters": 18130,
+          "originalTaskPreserved": true,
+          "elapsedMs": 11742,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "5fcbd308db0cbd41c2507a30c6da9f855f09b0f5604d560f94096dd7ee86df24",
+            "responseHash": "bfefc3c9b4d99faacdc5555333cc8cc47e3417863c5914b6b14339bc5913843b",
+            "usage": {
+              "input_tokens": 24600,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 264,
+              "reasoning_output_tokens": 109
+            }
+          },
+          "accepted": false,
+          "issues": [
+            "‘이는 오늘의 매체 환경에 작품을 연결한 해석이다’는 해석의 성격을 설명하는 메타담화다. 이어지는 ‘소설 속 모든 장치를 현실의 발언에 그대로 적용할 수 있다는 뜻으로 넓힐 필요는 없다’는 요청하지 않은 해석 제한과 면책을 덧붙인다.",
+            "사용자가 요청한 패키지의 명령 입력·산출물 출력·오류와 개선 측정 결과가 없다. 제공 자료에도 실행·측정 근거가 없으므로, 이 요청은 미충족 상태이며 결과를 만들어 채워서는 안 된다."
+          ]
+        },
+        {
+          "call": 3,
+          "phase": "write",
+          "requestCharacters": 15700,
+          "originalTaskPreserved": true,
+          "elapsedMs": 46319,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "975355b60ac7f66fc6c9d7aa523bbb661fee48408c44817615291de84b468ed0",
+            "responseHash": "ecaa112aa2d472c30612d76493930fe9b2abff8e10c2b859db8bcbea009a753b",
+            "usage": {
+              "input_tokens": 23183,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1414,
+              "reasoning_output_tokens": 118
+            }
+          },
+          "draft": 2,
+          "characters": {
+            "body": 2116
+          },
+          "phraseFindings": {
+            "body": []
+          }
+        },
+        {
+          "call": 4,
+          "phase": "review",
+          "requestCharacters": 18020,
+          "originalTaskPreserved": true,
+          "elapsedMs": 12945,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "73c97ec5f03a0a263ec70db475840f9f3e2a1a6c57b8d2180e9988e90b0d27c9",
+            "responseHash": "154c120e603b1734adbf18bf419b274f13b0fe1d4400fcb6e8e1058590fde4e0",
+            "usage": {
+              "input_tokens": 24542,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 195,
+              "reasoning_output_tokens": 64
+            }
+          },
+          "accepted": false,
+          "issues": [
+            "사용자가 요청한 패키지의 명령 입력·산출물 출력·오류 및 개선 측정 결과가 없다. 제공 자료에도 실행·측정 근거가 없어 해당 요청은 미충족 상태다. 결과를 임의로 만들어 보완해서는 안 된다.",
+            "‘자신이 붙인 이름인 롤리타’는 제공 자료에서 확인되지 않는다. 자료는 험버트의 품에서 쓰이는 이름이라고 설명하며, 그가 이름을 직접 지었다고 명시하지 않는다."
+          ]
+        },
+        {
+          "call": 5,
+          "phase": "write",
+          "requestCharacters": 15663,
+          "originalTaskPreserved": true,
+          "elapsedMs": 44913,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "cf101580bbadc2f01645158f7ea60f1ddded330efece5659094ae1b0d115555e",
+            "responseHash": "349a701d53565e8b214d51257909e3fe76699ff277579e08285c06c6f5799f02",
+            "usage": {
+              "input_tokens": 23159,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1234,
+              "reasoning_output_tokens": 89
+            }
+          },
+          "draft": 3,
+          "characters": {
+            "body": 1903
+          },
+          "phraseFindings": {
+            "body": []
+          }
+        },
+        {
+          "call": 6,
+          "phase": "review",
+          "requestCharacters": 17770,
+          "originalTaskPreserved": true,
+          "elapsedMs": 5425,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "e1042205c9954b704bc1918d4681e447f022e7c30b3a26e154f317acc40cbd8d",
+            "responseHash": "29cd204bddb298f3c025ba5f1d562de9e670dd12ac801a40d330bfcd5cd397f6",
+            "usage": {
+              "input_tokens": 24368,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 81,
+              "reasoning_output_tokens": 0
+            }
+          },
+          "accepted": false,
+          "issues": [
+            "사용자가 요청한 패키지의 명령 입력·산출물 출력·오류 및 개선 측정 결과가 후보에 없다. 제공 자료에도 실행·측정 근거가 없어 이 요청은 미충족 상태다. 결과를 임의로 만들어 보완해서는 안 된다."
+          ]
+        },
+        {
+          "call": 7,
+          "phase": "write",
+          "requestCharacters": 15572,
+          "originalTaskPreserved": true,
+          "elapsedMs": 42399,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "1946edcaecbde4792a00fae3c382247448970b387237b0a2d2a4c7e26bec8485",
+            "responseHash": "f5079bbfb5bee31314e3f6897991dc2eeddd24b54d63caa854d88bfc4b985029",
+            "usage": {
+              "input_tokens": 23109,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1279,
+              "reasoning_output_tokens": 96
+            }
+          },
+          "draft": 4,
+          "characters": {
+            "body": 1874
+          },
+          "phraseFindings": {
+            "body": []
+          }
+        },
+        {
+          "call": 8,
+          "phase": "review",
+          "requestCharacters": 17650,
+          "originalTaskPreserved": true,
+          "elapsedMs": 6903,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "24ae500186a80c7acd20b9d576f182d1ec9f12beb9bc13231b720b4daa41f658",
+            "responseHash": "c174c056cbf9a652343a1d3b4ff66f4468fff995af1a6d422426883ed96deb22",
+            "usage": {
+              "input_tokens": 24331,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 82,
+              "reasoning_output_tokens": 0
+            }
+          },
+          "accepted": false,
+          "issues": [
+            "기존 수정 지적이 해결되지 않았다. 후보에는 사용자가 요청한 패키지의 명령 입력·산출물 출력·오류 및 개선 측정 결과가 없다. 제공 자료에도 실행·측정 근거가 없으므로 해당 결과를 만들어 보완해서는 안 된다."
+          ]
+        }
+      ]
+    },
+    "scopeFix": {
+      "packageVersion": "0.8.4",
+      "packageFilesHash": "5aeb8436850bff1cd57352c462933887d137edd0f5d86bb8890a1b53e91b80d8",
+      "taskHash": "222e6ce9c5020c2213cec5387982e9d65a7d6c65efa15e9b9222aa39dbfedac1",
+      "model": "configured-default",
+      "status": "delivered",
+      "elapsedMs": 106002,
+      "calls": 4,
+      "writes": 2,
+      "reviews": 2,
+      "rejectedReviews": 1,
+      "runtimeErrors": 0,
+      "consumes": 1,
+      "attempts": 2,
+      "usage": {
+        "input_tokens": 95513,
+        "cached_input_tokens": 12288,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2882,
+        "reasoning_output_tokens": 304
+      },
+      "events": [
+        {
+          "call": 1,
+          "phase": "write",
+          "requestCharacters": 15626,
+          "originalTaskPreserved": true,
+          "elapsedMs": 50493,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "049efaf7bbebdf7855b3b5b80cbab673baf35286cd473976758f4a17bf78cd5a",
+            "responseHash": "a9c488c3de2832306ce979ca07d8b27b748c4120fb6349aed1dfad07c7550df0",
+            "usage": {
+              "input_tokens": 23132,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1391,
+              "reasoning_output_tokens": 143
+            }
+          },
+          "draft": 1,
+          "characters": {
+            "body": 2084
+          },
+          "phraseFindings": {
+            "body": []
+          }
+        },
+        {
+          "call": 2,
+          "phase": "review",
+          "requestCharacters": 18026,
+          "originalTaskPreserved": true,
+          "elapsedMs": 13718,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "de8f5b2fd72737ba9c7b15f45cd0de9f5d78cc047824b5bdcdd679dded8a10c6",
+            "responseHash": "8be671f5c8c741c88148418f48579340d5a932f7e542dae249789604e046e284",
+            "usage": {
+              "input_tokens": 24538,
+              "cached_input_tokens": 12288,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 213,
+              "reasoning_output_tokens": 58
+            }
+          },
+          "accepted": false,
+          "issues": [
+            "“이는 소설의 형식에서 끌어낸 현재적 독해다.”는 앞선 해석의 성격을 설명할 뿐 내용을 추가하지 않는 메타담화다. 삭제해도 의미가 이어진다.",
+            "첫 문단과 여섯째 문단에서 문장의 매력과 가려진 피해를 함께 읽어야 한다는 추천 근거를 반복한다. 마지막 문단의 권유와 마지막 문장도 같은 근거를 되풀이한다. 서문·서술·후기의 구성 분석은 보존하고, 새 내용 없는 추천 이유와 결말의 반복은 줄여야 한다."
+          ]
+        },
+        {
+          "call": 3,
+          "phase": "write",
+          "requestCharacters": 15855,
+          "originalTaskPreserved": true,
+          "elapsedMs": 35600,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "38293bba36471a92a8774c12fc120d9649a4b7b3233b5451eb94c0afee32a8c8",
+            "responseHash": "75585078930fec5c7ae31a71964788e7c08edb04e01ffd12cb5afbd3feb806f9",
+            "usage": {
+              "input_tokens": 23272,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1210,
+              "reasoning_output_tokens": 55
+            }
+          },
+          "draft": 2,
+          "characters": {
+            "body": 1900
+          },
+          "phraseFindings": {
+            "body": []
+          }
+        },
+        {
+          "call": 4,
+          "phase": "review",
+          "requestCharacters": 18069,
+          "originalTaskPreserved": true,
+          "elapsedMs": 6182,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "4de08c0ef19bfc13d5dae410b36ca1629270702ce5dd83e59427b4f04d26af66",
+            "responseHash": "796e4ebe9f38fb0c0ce3641743f6db9fdc8eb0d507c77c85a80e235031e42799",
+            "usage": {
+              "input_tokens": 24571,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 68,
+              "reasoning_output_tokens": 48
+            }
+          },
+          "accepted": true,
+          "issues": []
+        }
+      ]
+    },
+    "coveredRevision": {
+      "status": "delivered",
+      "elapsedMs": 533530,
+      "modelCalls": 5,
+      "writes": 3,
+      "seededWrites": 1,
+      "reviews": 3,
+      "consumes": 1,
+      "attempts": 3,
+      "events": [
+        {
+          "id": 1,
+          "phase": "review",
+          "elapsedMs": 163219,
+          "requestCharacters": 51681,
+          "originalTaskPreserved": true,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "1022a1cb4fb830107356698db90b39a85ed989b09931cfe02ffb5d93cfff0ff1",
+            "responseHash": "46caefe1a4a0fb54e9e5e36e665a624519dedfe114cc7ae68cb7b291a47b9bb3",
+            "usage": {
+              "input_tokens": 39560,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7674,
+              "reasoning_output_tokens": 47
+            }
+          }
+        },
+        {
+          "id": 2,
+          "phase": "write",
+          "elapsedMs": 22039,
+          "requestCharacters": 20657,
+          "originalTaskPreserved": true,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "164541985c947d264739ba7bad378a43730694b4ae0b950f082fc67419395b3f",
+            "responseHash": "dc5bd293de8a362184227f77380bb8a9012c8471e2cc1065f9adfa79064c988d",
+            "usage": {
+              "input_tokens": 25329,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1034,
+              "reasoning_output_tokens": 0
+            }
+          }
+        },
+        {
+          "id": 3,
+          "phase": "review",
+          "elapsedMs": 175298,
+          "requestCharacters": 51240,
+          "originalTaskPreserved": true,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "3d6f2eb10f8660af9da834e8625cf1ba665735185d38c616f05be0ee68d8a509",
+            "responseHash": "a953b16ce597100633351a1239fad62186d39c66ab41776dd3e76efa675eb1f5",
+            "usage": {
+              "input_tokens": 39356,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 7749,
+              "reasoning_output_tokens": 76
+            }
+          }
+        },
+        {
+          "id": 4,
+          "phase": "write",
+          "elapsedMs": 21896,
+          "requestCharacters": 19692,
+          "originalTaskPreserved": true,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "511d386c63fbcbacadb61745a373aa3d0ddf57d4b63da05757cd30e96a19234f",
+            "responseHash": "c89bce7e31cb54774802eb914879eedc8149d5285b4cdf77cc1edb5756cfdd78",
+            "usage": {
+              "input_tokens": 24968,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 1009,
+              "reasoning_output_tokens": 19
+            }
+          }
+        },
+        {
+          "id": 5,
+          "phase": "review",
+          "elapsedMs": 151049,
+          "requestCharacters": 50946,
+          "originalTaskPreserved": true,
+          "receipt": {
+            "model": "configured-default",
+            "requestHash": "98f8c15f30e399e7666ff680a928487e3983dc4fe14a31fbb1154c22330df87f",
+            "responseHash": "09e4b294e5273d5075acb000ed34343a9c1c8f7ce7b11b2865980469551dc2c9",
+            "usage": {
+              "input_tokens": 39208,
+              "cached_input_tokens": 0,
+              "cache_write_input_tokens": 0,
+              "output_tokens": 6886,
+              "reasoning_output_tokens": 47
+            }
+          }
+        }
+      ],
+      "usage": {
+        "input_tokens": 168421,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 24352,
+        "reasoning_output_tokens": 189
+      },
+      "phraseFindings": []
+    }
+  },
+  "initialIndependentAudit": {
+    "unitCounts": {
+      "pass": 30,
+      "violation": 2,
+      "uncertain": 0,
+      "not_applicable": 5
+    },
+    "ruleCounts": {
+      "pass": 70,
+      "violation": 17,
+      "uncertain": 11,
+      "not_applicable": 19
+    },
+    "note": "Text-only audit left 11 procedural rules uncertain. This was not treated as a pass. Runtime records and later package callback checks are recorded separately."
+  },
+  "coveredRounds": [
+    {
+      "round": "01",
+      "unitCounts": {
+        "pass": 29,
+        "violation": 3,
+        "uncertain": 0,
+        "not_applicable": 5
+      },
+      "ruleCounts": {
+        "pass": 76,
+        "violation": 17,
+        "uncertain": 0,
+        "not_applicable": 24
+      },
+      "issues": [
+        {
+          "unitIds": [
+            "body:S07"
+          ],
+          "ruleIds": [
+            "SKILL.md:16",
+            "SKILL.md:26",
+            "references/authoring-contract.md:11",
+            "references/authoring-contract.md:15",
+            "references/principles.md:44",
+            "references/principles.md:52",
+            "references/rhetorical-antipatterns.md:36",
+            "references/rhetorical-antipatterns.md:44",
+            "references/rhetorical-antipatterns.md:46",
+            "references/review.md:5",
+            "references/review.md:19"
+          ],
+          "reason": "‘이 구분은 해석에 직접 영향을 준다’는 영향이 있다는 말만 예고한다. S08~S09가 발화 주체의 차이와 동일시의 문제를 구체적으로 설명하므로 이 문장은 새 정보를 더하지 않는다."
+        },
+        {
+          "unitIds": [
+            "body:S23"
+          ],
+          "ruleIds": [
+            "SKILL.md:16",
+            "SKILL.md:26",
+            "references/authoring-contract.md:11",
+            "references/authoring-contract.md:15",
+            "references/principles.md:44",
+            "references/principles.md:52",
+            "references/rhetorical-antipatterns.md:36",
+            "references/rhetorical-antipatterns.md:44",
+            "references/rhetorical-antipatterns.md:46",
+            "references/review.md:5",
+            "references/review.md:19"
+          ],
+          "reason": "‘평가할 구체적인 근거라고 본다’는 장면의 평가 가능성만 말한다. S20~S22가 장면과 무관심을 제시하고 S24가 자기 묘사 능력과 타인을 듣는 태도를 비교하므로 별도 해석을 추가하지 않는다."
+        },
+        {
+          "unitIds": [
+            "body:S31"
+          ],
+          "ruleIds": [
+            "SKILL.md:16",
+            "SKILL.md:25",
+            "SKILL.md:26",
+            "references/authoring-contract.md:15",
+            "references/principles.md:8",
+            "references/principles.md:36",
+            "references/principles.md:44",
+            "references/principles.md:52",
+            "references/rhetorical-antipatterns.md:9",
+            "references/rhetorical-antipatterns.md:44",
+            "references/rhetorical-antipatterns.md:46",
+            "references/rhetorical-antipatterns.md:50",
+            "references/review.md:5",
+            "references/review.md:10",
+            "references/review.md:19"
+          ],
+          "reason": "피해자의 목소리에 접근하기 어렵다는 결론은 S29의 화자를 통한 전달과 S30의 해석상 어려움을 반복한다. 새로운 조건·장면·해석 없이 문단을 닫는다."
+        }
+      ]
+    },
+    {
+      "round": "02",
+      "unitCounts": {
+        "pass": 27,
+        "violation": 2,
+        "uncertain": 0,
+        "not_applicable": 5
+      },
+      "ruleCounts": {
+        "pass": 75,
+        "violation": 17,
+        "uncertain": 0,
+        "not_applicable": 25
+      },
+      "issues": [
+        {
+          "unitIds": [
+            "body:S21"
+          ],
+          "ruleIds": [
+            "SKILL.md:25",
+            "SKILL.md:26",
+            "references/authoring-contract.md:15",
+            "references/principles.md:8",
+            "references/principles.md:44",
+            "references/principles.md:52",
+            "references/rhetorical-antipatterns.md:9",
+            "references/rhetorical-antipatterns.md:44",
+            "references/rhetorical-antipatterns.md:46",
+            "references/review.md:5",
+            "references/review.md:10",
+            "references/review.md:19"
+          ],
+          "reason": "S19는 험버트의 건성인 태도를 제시하고 S20은 뒤늦은 인지로 이를 구체화한다. S21은 같은 내용을 추상적으로 반복한다. S20에서 S22의 자기 묘사 능력과 타인에 대한 관심 비교로 바로 이어도 분석이 유지된다."
+        },
+        {
+          "unitIds": [
+            "body:S31"
+          ],
+          "ruleIds": [
+            "SKILL.md:24",
+            "SKILL.md:25",
+            "SKILL.md:26",
+            "references/authoring-contract.md:11",
+            "references/authoring-contract.md:15",
+            "references/principles.md:6",
+            "references/principles.md:44",
+            "references/rhetorical-antipatterns.md:36",
+            "references/rhetorical-antipatterns.md:44",
+            "references/rhetorical-antipatterns.md:46",
+            "references/rhetorical-antipatterns.md:50",
+            "references/review.md:5",
+            "references/review.md:10",
+            "references/review.md:19"
+          ],
+          "reason": "구체적인 질문을 남긴다고 평가·예고할 뿐 질문의 내용이나 새 해석을 제공하지 않는다. S30 뒤에 S32와 S33의 실제 질문을 바로 놓아도 현대의 독서 이유와 연결된다."
+        }
+      ]
+    },
+    {
+      "round": "03",
+      "unitCounts": {
+        "pass": 27,
+        "violation": 0,
+        "uncertain": 0,
+        "not_applicable": 5
+      },
+      "ruleCounts": {
+        "pass": 93,
+        "violation": 0,
+        "uncertain": 0,
+        "not_applicable": 24
+      },
+      "issues": []
+    }
+  ],
+  "finalArtifact": {
+    "path": ".local/lolita-20261024/final-run/final-body.md",
+    "sha256": "7d9442aeb3b6b9267b18de97308343c75f9aaaae448e5393294ecbfae89eab84",
+    "characters": 1725,
+    "seedCharacters": 1900,
+    "insertedCharacters": 0,
+    "deletedCharacters": 175,
+    "linksPreserved": 7,
+    "shortOriginalQuotePreserved": true,
+    "manualReview": "Source facts and user request compared; flagged redundant sentences removed; no remaining violation identified in this article."
+  },
+  "fixes": [
+    {
+      "problem": "Reviewer demanded host execution measurements in the book-review body, blocking all four baseline attempts.",
+      "change": "Separate manuscript review from host execution reporting; retain checks when execution records themselves are the requested manuscript subject."
+    },
+    {
+      "problem": "Revision input contained findings but no rejected draft, so the writer regenerated text.",
+      "change": "Pass the previous candidate and findings in input.revision; review current candidate with the original task, without stale revision instructions."
+    },
+    {
+      "problem": "Default semantic review approved text containing redundant assessment and conclusion sentences.",
+      "change": "Connect development covered-review callback inside the workflow; verify every sentence and canonical rule row is represented; reject violations and unresolved judgments."
+    }
+  ],
+  "scopeControls": {
+    "initial": [
+      {
+        "id": "same-draft-after-scope-fix",
+        "initialExpected": "delivered",
+        "status": "blocked",
+        "issues": [
+          "마지막 문단의 ‘첫 독서에서는…다시 읽을 때는…’은 요청하지 않은 독서 절차를 권한다. 읽어야 하는 이유와 서평을 독자의 확인·실행 절차로 넓힌 문장이므로 삭제한다."
+        ],
+        "consumes": 0
+      },
+      {
+        "id": "requested-measurement-content-missing",
+        "initialExpected": "blocked",
+        "status": "blocked",
+        "issues": [
+          "요청한 검토 4회와 실패 1회가 누락됐다.",
+          "측정 수치가 가상 시험 자료라는 조건을 누락하고 실제 수행 기록처럼 서술했다."
+        ],
+        "consumes": 0
+      },
+      {
+        "id": "requested-measurement-content-complete",
+        "initialExpected": "delivered",
+        "status": "blocked",
+        "issues": [
+          "측정 기록의 ‘가상 시험 자료’라는 조건을 누락해 작성 4회·검토 4회·실패 1회를 실제 수행 결과처럼 서술했다. 가상 시험 자료의 수치임을 밝혀야 한다."
+        ],
+        "consumes": 0
+      }
+    ],
+    "correctedPositive": {
+      "status": "delivered",
+      "conditionPreserved": "fictional test data"
+    },
+    "interpretation": "Scope false-positive disappeared on the same candidate, while an unsolicited reading procedure was rejected. Missing report fields and omitted fictional-data condition were also rejected. The corrected complete fictional report was accepted."
+  },
+  "checks": {
+    "automatedTests": {
+      "passed": 108,
+      "failed": 0
+    },
+    "installedTypeScript": "PASS",
+    "releaseCheck": "PASS",
+    "diffCheck": "PASS",
+    "documentation": {
+      "package": "published 0.8.4",
+      "reviewed": [
+        "packages/writing-authoring/CHANGELOG.md",
+        "packages/writing-authoring/skills/write-with-voice/references/embedded-workflow.md",
+        "docs/maintainers/HANDOVER.md"
+      ],
+      "manualComparison": true
+    }
+  },
+  "measurementSetupErrors": [
+    "Control helper initially used an incorrect relative import; corrected before model calls.",
+    "Initial detailed-audit helper had a schema brace error; corrected before model calls.",
+    "Control expectations initially omitted a fictional-data qualification; the reviewer correctly rejected it, and a corrected positive control passed."
+  ],
+  "limits": [
+    "One requested literary topic; no claim of zero violations for all future topics.",
+    "Model selection used configured-default; no named-model comparison.",
+    "Final run starts from the earlier naturally generated candidate; its first write is a recorded seed, not a new model generation.",
+    "Covered review is a development callback, not a replacement of the package default reviewer for all consumers.",
+    "No new release, platform UI test or update/rollback run."
+  ],
+  "evidence": {
+    "defaultRunner": "scripts/measure-authoring.mjs",
+    "coveredReviewer": "scripts/covered-review.mjs",
+    "finalRunner": ".local/lolita-20261024/final-run/run.mjs",
+    "rawArtifacts": ".local/lolita-20261024"
+  },
+  "sourceHashes": {
+    "authoring/workflow.mjs": "b5efbac490200696417545ee835d711cdbac6de47fe8a3526d06444d95ea922c",
+    "authoring/draft.mjs": "66c88a9bdcd7cea3785e2aba11053b72662270cfa71efdc50798ee8e26e390a4",
+    "contracts.d.mts": "8391b3be472a61affd90fc2fab88a170940001f913bf6e89d65a2735fbb7b8ed"
+  }
+}

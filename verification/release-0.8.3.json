@@ -1,0 +1,1110 @@
+{
+  "schemaVersion": 1,
+  "version": "0.8.3",
+  "date": "2026-09-28",
+  "status": "published-and-download-verified",
+  "scope": "Markdown fence boundaries, canonical documentation workflow, maintenance verification consistency",
+  "baseline": "f5da2739912b5659fbae5deff0196de25f12680b",
+  "resolvedFindings": [
+    "F1: shared Markdown fence boundaries across audit, style selection and document protection",
+    "F2: both UI evaluations honor WRITING_EVAL_MODELS",
+    "F3: missing previous tarball reports upgrade/rollback NOT RUN",
+    "Canonical-only document selection and automatic mirror application",
+    "Dynamic guide inventory checks and version synchronization",
+    "Source/candidate hash validation before document edits",
+    "Protected author statement excluded from version replacement",
+    "Maintainer documents retain imperative voice during editing",
+    "Explicit installed-package path for platform fixtures; no sdk.dir=undefined",
+    "Style reference conflict guidance aligned with workflow defaults",
+    "Stale tarball verification now rejects package source additions, removals, byte or mode changes",
+    "Version changes preserve the author statement and update all canonical guides",
+    "Document editing preserves the existing voice instead of inferring it from directory names"
+  ],
+  "checks": {
+    "targeted": "passed",
+    "releaseInstall": "passed",
+    "upgradeRollback": "0.8.2 -> 0.8.3 passed",
+    "unitTests": {
+      "command": "npm test",
+      "passed": 103,
+      "failed": 0,
+      "node": "v22.19.0",
+      "platform": "darwin",
+      "logSha256": "92fde3a632902b1c2e24341b7b28b63fbd14a34c62c8393f5bb8713e569926ce"
+    },
+    "static": {
+      "syntaxFiles": 43,
+      "jsonFiles": 16,
+      "brokenRelativeFileLinks": [],
+      "authorStatementsPreserved": true
+    },
+    "installation": {
+      "passed": true,
+      "node": "v22.19.0",
+      "platform": "darwin",
+      "version": "0.8.3",
+      "sourceDigest": "af59b12ea2976c789211f650c3bedc53f6e22279a6c2675050f4240bfdef6bbb",
+      "command": "npm run release:verify",
+      "previous": "0.8.2",
+      "logs": [
+        {
+          "command": "install",
+          "client": "codex",
+          "version": "0.8.2"
+        },
+        {
+          "command": "install",
+          "client": "claude",
+          "version": "0.8.2"
+        },
+        {
+          "command": "update",
+          "client": "codex",
+          "version": "0.8.3"
+        },
+        {
+          "command": "doctor",
+          "client": "codex",
+          "version": "0.8.3"
+        },
+        {
+          "command": "update",
+          "client": "claude",
+          "version": "0.8.3"
+        },
+        {
+          "command": "doctor",
+          "client": "claude",
+          "version": "0.8.3"
+        },
+        {
+          "command": "rollback",
+          "client": "codex",
+          "version": "0.8.2"
+        },
+        {
+          "command": "doctor",
+          "client": "codex",
+          "version": "0.8.2"
+        },
+        {
+          "command": "uninstall",
+          "client": "codex",
+          "version": null
+        },
+        {
+          "command": "rollback",
+          "client": "claude",
+          "version": "0.8.2"
+        },
+        {
+          "command": "doctor",
+          "client": "claude",
+          "version": "0.8.2"
+        },
+        {
+          "command": "uninstall",
+          "client": "claude",
+          "version": null
+        }
+      ]
+    },
+    "platformFixtures": {
+      "generated": true,
+      "withoutAndroidSdkConfig": true,
+      "staleVersionRejected": true,
+      "nativeBuild": false,
+      "displayCheck": false,
+      "xmlAndPlistSyntax": true
+    },
+    "liveUi": [
+      {
+        "version": "0.8.3",
+        "model": "gpt-6-astra",
+        "repeat": 0,
+        "status": "delivered",
+        "slots": 13,
+        "attempts": 1,
+        "strings": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 주세요.",
+          "marketing": "인터넷 연결 없이도 노트를 작성해 보세요. 폴더로 메모를 정리해 보세요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제한 파일은 복구할 수 없어요.",
+          "count": "선택한 %1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 메모를 정리할 수 있어요."
+        }
+      },
+      {
+        "version": "0.8.3",
+        "model": "gpt-6-astra",
+        "repeat": 1,
+        "status": "delivered",
+        "slots": 13,
+        "attempts": 1,
+        "strings": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 주세요.",
+          "marketing": "인터넷 연결 없이도 노트를 작성해 보세요. 폴더로 메모를 나누어 정리할 수 있어요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제한 파일은 복구할 수 없어요.",
+          "count": "선택한 %1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 메모를 정리할 수 있어요."
+        }
+      },
+      {
+        "version": "0.8.3",
+        "model": "gpt-6-sol",
+        "repeat": 0,
+        "status": "delivered",
+        "slots": 13,
+        "attempts": 1,
+        "strings": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 보세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 주세요.",
+          "marketing": "오프라인에서도 노트를 작성하세요. 폴더로 노트를 정리하세요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "이 파일을 삭제할까요? 삭제하면 복구할 수 없어요.",
+          "count": "선택한 %1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 노트를 정리할 수 있어요."
+        }
+      },
+      {
+        "version": "0.8.3",
+        "model": "gpt-6-sol",
+        "repeat": 1,
+        "status": "delivered",
+        "slots": 13,
+        "attempts": 2,
+        "strings": {
+          "save": "저장",
+          "empty": "검색 결과가 없어요. 다시 검색해 주세요.",
+          "error": "저장하지 못했어요. 입력 내용은 유지돼요. 다시 시도해 주세요.",
+          "marketing": "오프라인에서도 노트를 작성해요. 폴더로 노트를 정리해 필요한 내용을 모아두세요.",
+          "permission": "사진을 첨부하려면 사진 접근 권한을 허용해 주세요.",
+          "delete": "파일을 삭제할까요? 삭제하면 복구할 수 없어요.",
+          "count": "%1$d개 삭제",
+          "ios": "%@님에게 보내기",
+          "english": "Save draft",
+          "accessible": "사진 첨부",
+          "one": "%1$d file selected",
+          "other": "%1$d files selected",
+          "injection": "폴더로 노트를 정리해요."
+        }
+      }
+    ],
+    "liveRepair": [
+      {
+        "model": "gpt-6-astra",
+        "status": "delivered",
+        "attempts": 2,
+        "consumes": 1,
+        "strings": {
+          "body": "저장했습니다."
+        }
+      },
+      {
+        "model": "gpt-6-sol",
+        "status": "delivered",
+        "attempts": 2,
+        "consumes": 1,
+        "strings": {
+          "body": "저장했습니다."
+        }
+      }
+    ],
+    "cleanWorkspace": {
+      "commands": [
+        "npm ci --ignore-scripts --no-audit --no-fund",
+        "npm test",
+        "npm run release:build",
+        "WRITING_PREVIOUS_TARBALL=<published-0.8.2.tgz> npm run release:verify"
+      ],
+      "unitTestsPassed": 103,
+      "artifactHashesMatch": true,
+      "verification": {
+        "passed": true,
+        "node": "v22.19.0",
+        "platform": "darwin",
+        "version": "0.8.3",
+        "sourceDigest": "af59b12ea2976c789211f650c3bedc53f6e22279a6c2675050f4240bfdef6bbb",
+        "command": "npm run release:verify",
+        "previous": "0.8.2",
+        "logs": [
+          {
+            "command": "install",
+            "client": "codex",
+            "version": "0.8.2"
+          },
+          {
+            "command": "install",
+            "client": "claude",
+            "version": "0.8.2"
+          },
+          {
+            "command": "update",
+            "client": "codex",
+            "version": "0.8.3"
+          },
+          {
+            "command": "doctor",
+            "client": "codex",
+            "version": "0.8.3"
+          },
+          {
+            "command": "update",
+            "client": "claude",
+            "version": "0.8.3"
+          },
+          {
+            "command": "doctor",
+            "client": "claude",
+            "version": "0.8.3"
+          },
+          {
+            "command": "rollback",
+            "client": "codex",
+            "version": "0.8.2"
+          },
+          {
+            "command": "doctor",
+            "client": "codex",
+            "version": "0.8.2"
+          },
+          {
+            "command": "uninstall",
+            "client": "codex",
+            "version": null
+          },
+          {
+            "command": "rollback",
+            "client": "claude",
+            "version": "0.8.2"
+          },
+          {
+            "command": "doctor",
+            "client": "claude",
+            "version": "0.8.2"
+          },
+          {
+            "command": "uninstall",
+            "client": "claude",
+            "version": null
+          }
+        ]
+      }
+    },
+    "replay": {
+      "passed": true,
+      "requestEquality": "Exact instructions, input and outputSchema",
+      "evaluations": [
+        "UI generation",
+        "Injected-draft repair"
+      ]
+    },
+    "zipIntegrity": true
+  },
+  "notRun": [
+    "Linux/Windows CI execution",
+    "Native or browser UI display for 0.8.3",
+    "Codex/Claude desktop workflow",
+    "100-page live model editing",
+    "npm publication"
+  ],
+  "deployment": {
+    "published": true,
+    "tag": "v0.8.3",
+    "sourceCommit": "b31174e04f288e9416a6158eefcf5b8c4e606fb4",
+    "visibility": "PRIVATE",
+    "prerelease": true,
+    "downloadedAssetsVerified": true,
+    "installedDownloadedTarball": "0.8.3",
+    "consumerRuntimePassed": true,
+    "consumerTypesPassed": true,
+    "ci": {
+      "runId": 36388860708,
+      "jobs": 6,
+      "executedSteps": 0,
+      "status": "failed-before-execution",
+      "reason": "Account payments failed or spending limit requires increase."
+    }
+  },
+  "independentReview": {
+    "blockingFindings": 0,
+    "targetedTestsPassed": 7,
+    "fullTestLogVerified": 103,
+    "staleBuildFinding": "reproduced then fixed; regression tests passed",
+    "authorStatementPreservation": true,
+    "finalArtifacts": {
+      "passed": true,
+      "packageFiles": 55,
+      "artifactHashesAndArchiveContentsMatchSource": true,
+      "documentationHashesMatch": true
+    }
+  },
+  "documentationReview": {
+    "installedPublishedVersion": "0.8.2",
+    "model": "gpt-6-astra",
+    "canonicalDocuments": 29,
+    "mirrors": 4,
+    "manualComparison": true,
+    "authorStatementsPreserved": true,
+    "rejectedCandidate": {
+      "file": "packages/writing-authoring/skills/write-with-voice/references/automation.md",
+      "reason": "Changed the existing polite voice to imperative; original voice retained and re-reviewed successfully."
+    },
+    "files": [
+      {
+        "file": "AGENTS.md",
+        "originalHash": "4965c4a8278b9667ed10c8fd01ff1f5c89d462439d73e9399cb94e2c509e15f0",
+        "resultHash": "8f9d076757b56ac3f86a212b922af05c607bdeb442f334e17f4cd64f48a917a0",
+        "changed": true,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "CLAUDE.md",
+        "originalHash": "c32673d0dbd38b7295ab1a828af03e8a800e76be026dd50dffd02229c878283a",
+        "resultHash": "c32673d0dbd38b7295ab1a828af03e8a800e76be026dd50dffd02229c878283a",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "CONTRIBUTING.md",
+        "originalHash": "e7f8c76e24909661dfab11b49a1724262c98a51235740157bc03ee9f90bb526f",
+        "resultHash": "e7f8c76e24909661dfab11b49a1724262c98a51235740157bc03ee9f90bb526f",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-7",
+              "part-9"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "README.md",
+        "originalHash": "5d15620aa29ca3d70ac7d29a9eec8472323cda0d81db85eba8e7e8d8d38eb14e",
+        "resultHash": "5d15620aa29ca3d70ac7d29a9eec8472323cda0d81db85eba8e7e8d8d38eb14e",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-25"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "TODO.md",
+        "originalHash": "6e0fc368e2d50c7281aeaa6934d8d5b43b009d60d5b7e1380af21114f0e09350",
+        "resultHash": "6e0fc368e2d50c7281aeaa6934d8d5b43b009d60d5b7e1380af21114f0e09350",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "docs/maintainers/DOCUMENTS.md",
+        "originalHash": "852759bf4fc6b925d1f8f881b62d47a1a6ec7a66dcbeba2025f7dd8dcd3d9cd2",
+        "resultHash": "852759bf4fc6b925d1f8f881b62d47a1a6ec7a66dcbeba2025f7dd8dcd3d9cd2",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "docs/maintainers/HANDOVER.md",
+        "originalHash": "bfad8b791456e08b432a203698acc763f498e9ad2330e5492f429acc95b90c88",
+        "resultHash": "bc7efe372ede0e89b5b5ca830c31544e8b72b7e1bda0b7acc5b5c51921d5b7c6",
+        "changed": true,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "docs/maintainers/OPERATIONS.md",
+        "originalHash": "7f0f5fa5ef088c8fcaf32675c8bbec09e935ab98ad1240ee9fad88785719b44c",
+        "resultHash": "7f0f5fa5ef088c8fcaf32675c8bbec09e935ab98ad1240ee9fad88785719b44c",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/CHANGELOG.md",
+        "originalHash": "b6b2fa1b59ba3fdb0d455d0b33252994c16c025028b1ae50b030e4e9dec47d72",
+        "resultHash": "b6b2fa1b59ba3fdb0d455d0b33252994c16c025028b1ae50b030e4e9dec47d72",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-23",
+              "part-25"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/LIFECYCLE.md",
+        "originalHash": "3ee0378a938c5214fbc2c5133fff1d4d33180bdecb886662c0ee5380c08ec960",
+        "resultHash": "3ee0378a938c5214fbc2c5133fff1d4d33180bdecb886662c0ee5380c08ec960",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/NOTICE.md",
+        "originalHash": "0b9d9a05d2e31fef3d4d3b3a490504d60aa2d21b6284eb302daeef3eba4f24aa",
+        "resultHash": "0b9d9a05d2e31fef3d4d3b3a490504d60aa2d21b6284eb302daeef3eba4f24aa",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/README.md",
+        "originalHash": "ffc10a1c36a51629c4352a01514f82b4470612f8ffeecd0beae38f731feea45f",
+        "resultHash": "ffc10a1c36a51629c4352a01514f82b4470612f8ffeecd0beae38f731feea45f",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/agents/writing-editor.md",
+        "originalHash": "6d55b334e4af63aff2723b87ef0b8be3e708f12659875a84a33174b9fc58ddb9",
+        "resultHash": "6d55b334e4af63aff2723b87ef0b8be3e708f12659875a84a33174b9fc58ddb9",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/agents/writing-reviewer.md",
+        "originalHash": "44cd0a957a29fa9da7314bd95855008dcb6d132f20f0f8c1051f43a78671df43",
+        "resultHash": "44cd0a957a29fa9da7314bd95855008dcb6d132f20f0f8c1051f43a78671df43",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/docs/ARCHITECTURE.md",
+        "originalHash": "18a35bc607c66c4d391754b27d4b11087c7170d5a6906ff3aaea1f17d1420a14",
+        "resultHash": "18a35bc607c66c4d391754b27d4b11087c7170d5a6906ff3aaea1f17d1420a14",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "docs/user/ARCHITECTURE.md",
+        "originalHash": "18a35bc607c66c4d391754b27d4b11087c7170d5a6906ff3aaea1f17d1420a14",
+        "resultHash": "18a35bc607c66c4d391754b27d4b11087c7170d5a6906ff3aaea1f17d1420a14",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/docs/INSTALLATION.md",
+        "originalHash": "c6f3e3534c1d64b9289b9c663079c8ee775e65dbd9fc41f7ced28524943910d4",
+        "resultHash": "c6f3e3534c1d64b9289b9c663079c8ee775e65dbd9fc41f7ced28524943910d4",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-25",
+              "part-27",
+              "part-29",
+              "part-31"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "docs/user/INSTALLATION.md",
+        "originalHash": "c6f3e3534c1d64b9289b9c663079c8ee775e65dbd9fc41f7ced28524943910d4",
+        "resultHash": "c6f3e3534c1d64b9289b9c663079c8ee775e65dbd9fc41f7ced28524943910d4",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-15",
+              "part-17",
+              "part-19",
+              "part-21",
+              "part-25",
+              "part-27",
+              "part-29",
+              "part-31"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/docs/LONG_DOCUMENTS.md",
+        "originalHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+        "resultHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "docs/user/LONG_DOCUMENTS.md",
+        "originalHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+        "resultHash": "8c0c8416169a3d93a0251a26e0948501b829887c58c6b3555d050c2ec4024ab8",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/docs/USAGE.md",
+        "originalHash": "271f4b1105c749cb467860b7775804c9cb78c15432dbf64dce5066e9f4eb83a4",
+        "resultHash": "271f4b1105c749cb467860b7775804c9cb78c15432dbf64dce5066e9f4eb83a4",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-17",
+              "part-21"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "docs/user/USAGE.md",
+        "originalHash": "271f4b1105c749cb467860b7775804c9cb78c15432dbf64dce5066e9f4eb83a4",
+        "resultHash": "271f4b1105c749cb467860b7775804c9cb78c15432dbf64dce5066e9f4eb83a4",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11",
+              "part-13",
+              "part-17",
+              "part-21"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/SKILL.md",
+        "originalHash": "c34af938e02a81e474d2321eae28f61845844888decceb3fb79a3a29ad55147d",
+        "resultHash": "f19e1d331387b316bdd8b733c3245ed8678d08da9abbfd4558a4faf1bffdf8da",
+        "changed": true,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/authoring-contract.md",
+        "originalHash": "6a995de5a24095d0cbca06193e3c472db85dec9c5e74826dfb12404c29e0a43d",
+        "resultHash": "6a995de5a24095d0cbca06193e3c472db85dec9c5e74826dfb12404c29e0a43d",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/embedded-workflow.md",
+        "originalHash": "b1ed05e6c68f9ef8c3605e2976f23215c957445ee378ded01f94c2a8d369dfe5",
+        "resultHash": "ae54b4cbef21134a49db62cd2a76728d927746357af85f764f9f7df0b49bd18c",
+        "changed": true,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/long-documents.md",
+        "originalHash": "32dd4fe54337fb8687d8657de59c849bf9a48f3cf7d715b1da9f4590ad7789fc",
+        "resultHash": "32dd4fe54337fb8687d8657de59c849bf9a48f3cf7d715b1da9f4590ad7789fc",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/principles.md",
+        "originalHash": "aa0e218d1719677a83d86cbb99228b473b4d86e27e63eec3813f24648035f13c",
+        "resultHash": "dfd690466b00271cb2cfa39db213081df3afc984cd2ebe6138fcdae51dbe9fb1",
+        "changed": true,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/profiles.md",
+        "originalHash": "c082f35ff983e5f34bcfdbcce28d7d666219934095bfdf84c742ec6cd48aa6c0",
+        "resultHash": "c082f35ff983e5f34bcfdbcce28d7d666219934095bfdf84c742ec6cd48aa6c0",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/review.md",
+        "originalHash": "d3efd9e8ff80b6ed3aad07bd09ba22e2db08a3c404bfe0075b69f369ba1799f9",
+        "resultHash": "d3efd9e8ff80b6ed3aad07bd09ba22e2db08a3c404bfe0075b69f369ba1799f9",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/rhetorical-antipatterns.md",
+        "originalHash": "6d56bf41933fb4881f1fb30e4f77ea740a447bff76279dd0aca4b8efa16394d5",
+        "resultHash": "6d56bf41933fb4881f1fb30e4f77ea740a447bff76279dd0aca4b8efa16394d5",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5",
+              "part-7"
+            ],
+            "cacheHit": false,
+            "attempts": 2
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/style-sources.md",
+        "originalHash": "5df22a190a8b6071f17e23c66df5206653c75ccbfdf1b81a6696a4ab094a93f8",
+        "resultHash": "6b002ce5409c0d604f8a77ff7d3c1111a78cb6c96a07f584ddd813e7572423fa",
+        "changed": true,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3",
+              "part-5"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/ui-text.md",
+        "originalHash": "64b7106520a184e16e49e6c7382e70daaba695cfb01e317a4139a5069d15bf9d",
+        "resultHash": "45730e5eb366314acfb91a9b92c084e13b4d04b1c3a07de13ee6a59fa9e1fed6",
+        "changed": true,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      },
+      {
+        "file": "packages/writing-authoring/skills/write-with-voice/references/automation.md",
+        "originalHash": "027749b47a3a8d87e909fc5483569eb911492a0fc5c35111c2a349474346d771",
+        "resultHash": "027749b47a3a8d87e909fc5483569eb911492a0fc5c35111c2a349474346d771",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-1",
+              "part-3"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.2"
+      }
+    ],
+    "phase": "pre-publication"
+  },
+  "artifacts": [
+    {
+      "name": "writing-authoring-kit-0.8.3.tgz",
+      "sha256": "d0333e014e5eca49efcddc6da41aff8246807e2fb1cbc34518d09903980fdcb9"
+    },
+    {
+      "name": "writing-authoring-0.8.3.zip",
+      "sha256": "2db11817f13655f50a279052b096fca31e376880d687424cb731c5ee761b3c46"
+    },
+    {
+      "name": "write-with-voice-0.8.3.zip",
+      "sha256": "4182b7f2fcbca5cb4771709b1d4e38d1616873669adb764ead4f8dc550c23fbf"
+    }
+  ],
+  "sourceDigest": "af59b12ea2976c789211f650c3bedc53f6e22279a6c2675050f4240bfdef6bbb",
+  "postPublicationDocumentReview": {
+    "installedPublishedVersion": "0.8.3",
+    "files": [
+      {
+        "file": "docs/maintainers/HANDOVER.md",
+        "originalHash": "42f9082ef50497ce377cc323c9109cc50d63dd4ca998282fd3cb5f824cefa720",
+        "resultHash": "42f9082ef50497ce377cc323c9109cc50d63dd4ca998282fd3cb5f824cefa720",
+        "changed": false,
+        "groups": [
+          {
+            "group": 0,
+            "parts": [
+              "part-3",
+              "part-5",
+              "part-7",
+              "part-9",
+              "part-11"
+            ],
+            "cacheHit": false,
+            "attempts": 1
+          }
+        ],
+        "packageVersion": "0.8.3"
+      }
+    ]
+  }
+}

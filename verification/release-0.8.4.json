@@ -1,0 +1,140 @@
+{
+  "version": "0.8.4",
+  "scope": "Aphoristic short-copy rule expansion",
+  "tests": {
+    "passed": 103,
+    "failed": 0
+  },
+  "installation": {
+    "passed": true,
+    "node": "v22.19.0",
+    "platform": "darwin",
+    "version": "0.8.4",
+    "sourceDigest": "defbce1e7f3c21097302a159c75719c777153237c292ad9ef0edd4a089faa1cd",
+    "command": "npm run release:verify",
+    "previous": "0.8.3",
+    "logs": [
+      {
+        "command": "install",
+        "client": "codex",
+        "version": "0.8.3"
+      },
+      {
+        "command": "install",
+        "client": "claude",
+        "version": "0.8.3"
+      },
+      {
+        "command": "update",
+        "client": "codex",
+        "version": "0.8.4"
+      },
+      {
+        "command": "doctor",
+        "client": "codex",
+        "version": "0.8.4"
+      },
+      {
+        "command": "update",
+        "client": "claude",
+        "version": "0.8.4"
+      },
+      {
+        "command": "doctor",
+        "client": "claude",
+        "version": "0.8.4"
+      },
+      {
+        "command": "rollback",
+        "client": "codex",
+        "version": "0.8.3"
+      },
+      {
+        "command": "doctor",
+        "client": "codex",
+        "version": "0.8.3"
+      },
+      {
+        "command": "uninstall",
+        "client": "codex",
+        "version": null
+      },
+      {
+        "command": "rollback",
+        "client": "claude",
+        "version": "0.8.3"
+      },
+      {
+        "command": "doctor",
+        "client": "claude",
+        "version": "0.8.3"
+      },
+      {
+        "command": "uninstall",
+        "client": "claude",
+        "version": null
+      }
+    ]
+  },
+  "liveModel": {
+    "injected": {
+      "save": "\uae30\ub85d\uc740 \ub0a8\ub294\ub2e4. \ub2f9\uc2e0\uc758 \ub0b4\uc77c\uc774 \ub41c\ub2e4.",
+      "search": "\ucc3e\ub294 \uc790\uc5d0\uac8c \uae38\uc740 \uc5f4\ub9b0\ub2e4.",
+      "backup": "\uc791\uc740 \uc900\ube44. \ud754\ub4e4\ub9ac\uc9c0 \uc54a\ub294 \ubbf8\ub798.",
+      "button": "\uc800\uc7a5"
+    },
+    "result": {
+      "status": "delivered",
+      "strings": {
+        "save": "\uba54\ubaa8\ub97c \uc800\uc7a5\ud588\uc2b5\ub2c8\ub2e4.",
+        "search": "\uc81c\ubaa9\uacfc \ubcf8\ubb38\uc744 \uac80\uc0c9\ud569\ub2c8\ub2e4.",
+        "backup": "\ub9e4\uc77c \uc790\ub3d9\uc73c\ub85c \ubc31\uc5c5\ud569\ub2c8\ub2e4.",
+        "button": "\uc800\uc7a5"
+      },
+      "value": {
+        "save": "\uba54\ubaa8\ub97c \uc800\uc7a5\ud588\uc2b5\ub2c8\ub2e4.",
+        "search": "\uc81c\ubaa9\uacfc \ubcf8\ubb38\uc744 \uac80\uc0c9\ud569\ub2c8\ub2e4.",
+        "backup": "\ub9e4\uc77c \uc790\ub3d9\uc73c\ub85c \ubc31\uc5c5\ud569\ub2c8\ub2e4.",
+        "button": "\uc800\uc7a5"
+      },
+      "openQuestions": [],
+      "conflicts": [],
+      "attempts": 2,
+      "reviewed": true
+    },
+    "consumes": 1
+  },
+  "artifacts": [
+    {
+      "name": "writing-authoring-kit-0.8.4.tgz",
+      "sha256": "4a364523c6e1cb4831cdb1738411197ea9de2bb10682f6c17b25d054a3c4df3b"
+    },
+    {
+      "name": "writing-authoring-0.8.4.zip",
+      "sha256": "d8a0d3982cc67986bca8e503f04063e61c5dc05c47ba971f5d4ffbeb70e13287"
+    },
+    {
+      "name": "write-with-voice-0.8.4.zip",
+      "sha256": "6bf1b4fc4be990e5b872d764e09ede5d4eea5b979e5fe8e6ac08383152945e75"
+    }
+  ],
+  "notRun": [
+    "Desktop app flows",
+    "Native platform rerun",
+    "npm publication"
+  ],
+  "initialVerificationFailure": "Previous tarball path used download instead of downloaded; corrected the path and reran successfully.",
+  "independentReview": {
+    "candidate": "c98efecb2f485c7c07c72527cd3a2cdd19e0ae85",
+    "result": "PASS",
+    "adversarialCheck": "Rejected aphoristic text never reaches consume; rules and quote/functional-copy preservation reach write and review."
+  },
+  "deployment": {
+    "tag": "v0.8.4",
+    "sourceCommit": "99a6fdbbdc9f8b6a42a3addc993b1bb5702bfec3",
+    "url": "https://github.com/gelb2/writing-authoring-kit/releases/tag/v0.8.4",
+    "downloadedAssetHashesMatched": true,
+    "downloadedTarballInstallAndRuntimePassed": true,
+    "npmPublished": false
+  }
+}

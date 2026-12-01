@@ -1,0 +1,350 @@
+{
+  "date": "2026-11-16",
+  "version": "0.9.0",
+  "sourceCommit": "bb12d056102716c125f530007dbc0c92f983cacb",
+  "scope": "Six repositories inspected at pinned commits; local orchestration probes executed. No comparative LLM writing-quality benchmark or third-party test suite execution in this turn.",
+  "conclusion": "Host integration and installation transactions are implemented carefully. Stable rule modeling, default request budgeting, deterministic preservation and comparative quality/cost evaluation require work before describing the library as mature.",
+  "sources": [
+    {
+      "repository": "blader/humanizer",
+      "commit": "b48c832f0f809c1b5658edbb838c2521b72f2413",
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256": "804a119e924ac30295b298213e0b71b3e38b2667b8ef4fb7b69e9246369b9045",
+          "url": "https://github.com/blader/humanizer/blob/b48c832f0f809c1b5658edbb838c2521b72f2413/SKILL.md"
+        },
+        {
+          "path": "scripts/validate-package.py",
+          "sha256": "941bd99e52b2ba21449719bb7969607ac8117e3dc173d0c9dfe64fd274c65938",
+          "url": "https://github.com/blader/humanizer/blob/b48c832f0f809c1b5658edbb838c2521b72f2413/scripts/validate-package.py"
+        }
+      ]
+    },
+    {
+      "repository": "conorbronsdon/avoid-ai-writing",
+      "commit": "cc1d34319b4cc599bf503b80d35d7442bcde8047",
+      "files": [
+        {
+          "path": "detector/patterns.js",
+          "sha256": "bc876f020502dd8aaae17486c849ec4c384bd884fa9b21c5029c6970994799f3",
+          "url": "https://github.com/conorbronsdon/avoid-ai-writing/blob/cc1d34319b4cc599bf503b80d35d7442bcde8047/detector/patterns.js"
+        },
+        {
+          "path": "detector/validate.js",
+          "sha256": "4461521d801a7e83e19b3d0810a60a69e1a28ac9f749740eabc0dfa7e1717495",
+          "url": "https://github.com/conorbronsdon/avoid-ai-writing/blob/cc1d34319b4cc599bf503b80d35d7442bcde8047/detector/validate.js"
+        },
+        {
+          "path": ".ssot.yaml",
+          "sha256": "9aad6b9696aa188e925ff8984d2550825ff739af8cad866863b37ac7d2a6386f",
+          "url": "https://github.com/conorbronsdon/avoid-ai-writing/blob/cc1d34319b4cc599bf503b80d35d7442bcde8047/.ssot.yaml"
+        }
+      ]
+    },
+    {
+      "repository": "epoko77-ai/im-not-ai",
+      "commit": "4a35255902be48e8a40f9c9fb86440c1fc008634",
+      "files": [
+        {
+          "path": "scripts/build_quick_rules.py",
+          "sha256": "0c50ff818ad8c3b3717590c08df0bbf9c3baf4ed351e7f5e6bb96a51e06707c3",
+          "url": "https://github.com/epoko77-ai/im-not-ai/blob/4a35255902be48e8a40f9c9fb86440c1fc008634/scripts/build_quick_rules.py"
+        },
+        {
+          "path": "scripts/verify_gates.py",
+          "sha256": "675b4b4995997b654c7ad5826348258d3420fdaf6e130a44898398064133794c",
+          "url": "https://github.com/epoko77-ai/im-not-ai/blob/4a35255902be48e8a40f9c9fb86440c1fc008634/scripts/verify_gates.py"
+        },
+        {
+          "path": "scripts/eval_baseline.py",
+          "sha256": "dff14e78f75ad54e335defe0ace74bb90dee863fe0a0fd70280d20a1c711b84b",
+          "url": "https://github.com/epoko77-ai/im-not-ai/blob/4a35255902be48e8a40f9c9fb86440c1fc008634/scripts/eval_baseline.py"
+        }
+      ]
+    },
+    {
+      "repository": "textlint/textlint",
+      "commit": "7b112aa025f28872f68bca21633291d201303d46",
+      "files": [
+        {
+          "path": "packages/@textlint/kernel/src/textlint-kernel.ts",
+          "sha256": "7a4b3ae95781a19f563256497b46fc5f114268870f15fa802ae5fcc83c4bcf3e",
+          "url": "https://github.com/textlint/textlint/blob/7b112aa025f28872f68bca21633291d201303d46/packages/@textlint/kernel/src/textlint-kernel.ts"
+        },
+        {
+          "path": "packages/@textlint/types/src/Rule/TextlintRuleContext.ts",
+          "sha256": "ea9a813388ca540f838fbece4b5e16fed772351f142aaa25362967983c8bd136",
+          "url": "https://github.com/textlint/textlint/blob/7b112aa025f28872f68bca21633291d201303d46/packages/@textlint/types/src/Rule/TextlintRuleContext.ts"
+        }
+      ]
+    },
+    {
+      "repository": "btford/write-good",
+      "commit": "6940b034c6f5a7e101c01a24d651a778fc3fe435",
+      "files": [
+        {
+          "path": "write-good.js",
+          "sha256": "1a24f19d1aa6eda7ac8353e94b24961f6c11166c3e519b84fd5bf8293e8372e5",
+          "url": "https://github.com/btford/write-good/blob/6940b034c6f5a7e101c01a24d651a778fc3fe435/write-good.js"
+        }
+      ]
+    },
+    {
+      "repository": "vale-cli/vale",
+      "commit": "4ce91ef208b37f9ac2894766e8cd7b33ffe3baed",
+      "files": [
+        {
+          "path": "internal/check/manager.go",
+          "sha256": "01b3fe480965e2fed7060e408432757ff47beb87bbc1351e4610e791494d88f8",
+          "url": "https://github.com/vale-cli/vale/blob/4ce91ef208b37f9ac2894766e8cd7b33ffe3baed/internal/check/manager.go"
+        },
+        {
+          "path": ".goreleaser.yml",
+          "sha256": "3f00d8c2c1774476f725fcf984832fcfc03a0fcdddaa285dbec4998a95d3e312",
+          "url": "https://github.com/vale-cli/vale/blob/4ce91ef208b37f9ac2894766e8cd7b33ffe3baed/.goreleaser.yml"
+        }
+      ]
+    }
+  ],
+  "architecture": {
+    "context": "A host agent or application supplies requests, facts, voice and model callbacks. The library prepares policy, orchestrates writing/review and delivers strings to the host consumer. No package-owned model service or database.",
+    "patterns": [
+      "pure functions for policy/text contracts",
+      "ports and adapters via injected prepare/write/review/consume/hash/checkpoint callbacks",
+      "bounded revision loop with two review passes",
+      "immutable input snapshots",
+      "single consumer effect after accepted candidate",
+      "hash-bound document checkpoints",
+      "staged installation with lock, rename and rollback"
+    ],
+    "limitations": [
+      "Review records validate structure and coverage; semantic evidence correctness remains model-dependent.",
+      "Two fresh review calls do not guarantee independent errors.",
+      "Unit-test doubles prove orchestration behavior, not writing quality.",
+      "High density of long one-line functions increases review and maintenance difficulty despite small file sizes."
+    ]
+  },
+  "comparison": [
+    {
+      "project": "blader/humanizer",
+      "pattern": "Agent-executed procedure with a single principal skill rulebook; package validation is separate.",
+      "ours": "Host-injected callbacks and a code-enforced write/review/consume sequence provide stronger orchestration control. This does not prove better prose.",
+      "adopt": "Reduce entrypoint and remove operational instruction noise from prose review.",
+      "limit": "No equivalent runtime semantic gate found in inspected skill and validation sources."
+    },
+    {
+      "project": "conorbronsdon/avoid-ai-writing",
+      "pattern": "Skill plus standalone deterministic detector and preservation validator; residual quality and mechanical preservation are separate outputs.",
+      "ours": "We have placeholder/length/control-character checks and protected document ranges, but general number/blockquote preservation rests on reviewer judgment.",
+      "adopt": "Separate cheap mechanical preservation from semantic judging and report both.",
+      "limit": "Numeric changes can be warning-level, and mechanical preservation does not prove meaning preservation."
+    },
+    {
+      "project": "epoko77-ai/im-not-ai",
+      "pattern": "Taxonomy IDs and metadata generate a bounded quick rulebook; gates and repeated model baseline tooling are separate.",
+      "ours": "We flatten Markdown lines into transient IDs and use a fixed two-pass evidence protocol.",
+      "adopt": "Stable taxonomy, derived rule views, repeatable statistical evaluation.",
+      "limit": "Its code and Korean writing modes serve a different product boundary; source inspection does not establish superiority on our tasks."
+    },
+    {
+      "project": "textlint/textlint",
+      "pattern": "Kernel, parser plugins, rule descriptors, report/fix APIs, and message processors are distinct components.",
+      "ours": "Pure core and injected host adapters are sound, but custom rule execution and AST-aware prose selection are much narrower.",
+      "adopt": "Typed rule contracts, stable diagnostics and syntax-aware parsing where needed.",
+      "limit": "Textlint lints with installed rules; it is not an LLM authoring workflow."
+    },
+    {
+      "project": "vale-cli/vale",
+      "pattern": "Compiled named checks loaded by styles/scopes with configuration; standalone multi-platform binary.",
+      "ours": "We can pass voice sources and scoped style layers but review rules are not first-class typed executable units.",
+      "adopt": "Explicit rule applicability and severity with consistent source locations.",
+      "limit": "Different Go binary/runtime model; its architecture need not be copied wholesale."
+    },
+    {
+      "project": "btford/write-good",
+      "pattern": "Small functions registered in a check strategy table; disable switches, custom checks, whitelist, located suggestions.",
+      "ours": "Our formal checks are small pure functions, while semantic policy remains prose and model judgments.",
+      "adopt": "Keep deterministic checks individually testable and configurable; return structured diagnostics.",
+      "limit": "English heuristics do not establish Korean prose or factual quality."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "P0",
+      "status": "reproduced",
+      "issue": "Default document plan does not budget expanded review input before writing.",
+      "evidence": "7200 characters of short sentences caused one writing callback, zero review callbacks, zero consumer calls, then Document review exceeds maxRequestCharacters.",
+      "source": "packages/writing-authoring/skills/write-with-voice/scripts/authoring/document.mjs:128",
+      "proposal": "Plan document groups against the full writing and review request sizes, including units, rules and schema. Split before any model invocation; preserve all content."
+    },
+    {
+      "id": "F02",
+      "priority": "P0",
+      "status": "reproduced",
+      "issue": "Heading-only user requests vanish from enumerated request rules.",
+      "evidence": "reviewRules(..., \"# 필수 요청\\n## 숫자 12를 보존한다\") yielded no current-request row. Task still remains in input, so this is missing explicit coverage, not total loss of the instruction.",
+      "source": "packages/writing-authoring/skills/write-with-voice/scripts/authoring/review.mjs:10",
+      "proposal": "Represent task and contracts as typed requirements. Do not apply prose-rule Markdown filtering to user requirements."
+    },
+    {
+      "id": "F03",
+      "priority": "P1",
+      "status": "measured-and-reproduced",
+      "issue": "Rule identity and scope depend on prose line order.",
+      "evidence": "Adding an unrelated preceding rule changed the same rule ID from R002 to R003. A one-sentence candidate generated 128 rule rows and a 47130-character review request.",
+      "source": "packages/writing-authoring/skills/write-with-voice/scripts/authoring/review.mjs:12",
+      "proposal": "Use stable rule IDs with applicability, exceptions, severity and verification method; render prose and model inputs from that catalog. Keep mandatory applicable constraints in every route."
+    },
+    {
+      "id": "F04",
+      "priority": "P1",
+      "status": "deterministic-guard-gap",
+      "issue": "Default document workflow relies on model verdicts to preserve numbers and attributed quotations.",
+      "evidence": "A deliberately permissive test reviewer let 12 become 120 and a blockquote be replaced; result delivered. No actual model false-negative rate was measured.",
+      "source": "packages/writing-authoring/skills/write-with-voice/scripts/authoring/document.mjs:123",
+      "proposal": "Compare original and revision for quotation/code/link changes and number/modal changes. Respect explicitly authorized edits; do not equate mechanical matching with semantic fidelity."
+    },
+    {
+      "id": "F05",
+      "priority": "P1",
+      "status": "source-confirmed",
+      "issue": "Rule and protocol coverage differs between Node workflow, prompt-only compatibility entrypoint and direct agent skill.",
+      "evidence": "Node preparation loads SKILL.md and review.md, while buildAuthoringPrompt omits them and does not orchestrate reviews. A direct skill remains agent instructions, not runtime enforcement.",
+      "source": "packages/writing-authoring/skills/write-with-voice/scripts/core.mjs:23",
+      "proposal": "Generate shared authoring rules from one catalog. Document and test orchestration capabilities separately for each entrypoint; preserve compatibility semantics."
+    },
+    {
+      "id": "F06",
+      "priority": "P1",
+      "status": "historical-measurement",
+      "issue": "Fixed full-evidence two-pass review has high measured overhead and limited comparative quality evidence.",
+      "evidence": "2026-10-24 fresh Lolita run: 10 model calls, 1421688 ms, 370408 input tokens and 60843 output tokens. This turn did not repeat that model run.",
+      "source": "verification/release-0.9.0.json",
+      "proposal": "Benchmark identical fixtures across models and repeated runs, including false positives, omissions, meaning preservation, delay and tokens. Evaluate applicable-rule selection and a cheaper route against that baseline before changing acceptance requirements."
+    }
+  ],
+  "probes": [
+    {
+      "probe": "one-sentence-review-size",
+      "rules": 128,
+      "units": 1,
+      "instructionsCharacters": 18874,
+      "requestCharacters": 47130,
+      "operationalRules": 10,
+      "onlyStage": "request construction; no model call"
+    },
+    {
+      "probe": "unstable-rule-ids",
+      "before": {
+        "id": "R002",
+        "source": "constraints:0",
+        "heading": "",
+        "text": "두 번째 규칙"
+      },
+      "after": {
+        "id": "R003",
+        "source": "constraints:0",
+        "heading": "",
+        "text": "두 번째 규칙"
+      }
+    },
+    {
+      "probe": "heading-only-request-coverage",
+      "task": "# 필수 요청\n## 숫자 12를 보존한다",
+      "requestRules": []
+    },
+    {
+      "probe": "preservation-with-wrong-reviewer",
+      "status": "delivered",
+      "writes": 1,
+      "consumes": 1,
+      "original": "총 12개를 실행했습니다.\n\n> 승인된 인용입니다.\n",
+      "result": "총 120개를 실행했습니다.\n\n> 새로 만든 인용입니다.\n",
+      "limit": "An orchestration test double deliberately approves. This tests absence of deterministic guards, not an actual model error rate."
+    },
+    {
+      "probe": "default-document-limit",
+      "inputCharacters": 7200,
+      "writerCalls": 1,
+      "reviewerCalls": 0,
+      "consumerCalls": 0,
+      "error": "Document review exceeds maxRequestCharacters"
+    },
+    {
+      "probe": "entrypoint-rule-parity",
+      "nodeInstructionsIncludeSkill": true,
+      "legacyInstructionsIncludeSkill": false,
+      "nodeInstructionsIncludeReviewProtocol": true,
+      "legacyInstructionsIncludeReviewProtocol": false
+    },
+    {
+      "probe": "existing-live-costs",
+      "source": "verification/release-0.9.0.json; historical 2026-10-24, not rerun",
+      "cases": [
+        {
+          "case": "fresh-lolita",
+          "modelCalls": 10,
+          "elapsedMs": 1421688,
+          "usage": {
+            "input_tokens": 370408,
+            "cached_input_tokens": 12288,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 60843,
+            "reasoning_output_tokens": 770
+          }
+        },
+        {
+          "case": "previous-false-accept",
+          "modelCalls": 6,
+          "elapsedMs": 915905,
+          "usage": {
+            "input_tokens": 228653,
+            "cached_input_tokens": 12288,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 40413,
+            "reasoning_output_tokens": 371
+          }
+        },
+        {
+          "case": "required-content",
+          "modelCalls": 3,
+          "elapsedMs": 383160,
+          "usage": {
+            "input_tokens": 104350,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 16248,
+            "reasoning_output_tokens": 60
+          }
+        }
+      ]
+    }
+  ],
+  "reproduction": {
+    "command": "node verification/fixtures/architecture-probes.mjs",
+    "fixture": "verification/fixtures/architecture-probes.mjs",
+    "modelCalls": 0,
+    "thirdPartyCodeExecuted": false,
+    "note": "Default mocked document writer echoes the source for the request-budget probe; an intentionally approving reviewer isolates mechanical-guard absence in the preservation probe."
+  },
+  "retainedStrengths": [
+    "External model/SDK is injected rather than bundled.",
+    "Source snapshots isolate callbacks and consumers are not automatically retried.",
+    "Installer refuses to overwrite modified/unmanaged files and retains interrupted transactions.",
+    "Published artifact install, type, runtime, update/rollback checks exist."
+  ],
+  "recommendationOrder": [
+    "P0: budget document review before writing and preserve explicit user requirement coverage",
+    "P1: stable rule catalog and applicable-rule views",
+    "P1: mechanical preservation checks with authorized-edit exceptions",
+    "P1: repeated independent quality/cost evaluation and entrypoint parity"
+  ],
+  "notChanged": [
+    "production implementation",
+    "package version",
+    "npm publishing configuration",
+    "published assets"
+  ]
+}

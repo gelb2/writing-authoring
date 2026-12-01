@@ -1,0 +1,61 @@
+{
+  "name": "writing-authoring-kit",
+  "version": "0.9.1",
+  "description": "근거와 사용자 목소리를 보존하는 한국어 글쓰기 스킬·검사 도구",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "writing-authoring": "bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./skills/write-with-voice/scripts/core.mjs",
+    "./core": "./skills/write-with-voice/scripts/core/policy.mjs",
+    "./audit": "./skills/write-with-voice/scripts/core/audit.mjs",
+    "./authoring": "./skills/write-with-voice/scripts/authoring/prepare.mjs",
+    "./styles": "./skills/write-with-voice/scripts/adapters/style-files.mjs",
+    "./workflow": "./skills/write-with-voice/scripts/authoring/workflow.mjs",
+    "./document": "./skills/write-with-voice/scripts/authoring/document.mjs",
+    "./resources": "./skills/write-with-voice/scripts/core/resources.mjs"
+  },
+  "files": [
+    "bin",
+    "skills",
+    "agents",
+    ".claude-plugin",
+    ".codex-plugin",
+    "README.md",
+    "NOTICE.md",
+    "LIFECYCLE.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gelb2/writing-authoring.git",
+    "directory": "packages/writing-authoring"
+  },
+  "homepage": "https://github.com/gelb2/writing-authoring#readme",
+  "bugs": {
+    "url": "https://github.com/gelb2/writing-authoring/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "keywords": [
+    "writing",
+    "korean",
+    "authoring",
+    "agent-skills",
+    "claude",
+    "codex"
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "date": "2026-11-16",
+  "packageVersion": "0.9.0",
+  "sourceCommit": "bb12d056102716c125f530007dbc0c92f983cacb",
+  "conclusion": "계정 생성·2FA는 사용자 완료 보고를 받았다. 현재 npm 로그인과 공개용 설정이 완료되지 않아 발행 준비 완료로 판정하지 않는다.",
+  "account": {
+    "creation": "user-reported complete",
+    "twoFactorAuthentication": "user-reported enabled",
+    "emailVerification": "not independently checked",
+    "localCliAuthentication": "npm whoami returned ENEEDAUTH"
+  },
+  "checks": {
+    "tests": {
+      "passed": 126,
+      "failed": 0,
+      "command": "npm test"
+    },
+    "releaseCheck": "PASS; current check requires package private=true",
+    "pack": {
+      "fileCount": 57,
+      "bytes": 62629,
+      "filesHash": "d4bf645a7ec29b815842d178656300c3b48ecf6a883399b80b3d38b006523fa8"
+    },
+    "packedInstallTypesRuntimePreservation": "PASS",
+    "upgradeRollback": "0.8.4 -> 0.9.0 PASS"
+  },
+  "blockers": [
+    {
+      "path": "packages/writing-authoring/package.json",
+      "fact": "private is true; npm refuses publication in this state"
+    },
+    {
+      "path": "scripts/release.mjs",
+      "fact": "release check asserts package private is true"
+    },
+    {
+      "fact": "local npm CLI has no authenticated user; cannot verify username or account publishing permissions"
+    }
+  ],
+  "remainingPreparation": [
+    "공개 패키지 이름과 소유자를 확정한다.",
+    "공개용 패키지 설정·설치 문서·지원 링크를 정리하고 새 버전을 검증한다.",
+    "CLI 로그인 후 이메일 인증 상태와 게시 권한을 확인한다.",
+    "실제 게시 후 레지스트리에서 다시 설치해 검사한다."
+  ],
+  "nameCheck": {
+    "name": "writing-authoring-kit",
+    "result": "registry returned HTTP 404",
+    "limit": "현재 조회에 패키지가 없다는 결과이며, 이름 예약이나 게시 승인 보장은 아니다."
+  },
+  "priorResearch": {
+    "commits": [
+      "577afb7ee21317033ee5b3a498ac7b75e968e484",
+      "508305331b56c9cad854680036160f9f72702898"
+    ],
+    "status": "연구 문서는 현재 트리에서 제거되어 Git 이력에서 읽었다. 현재 배포 소스에 복원하지 않았다."
+  },
+  "comparisons": [
+    {
+      "repository": "blader/humanizer",
+      "commit": "b48c832f0f809c1b5658edbb838c2521b72f2413",
+      "url": "https://github.com/blader/humanizer",
+      "channels": [
+        "Claude 플러그인",
+        "Skills CLI가 GitHub에서 설치",
+        "ZIP 업로드"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "op7418/Humanizer-zh",
+      "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "url": "https://github.com/op7418/Humanizer-zh",
+      "channels": [
+        "Skills CLI가 GitHub에서 설치",
+        "git clone",
+        "ZIP 업로드"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "hardikpandya/stop-slop",
+      "commit": "8da1f030185bdfe8471220585162991eaeb970e9",
+      "url": "https://github.com/hardikpandya/stop-slop",
+      "channels": [
+        "스킬 폴더 배치",
+        "프로젝트 지식 업로드",
+        "시스템 지침에 포함"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "petergyang/no-ai-slop",
+      "commit": "000650b156983f5159695b441477f4e63b25dc85",
+      "url": "https://github.com/petergyang/no-ai-slop",
+      "channels": [
+        "Skills CLI가 GitHub에서 설치",
+        "ChatGPT 플러그인"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "epoko77-ai/im-not-ai",
+      "commit": "4a35255902be48e8a40f9c9fb86440c1fc008634",
+      "url": "https://github.com/epoko77-ai/im-not-ai",
+      "channels": [
+        "플러그인 마켓플레이스",
+        "git clone과 설치 스크립트"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "conorbronsdon/avoid-ai-writing",
+      "commit": "cc1d34319b4cc599bf503b80d35d7442bcde8047",
+      "url": "https://github.com/conorbronsdon/avoid-ai-writing",
+      "channels": [
+        "플러그인과 GitHub 스킬",
+        "npm 탐지기 라이브러리·CLI"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "yetone/kill-ai-slop",
+      "commit": "f6e2ae32b30443ec7bd0da4da971ee18d8f8ffcb",
+      "url": "https://github.com/yetone/kill-ai-slop",
+      "channels": [
+        "Skills CLI가 GitHub에서 설치"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "softaworks/agent-toolkit",
+      "commit": "3027f20f3181758385a1bb8c022d4041dfb4de84",
+      "url": "https://github.com/softaworks/agent-toolkit",
+      "channels": [
+        "Skills CLI가 GitHub에서 설치",
+        "플러그인 마켓플레이스"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "anthropics/skills",
+      "commit": "1780c5e5a552fd4d1c9d6a7b0cab26b0c2bef064",
+      "url": "https://github.com/anthropics/skills",
+      "channels": [
+        "플러그인 마켓플레이스",
+        "스킬 업로드"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "textlint/textlint",
+      "commit": "7b112aa025f28872f68bca21633291d201303d46",
+      "url": "https://github.com/textlint/textlint",
+      "channels": [
+        "npm 라이브러리·CLI·별도 규칙 패키지"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "btford/write-good",
+      "commit": "6940b034c6f5a7e101c01a24d651a778fc3fe435",
+      "url": "https://github.com/btford/write-good",
+      "channels": [
+        "npm 라이브러리·CLI"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "get-alex/alex",
+      "commit": "9a57595d1050d8fff99dc073670ee2bb41c925f6",
+      "url": "https://github.com/get-alex/alex",
+      "channels": [
+        "npm 라이브러리·CLI"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    },
+    {
+      "repository": "vale-cli/vale",
+      "commit": "4ce91ef208b37f9ac2894766e8cd7b33ffe3baed",
+      "url": "https://github.com/vale-cli/vale",
+      "channels": [
+        "플랫폼별 바이너리",
+        "OS 패키지 관리자"
+      ],
+      "scope": "README·패키지 메타데이터·파일 목록의 정적 조사. 외부 패키지를 실행하거나 글쓰기 품질을 시험하지 않았다."
+    }
+  ],
+  "registryPackages": [
+    {
+      "name": "avoid-ai-writing-detector",
+      "latest": "3.38.0",
+      "repository": {
+        "url": "git+https://github.com/conorbronsdon/avoid-ai-writing.git",
+        "type": "git"
+      },
+      "license": "MIT",
+      "bin": {
+        "avoid-ai-writing": "bin/avoid-ai-writing.js",
+        "avoid-ai-writing-gate": "bin/avoid-ai-writing-gate.js"
+      },
+      "published": "2026-10-15T21:05:18.910Z"
+    },
+    {
+      "name": "textlint",
+      "latest": "16.0.0",
+      "repository": {
+        "url": "git+https://github.com/textlint/textlint.git",
+        "type": "git"
+      },
+      "license": "MIT",
+      "bin": {
+        "textlint": "bin/textlint.js"
+      },
+      "published": "2026-11-15T14:20:38.749Z"
+    },
+    {
+      "name": "write-good",
+      "latest": "1.0.8",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/btford/write-good.git"
+      },
+      "license": "MIT",
+      "bin": {
+        "write-good": "bin/write-good.js",
+        "writegood": "bin/write-good.js"
+      },
+      "published": "2021-02-16T21:11:35.992Z"
+    },
+    {
+      "name": "alex",
+      "latest": "11.0.1",
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/get-alex/alex.git"
+      },
+      "license": "MIT",
+      "bin": {
+        "alex": "cli.js"
+      },
+      "published": "2023-08-18T16:54:40.873Z"
+    },
+    {
+      "name": "writing-authoring-kit",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
+  "recommendation": {
+    "library": "공개 npm 패키지로 Node 라이브러리와 CLI를 배포한다.",
+    "skill": "공개 배포용 GitHub 저장소와 플러그인·스킬 설치 경로를 함께 제공한다.",
+    "closestExample": "conorbronsdon/avoid-ai-writing",
+    "npmCliCaveat": "npx skills add owner/repo는 skills라는 설치 CLI를 npm으로 실행하고 스킬 본체는 GitHub에서 받는 방식이다. 각 스킬이 npm에 게시됐다는 뜻은 아니다.",
+    "publicRepositoryCaveat": "공개 GitHub 저장소는 npm 게시 자체의 필수 조건은 아니다. 현재 프로젝트가 선택한 공개 소스·플러그인 배포 절차다. 기존 비공개 개발 이력을 공개할 필요는 없다."
+  },
+  "notPerformed": [
+    "npm publish",
+    "원격 저장소 공개 전환",
+    "공개용 코드 변경",
+    "외부 스킬 런타임·품질 시험"
+  ]
+}

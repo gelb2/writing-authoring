@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-09-28",
+  "version": "0.8.2",
+  "sourceCommit": "f5da2739912b5659fbae5deff0196de25f12680b",
+  "scope": "인수인계 대조, 전체 자동 검사, 핵심 실행 코드와 설치·배포·검사 도구 검토. 코드 수정 및 배포는 하지 않음.",
+  "environment": {
+    "node": "v22.19.0",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "checks": {
+    "dependencyInstall": "npm ci --ignore-scripts --no-audit --no-fund: PASS",
+    "unitTests": {
+      "command": "npm test",
+      "passed": 93,
+      "failed": 0
+    },
+    "build": "npm run release:build: PASS",
+    "freshInstall": "npm run release:verify: PASS",
+    "upgradeRollback": "WRITING_PREVIOUS_TARBALL=<local-0.8.1.tgz> npm run release:verify: PASS",
+    "installation": {
+      "passed": true,
+      "node": "v22.19.0",
+      "platform": "darwin",
+      "version": "0.8.2",
+      "previous": "0.8.1",
+      "logs": [
+        {
+          "command": "install",
+          "client": "codex",
+          "version": "0.8.1"
+        },
+        {
+          "command": "install",
+          "client": "claude",
+          "version": "0.8.1"
+        },
+        {
+          "command": "update",
+          "client": "codex",
+          "version": "0.8.2"
+        },
+        {
+          "command": "doctor",
+          "client": "codex",
+          "version": "0.8.2"
+        },
+        {
+          "command": "update",
+          "client": "claude",
+          "version": "0.8.2"
+        },
+        {
+          "command": "doctor",
+          "client": "claude",
+          "version": "0.8.2"
+        },
+        {
+          "command": "rollback",
+          "client": "codex",
+          "version": "0.8.1"
+        },
+        {
+          "command": "doctor",
+          "client": "codex",
+          "version": "0.8.1"
+        },
+        {
+          "command": "uninstall",
+          "client": "codex",
+          "version": null
+        },
+        {
+          "command": "rollback",
+          "client": "claude",
+          "version": "0.8.1"
+        },
+        {
+          "command": "doctor",
+          "client": "claude",
+          "version": "0.8.1"
+        },
+        {
+          "command": "uninstall",
+          "client": "claude",
+          "version": null
+        }
+      ]
+    },
+    "syntax": {
+      "mjsFiles": 39,
+      "passed": true
+    },
+    "json": {
+      "files": 14,
+      "passed": true
+    },
+    "relativeMarkdownFileLinks": {
+      "broken": 0,
+      "anchorValidation": false
+    },
+    "documentMirrors": "4 pairs match (release check)",
+    "artifactsMatchPublishedRecord": true,
+    "diffCheck": "PASS"
+  },
+  "remote": {
+    "visibility": "PRIVATE",
+    "prerelease": true,
+    "tag": "v0.8.2",
+    "tagCommit": "395e756ac9fd770e9b116824be53535713adca3f",
+    "mainMatchesLocal": true,
+    "latestCi": {
+      "runId": 36372306261,
+      "jobs": 6,
+      "executedSteps": 0,
+      "conclusion": "failure",
+      "annotation": "The job was not started because recent account payments have failed or your spending limit needs to be increased."
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "priority": "P2",
+      "status": "reproduced",
+      "files": [
+        "packages/writing-authoring/skills/write-with-voice/scripts/adapters/style-files.mjs:10",
+        "packages/writing-authoring/skills/write-with-voice/scripts/core/audit.mjs:7"
+      ],
+      "problem": "닫는 fence 뒤 비공백 문자가 있어도 코드 블록을 종료로 처리한다. 코드 내부 제목을 문체 절로 선택하고 코드 내부 문구를 audit 대상으로 노출한다.",
+      "styleInput": "```markdown\n```not-a-close\n## Voice\nCODE EXAMPLE ONLY\n```\n\n## Actual\nActual voice\n",
+      "styleSection": "Voice",
+      "expected": "코드 안의 제목은 선택 불가",
+      "actual": "CODE EXAMPLE ONLY\n```\n\n## Actual\nActual voice",
+      "auditInput": "```text\n```not-a-close\nFLAG\n```",
+      "auditRule": "FLAG",
+      "auditActual": "line 3 finding",
+      "next": "두 파서의 fence 종료 조건을 통일하고 비공백 꼬리·기호 종류·길이 회귀 검사를 추가한다."
+    },
+    {
+      "id": "F2",
+      "priority": "P3",
+      "status": "confirmed-by-source",
+      "files": [
+        "docs/maintainers/OPERATIONS.md",
+        "scripts/verify-ui-repair.mjs"
+      ],
+      "problem": "절차 문서는 두 UI 시험이 WRITING_EVAL_MODELS로 모델을 지정할 수 있다고 설명하지만 repair 스크립트는 두 모델을 하드코딩한다.",
+      "next": "모델 선택 규약과 문서를 일치시킨다."
+    },
+    {
+      "id": "F3",
+      "priority": "P3",
+      "status": "observed",
+      "files": [
+        "scripts/release.mjs"
+      ],
+      "problem": "이전 tarball을 생략한 release:verify도 rollback PASS를 출력한다. 실제 rollback은 이전 tarball이 있을 때만 실행한다.",
+      "next": "실행한 검사만 성공으로 출력한다. 이번 검수는 이전 tarball을 지정해 실제 업데이트·롤백까지 통과했다."
+    }
+  ],
+  "notRun": [
+    "새 실제 모델 호출 및 저장 응답 재생",
+    "0.8.2 네이티브·웹 화면 실구동",
+    "Codex·Claude 데스크톱 설치·선택·작성·제거 동선",
+    "100장 규모 실제 모델 윤문",
+    "Linux·Windows 및 추가 Node 버전 실행",
+    "npm 게시 및 레지스트리 설치"
+  ],
+  "nextPriorities": [
+    "F1 수정 및 표적 회귀 검사",
+    "F2·F3 검사 도구와 문서 계약 정리",
+    "CI 결제·한도 해결 후 OS/Node 매트릭스 실행",
+    "데스크톱 앱 사용 동선 검증",
+    "플랫폼 fixture 실행 자동화와 새 환경 재현",
+    "100장 원고 품질 시험",
+    "이름·소유자 확정 후 별도 공개 저장소 및 npm 게시 준비"
+  ]
+}

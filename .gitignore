@@ -1,0 +1,9 @@
+node_modules/
+.local/
+artifacts/
+*.tgz
+*.zip
+.DS_Store
+.env*
+secret-scan.json
+secret-scan.log

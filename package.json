@@ -1,0 +1,13 @@
+{
+  "name": "writing-authoring-development",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test packages/writing-authoring/tests/*.test.mjs scripts/tests/*.test.mjs",
+    "release:check": "node scripts/release.mjs check",
+    "release:build": "node scripts/release.mjs build",
+    "release:verify": "node scripts/release.mjs verify",
+    "release:version": "node scripts/release.mjs version"
+  },
+  "devDependencies": {"typescript": "5.9.3"}
+}

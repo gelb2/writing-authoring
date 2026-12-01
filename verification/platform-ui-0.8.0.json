@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "version": "0.8.0",
+  "ios": {
+    "runtime": "iOS 26.5 simulator",
+    "consumers": [
+      "UIKit",
+      "SwiftUI"
+    ],
+    "checks": {
+      "accessible": true,
+      "at": true,
+      "count": true,
+      "delete": true,
+      "edge": true,
+      "empty": true,
+      "english": true,
+      "error": true,
+      "formatted": true,
+      "injection": true,
+      "ios": true,
+      "marketing": true,
+      "one": true,
+      "other": true,
+      "permission": true,
+      "question": true,
+      "save": true,
+      "UIKit_delete": true,
+      "UIKit_empty": true,
+      "UIKit_error": true,
+      "UIKit_permission": true,
+      "UIKit_save": true
+    }
+  },
+  "android": {
+    "api": 36,
+    "agp": "8.9.1",
+    "kotlin": "2.1.20",
+    "composeMaterial3": "1.3.2",
+    "consumers": [
+      "XML TextView",
+      "Compose Text"
+    ],
+    "checks": {
+      "save": true,
+      "empty": true,
+      "error": true,
+      "marketing": true,
+      "permission": true,
+      "delete": true,
+      "count": true,
+      "ios": true,
+      "english": true,
+      "accessible": true,
+      "one": true,
+      "other": true,
+      "injection": true,
+      "edge": true,
+      "at": true,
+      "question": true,
+      "xmlView": true,
+      "formatted": true,
+      "plural": true
+    }
+  },
+  "web": {
+    "browser": "installed Google Chrome",
+    "method": "native computer-use accessibility tree and visible copy",
+    "stringsObserved": 16
+  },
+  "executionNotes": [
+    "Initial Android emulator had insufficient storage; a new isolated emulator was used.",
+    "Initial Gradle launch used a stale JAVA_HOME; installed JDK 17 was selected."
+  ],
+  "scope": "Named runtime versions only; no general cross-version guarantee"
+}

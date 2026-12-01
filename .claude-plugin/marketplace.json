@@ -1,0 +1,17 @@
+{
+  "name": "writing-authoring-kit",
+  "owner": {
+    "name": "Writing Authoring contributors"
+  },
+  "plugins": [
+    {
+      "name": "writing-authoring",
+      "source": "./packages/writing-authoring",
+      "description": "근거와 사용자 목소리를 보존하는 한국어 글쓰기",
+      "version": "0.9.1"
+    }
+  ],
+  "metadata": {
+    "description": "근거와 사용자 목소리를 보존하는 한국어 글쓰기 스킬과 검사 도구"
+  }
+}
