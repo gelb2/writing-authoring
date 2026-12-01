@@ -1,0 +1,139 @@
+{
+  "version": "0.10.1",
+  "date": "2026-12-02",
+  "status": "tested-document-review-pending",
+  "discoveredAfterPublishing": "0.10.0",
+  "rootCause": "Intl.Segmenter가 번호 목록의 마침표 뒤에서 문장을 나눴다. 번호만 받은 검토는 이를 중복으로 판정했고 원본 수치 보존 검사는 번호 삭제를 차단했다.",
+  "observed": "인수인계의 목록 번호 다섯 개에 pass와 necessity:redundant가 함께 왔다. 패키지는 모순된 승인을 거절했다. 이어진 번호 삭제 후보도 수치 보존 검사에서 거절했다. 잘못된 후보는 소비하지 않았다.",
+  "correction": "줄 앞의 1~9자리 번호와 마침표·닫는 괄호 뒤 공백을 목록 기호로 인식한다. 따로 나뉜 기호는 첫 문장에 합친다. 본문은 structure 예외를 얻지 않는다. 출처 링크만 있는 목록 항목은 출처의 구조 역할을 검토할 수 있다.",
+  "example": {
+    "text": "1. 첫 단계입니다. 다음 조건입니다.\n  12. 둘째 단계입니다.\n3) 셋째 단계입니다.\n3.14는 수치입니다.",
+    "before": [
+      {
+        "id": "U001",
+        "slot": "body",
+        "start": 0,
+        "end": 3,
+        "text": "1. ",
+        "allowsStructure": false
+      },
+      {
+        "id": "U002",
+        "slot": "body",
+        "start": 3,
+        "end": 12,
+        "text": "첫 단계입니다. ",
+        "allowsStructure": false
+      },
+      {
+        "id": "U003",
+        "slot": "body",
+        "start": 12,
+        "end": 21,
+        "text": "다음 조건입니다.",
+        "allowsStructure": false
+      },
+      {
+        "id": "U004",
+        "slot": "body",
+        "start": 22,
+        "end": 28,
+        "text": "  12. ",
+        "allowsStructure": false
+      },
+      {
+        "id": "U005",
+        "slot": "body",
+        "start": 28,
+        "end": 37,
+        "text": "둘째 단계입니다.",
+        "allowsStructure": false
+      },
+      {
+        "id": "U006",
+        "slot": "body",
+        "start": 38,
+        "end": 50,
+        "text": "3) 셋째 단계입니다.",
+        "allowsStructure": false
+      },
+      {
+        "id": "U007",
+        "slot": "body",
+        "start": 51,
+        "end": 63,
+        "text": "3.14는 수치입니다.",
+        "allowsStructure": false
+      }
+    ],
+    "after": [
+      {
+        "id": "U001",
+        "slot": "body",
+        "start": 0,
+        "end": 12,
+        "text": "1. 첫 단계입니다. ",
+        "allowsStructure": false
+      },
+      {
+        "id": "U002",
+        "slot": "body",
+        "start": 12,
+        "end": 21,
+        "text": "다음 조건입니다.",
+        "allowsStructure": false
+      },
+      {
+        "id": "U003",
+        "slot": "body",
+        "start": 22,
+        "end": 37,
+        "text": "  12. 둘째 단계입니다.",
+        "allowsStructure": false
+      },
+      {
+        "id": "U004",
+        "slot": "body",
+        "start": 38,
+        "end": 50,
+        "text": "3) 셋째 단계입니다.",
+        "allowsStructure": false
+      },
+      {
+        "id": "U005",
+        "slot": "body",
+        "start": 51,
+        "end": 63,
+        "text": "3.14는 수치입니다.",
+        "allowsStructure": false
+      }
+    ]
+  },
+  "automated": {
+    "localNode20.20.2": {
+      "passed": 153,
+      "failed": 0
+    },
+    "localNode22.19.0": {
+      "passed": 153,
+      "failed": 0
+    },
+    "installTypesRuntimePreservation": "PASS",
+    "upgradeRollback": {
+      "previous": "0.10.0 public GitHub tarball",
+      "result": "PASS"
+    }
+  },
+  "replay": {
+    "mode": "exact-request-replay",
+    "newModelCalls": 0,
+    "lolitaCalls": 12,
+    "hostCalls": 3,
+    "result": "PASS",
+    "scope": "번호 목록이 없는 두 기존 사례의 요청·결과가 일치했다. 새 모델 품질 시험으로 계산하지 않는다."
+  },
+  "pending": [
+    "변경 문서의 게시된 패키지 검토",
+    "최종 공개 CI와 새 버전 게시·재설치"
+  ]
+}

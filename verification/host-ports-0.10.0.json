@@ -1,6 +1,6 @@
 {
   "version": "0.10.0",
-  "status": "tested-ready-for-publication",
+  "status": "published-postrelease-document-review-pending",
   "date": "2026-12-02",
   "reference": {
     "source": "사용자가 지정한 참조 패키지의 ADR-001, 코어 포트, 어댑터와 AST 의존 검사",
@@ -35,17 +35,15 @@
     },
     "publicCI": {
       "status": "PASS",
-      "run": 46684588305,
-      "source": "7d2948ca3fe9c9ac51673f7322c9c93b2bd1aaf8",
-      "url": "https://github.com/gelb2/writing-authoring/actions/runs/46684588305",
+      "run": 46695094487,
+      "source": "a0b565b64ff01f0962eaa88ef04dc30603c9fefe",
+      "url": "https://github.com/gelb2/writing-authoring/actions/runs/46695094487",
       "linux20": "PASS",
       "linux22": "PASS",
       "windows20": "PASS",
       "windows22": "PASS",
-      "macOS20": "PASS",
-      "macOS22": "PASS",
-      "macOSRunner": "macos-15-intel",
-      "scope": "원본 표현 유지 지침 한 문장을 추가하기 전의 152개 검사 소스. 최종 소스 CI는 게시 기록에 별도 기록한다."
+      "macOS20intel": "PASS",
+      "macOS22intel": "PASS"
     },
     "package": {
       "status": "PASS",
@@ -86,12 +84,10 @@
         "consumes": 1
       }
     ],
-    "scope": "최종 0.10.0 tarball 설치본에서 실제 요청·응답과 최종 결과를 대조했다. 새 모델 품질 측정으로 계산하지 않는다."
+    "scope": "최종 tarball, GitHub 재다운로드, npm 레지스트리 설치본에서 실제 요청·응답과 최종 결과를 대조했다. 새 모델 품질 측정으로 계산하지 않는다."
   },
   "pending": [
-    "첫 npm 게시·레지스트리 재설치 검증",
-    "최종 공개 소스 CI",
-    "게시 이후 인수인계·TODO 검토"
+    "게시 이후 인수인계·TODO·운영 문서 검토"
   ],
   "knownUnchanged": [
     "100장 실제 모델 품질",
@@ -709,5 +705,6 @@
     "fixture": "verification/fixtures/lolita-false-accept.json",
     "finalText": "verification/examples/lolita-review-0.10.0.txt",
     "scope": "실제 모델 실행은 원본 유지 문장 추가 전 설치본이다. 이 fixture는 그 옵션을 쓰지 않는다. 최종 설치본에서 모든 요청·결과의 정확한 재생 일치를 확인했다."
-  }
+  },
+  "publication": "verification/release-0.10.0.json"
 }

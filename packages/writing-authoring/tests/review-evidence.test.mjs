@@ -53,6 +53,19 @@ test('sentence units retain exact offsets including multiline Korean, links and 
  const covered=new Set(units.filter(u=>u.slot==='body').flatMap(u=>Array.from({length:u.end-u.start},(_,i)=>u.start+i)))
  for(let i=0;i<candidate.body.length;i++)if(candidate.body[i].trim())assert.ok(covered.has(i))
 })
+test('ordered-list markers remain with prose without granting a structural bypass',()=>{
+ const body='1. 첫 단계입니다. 다음 조건입니다.\n  12. 둘째 단계입니다.\n3) 셋째 단계입니다.\n3.14는 수치입니다.'
+ const units=reviewUnits({body})
+ assert.ok(units.some(u=>u.text.startsWith('1. 첫 단계')))
+ assert.ok(units.some(u=>u.text.startsWith('  12. 둘째 단계')))
+ assert.ok(units.some(u=>u.text.startsWith('3) 셋째 단계')))
+ assert.ok(!units.some(u=>/^\s*\d+[.)]\s*$/.test(u.text)))
+ assert.ok(units.every(u=>!u.allowsStructure))
+ for(const u of units)assert.equal(body.slice(u.start,u.end),u.text)
+ for(let i=0;i<body.length;i++)if(body[i].trim())assert.ok(units.some(u=>u.start<=i&&i<u.end))
+ const source=reviewUnits({body:'1. [출처](https://example.test/source)'})
+ assert.equal(source.length,1);assert.equal(source[0].allowsStructure,true)
+})
 test('document repairs receive prior draft; cached boolean approvals and incomplete evidence cannot resume',async()=>{
  const store=new Map();let writes=0,consumes=0
  const config={write:r=>{

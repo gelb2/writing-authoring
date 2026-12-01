@@ -7,7 +7,7 @@
 Node.js 20 이상에서 실행합니다. npm에서 버전을 지정해 설치합니다.
 
 ```sh
-npm install --save-dev writing-authoring-kit@0.10.0
+npm install --save-dev writing-authoring-kit@0.10.1
 npx --no-install writing-authoring --version
 ```
 
@@ -25,7 +25,7 @@ npm run release:build
 자동 작성 프로그램에서 import하려면 위의 `--save-dev` 설치 대신 실행 의존성으로 설치합니다.
 
 ```sh
-npm install writing-authoring-kit@0.10.0
+npm install writing-authoring-kit@0.10.1
 ```
 
 이후 [API 안내](USAGE.md)에 따라 `prepareAuthoring` 또는 `createAuthoringWorkflow`를 기존 모델 호출에 연결합니다.
@@ -55,7 +55,7 @@ npx --no-install writing-authoring configure --target . --on-conflict block --on
 
 ## Claude 플러그인
 
-`writing-authoring-0.10.0.zip`을 풀고 실행합니다.
+`writing-authoring-0.10.1.zip`을 풀고 실행합니다.
 
 ```sh
 claude plugin validate /path/to/writing-authoring --strict
@@ -71,7 +71,7 @@ claude --plugin-dir /path/to/writing-authoring
 
 ## 스킬 ZIP과 범용 설치기
 
-스킬 업로드용 파일은 `write-with-voice-0.10.0.zip`입니다. Claude·Codex 앱 화면에서의 업로드와 자동 선택은 아직 검증하지 않았습니다.
+스킬 업로드용 파일은 `write-with-voice-0.10.1.zip`입니다. Claude·Codex 앱 화면에서의 업로드와 자동 선택은 아직 검증하지 않았습니다.
 
 Vercel Skills 1.7.0을 쓴다면 압축을 푼 패키지의 `skills` 폴더를 지정해 주세요. 이 설치기는 Node.js 22.20 이상에서 실행합니다.
 

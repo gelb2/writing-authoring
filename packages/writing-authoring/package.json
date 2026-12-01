@@ -1,6 +1,6 @@
 {
   "name": "writing-authoring-kit",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "근거와 사용자 목소리를 보존하는 한국어 글쓰기 스킬·검사 도구",
   "type": "module",
   "private": false,

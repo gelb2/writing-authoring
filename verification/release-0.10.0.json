@@ -1,0 +1,95 @@
+{
+  "version": "0.10.0",
+  "date": "2026-12-02",
+  "source": {
+    "repository": "https://github.com/gelb2/writing-authoring",
+    "visibility": "PUBLIC",
+    "commit": "a0b565b64ff01f0962eaa88ef04dc30603c9fefe",
+    "release": "https://github.com/gelb2/writing-authoring/releases/tag/v0.10.0",
+    "tag": "v0.10.0",
+    "assetRedownloadSHA256": "PASS"
+  },
+  "sourceDigest": "0959dcaf243279795b4d83c863273212eeac605a162d50807be7ba7562668f92",
+  "artifacts": [
+    {
+      "name": "writing-authoring-kit-0.10.0.tgz",
+      "sha256": "f16d86ca61220755c1c590af2bce69efbae1b91cafbce6458935f390122b6df6"
+    },
+    {
+      "name": "writing-authoring-0.10.0.zip",
+      "sha256": "68fe3193676891a19a0276bd283e72e3656a5304b99f7dfd290a2c0f7fba661a"
+    },
+    {
+      "name": "write-with-voice-0.10.0.zip",
+      "sha256": "71e7ad43c155bc8a28dee372fdf3057b2e9c64a82fe5bf9a004fc44a126296c2"
+    }
+  ],
+  "npm": {
+    "status": "published-verified",
+    "version": "0.10.0",
+    "expectedIntegrity": "sha512-mO3AlFKpR9gLk9bhsj0HYzo1araTiTa+QjkWzePBVCy7613pF8QwsARZRuvkeM8o81v1iORPf7snwlas+GB0jw==",
+    "publishExitCode": 0,
+    "initialRegistryCheck": "404 while processing; no duplicate publish attempted",
+    "processingReference": "https://github.blog/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata/",
+    "registry": "https://registry.npmjs.org/",
+    "package": "https://www.npmjs.com/package/writing-authoring-kit/v/0.10.0",
+    "actualIntegrity": "sha512-mO3AlFKpR9gLk9bhsj0HYzo1araTiTa+QjkWzePBVCy7613pF8QwsARZRuvkeM8o81v1iORPf7snwlas+GB0jw==",
+    "integrityMatches": true,
+    "freshExactVersionInstall": "PASS",
+    "runtime": "PASS",
+    "types": "PASS",
+    "skillInstallDoctor": "PASS",
+    "hostOwnedFilesPreserved": "PASS",
+    "modelReplay": {
+      "lolitaModelCallsReplayed": 12,
+      "hostModelCallsReplayed": 3,
+      "newModelCalls": 0,
+      "result": "PASS"
+    },
+    "latest": "0.10.0"
+  },
+  "automated": {
+    "testsPerRuntime": 152,
+    "local": {
+      "macOS-node20.20.2": "PASS",
+      "macOS-node22.19.0": "PASS"
+    },
+    "publicCI": {
+      "run": 46695094487,
+      "source": "a0b565b64ff01f0962eaa88ef04dc30603c9fefe",
+      "url": "https://github.com/gelb2/writing-authoring/actions/runs/46695094487",
+      "linux20": "PASS",
+      "linux22": "PASS",
+      "windows20": "PASS",
+      "windows22": "PASS",
+      "macOS20intel": "PASS",
+      "macOS22intel": "PASS"
+    },
+    "githubDownloadedConsumer": {
+      "runtime": "PASS",
+      "types": "PASS",
+      "skillInstallDoctor": "PASS",
+      "hostOwnedFiles": "PASS",
+      "modelReplay": {
+        "lolitaModelCallsReplayed": 12,
+        "hostModelCallsReplayed": 3,
+        "newModelCalls": 0,
+        "result": "PASS"
+      }
+    },
+    "updateRollback": {
+      "previous": "0.9.0",
+      "result": "PASS"
+    },
+    "secretScan": {
+      "currentFiles": "PASS",
+      "publicHistory": "PASS"
+    }
+  },
+  "writingEvidence": "verification/host-ports-0.10.0.json",
+  "notRun": [
+    "Codex·Claude 데스크톱 앱 설치·자동 스킬 선택",
+    "100장 실제 모델 윤문 품질",
+    "반복 품질·비용 비교"
+  ]
+}

@@ -38,7 +38,12 @@ export function reviewUnits(candidate) {
   for(const [slot,text]of Object.entries(candidate)) {
     let offset=0,count=0
     for(const line of text.split(/\n/)) {
-      for(const part of new Intl.Segmenter('ko',{granularity:'sentence'}).segment(line))if(part.segment.trim()) {
+      const parts=[...new Intl.Segmenter('ko',{granularity:'sentence'}).segment(line)]
+      // Keep an ordered-list marker with its first sentence, not as separate prose.
+      if(parts.length>1&&/^ {0,3}\d{1,9}[.)][\t ]+$/.test(parts[0].segment)) {
+        parts[1]={...parts[1],index:parts[0].index,segment:parts[0].segment+parts[1].segment};parts.shift()
+      }
+      for(const part of parts)if(part.segment.trim()) {
         units.push({id:'U'+String(units.length+1).padStart(3,'0'),slot,start:offset+part.index,end:offset+part.index+part.segment.length,text:part.segment});count++
       }
       offset+=line.length+1
@@ -46,7 +51,7 @@ export function reviewUnits(candidate) {
     // An explicitly allowed empty slot still requires a reasoned decision.
     if(!count)units.push({id:'U'+String(units.length+1).padStart(3,'0'),slot,start:0,end:text.length,text})
   }
-  return units.map(unit=>({...unit,allowsStructure:!unit.text.trim()||/^#{1,6}\s/.test(unit.text)||!unit.text.replace(/\[[^\]]+\]\([^)]+\)/g,'').replace(/[,·;.\s]/g,'')}))
+  return units.map(unit=>({...unit,allowsStructure:!unit.text.trim()||/^#{1,6}\s/.test(unit.text)||!unit.text.replace(/^ {0,3}\d{1,9}[.)][\t ]+/,'').replace(/\[[^\]]+\]\([^)]+\)/g,'').replace(/[,·;.\s]/g,'')}))
 }
 export function validateCoverage(expected,actual,label) {
   if(!Array.isArray(actual)||actual.some(x=>!object(x))||JSON.stringify(expected.map(x=>x.id).sort())!==JSON.stringify(actual.map(x=>x.id).sort()))throw new Error('Invalid semantic review: missing, unknown or duplicate '+label+' coverage')
