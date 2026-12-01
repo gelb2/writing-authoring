@@ -18,28 +18,28 @@
     "버전 변경이 npm 설치 명령에도 반영되도록 고치고 배포 검사에서 잘못된 설치 버전을 거부한다."
   ],
   "automated": {
-    "source": "189c14c",
+    "source": "56a7b73",
     "macOS": {
       "node20": {
         "version": "v20.20.2",
         "command": "npm exec --package=node@20 -- node scripts/run-tests.mjs",
-        "passed": 151,
+        "passed": 152,
         "failed": 0
       },
       "node22": {
         "version": "v22.19.0",
         "command": "npm test",
-        "passed": 151,
+        "passed": 152,
         "failed": 0
       }
     },
     "publicCI": {
-      "status": "PENDING"
+      "status": "PENDING",
+      "macOSRunner": "macos-15-intel",
+      "runnerReference": "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
     },
     "package": {
-      "version": "0.10.0",
-      "installTypesRuntimePreservation": "PASS",
-      "updateRollback": "PASS",
+      "status": "PENDING final rebuild after document review",
       "previous": "0.9.0 published GitHub tarball"
     }
   },
@@ -154,5 +154,58 @@
     "장문 수치는 기본 보존하며 Markdown 인용문을 보호한다. preserveNumbers:false는 명시적인 수치 수정에 사용한다.",
     "기존 Node 작성 프롬프트에 공통 지침을 전달하고 들여쓴 도입 표현도 원래 위치에서 검사한다.",
     "배포 검사에서 미해결 병합 표시를 거부한다."
-  ]
+  ],
+  "integration151": {
+    "source": "189c14c",
+    "macOS": {
+      "node20": {
+        "version": "v20.20.2",
+        "command": "npm exec --package=node@20 -- node scripts/run-tests.mjs",
+        "passed": 151,
+        "failed": 0
+      },
+      "node22": {
+        "version": "v22.19.0",
+        "command": "npm test",
+        "passed": 151,
+        "failed": 0
+      }
+    },
+    "publicCI": {
+      "run": 46677259459,
+      "source": "01c202c262ce5991edfc95dd3b4f3b99b859011e",
+      "linux20": "PASS",
+      "linux22": "PASS",
+      "windows20": "PASS",
+      "windows22": "PASS",
+      "macOS20arm64": "PASS",
+      "macOS22arm64": "NOT RUN: cancelled before runner allocation",
+      "annotations": [
+        "Hosted runner not acquired after repeated attempts",
+        "macOS ARM64 capacity constraints"
+      ]
+    },
+    "package": {
+      "version": "0.10.0",
+      "installTypesRuntimePreservation": "PASS",
+      "updateRollback": "PASS",
+      "previous": "0.9.0 published GitHub tarball"
+    }
+  },
+  "observedModelErrors": [
+    {
+      "document": "OPERATIONS.md",
+      "package": "published 0.9.0",
+      "error": "A model referred to missing unit U119. The package rejected the response.",
+      "correction": "0.10.0 response schemas enumerate allowed sentence and rule references.",
+      "recovery": "Reused the exact valid first review and retried the invalid second review without modifying verdicts."
+    },
+    {
+      "document": "embedded-workflow.md",
+      "package": "published 0.9.0",
+      "error": "Passing sentences referenced only rules marked not_applicable. The package rejected the response.",
+      "correction": "0.10.0 review instructions now state the existing applicability invariant explicitly."
+    }
+  ],
+  "releaseDecision": "0.9.1 remained unpublished. Its corrections and the host-port refactor are combined in the first public npm version 0.10.0."
 }

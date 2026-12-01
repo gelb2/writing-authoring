@@ -37,6 +37,7 @@ export function inspectArchitecture(root=project) {
  const files=[]
  const walk=dir=>{for(const entry of readdirSync(path.join(root,dir),{withFileTypes:true})){const file=path.join(dir,entry.name);if(entry.isDirectory())walk(file);else if(/\.(mjs|mts)$/.test(file))files.push(file)}}
  for(const dir of ['core','authoring'])walk(path.join(runtime,dir))
+ files.push(path.join(runtime,'contracts.d.mts'))
  return {files:files.map(slash),issues:files.flatMap(file=>inspectModule(file,readFileSync(path.join(root,file),'utf8'),{exists:target=>existsSync(path.join(root,target))}))}
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)) {

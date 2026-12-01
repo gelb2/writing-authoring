@@ -100,3 +100,12 @@ test('runtime evidence describes the actual pending consumer and completed revie
  },consume:()=>consumes++})
  await run({task:'저장 안내'});assert.deepEqual(counts,[0,1]);assert.equal(consumes,1)
 })
+
+test('review schema restricts evidence references to the opposite coverage IDs',async()=>{
+ const {makeReviewRequest,reviewRules}=await import('../skills/write-with-voice/scripts/authoring/review.mjs')
+ const request=makeReviewRequest({instructions:'근거를 대조한다.',input:{},candidate:{body:'담당자가 설정합니다.'},rules:reviewRules({constraints:[]},'담당자 역할을 보존한다.')})
+ const sentenceRefs=request.outputSchema.properties.units.items.properties.relatedIds.items.enum
+ const ruleRefs=request.outputSchema.properties.rules.items.properties.relatedIds.items.enum
+ assert.ok(sentenceRefs.includes(request.input.rules[0].id));assert.ok(!sentenceRefs.includes('U001'))
+ assert.ok(ruleRefs.includes('U001'));assert.ok(!ruleRefs.includes('U119'))
+})
