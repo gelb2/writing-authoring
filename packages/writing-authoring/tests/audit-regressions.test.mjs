@@ -39,6 +39,14 @@ test('the audit recognizes indented openings at their original column',()=>{
   assert.equal(findings[0].column,3)
 })
 
+test('the proposal audit flags employer description followed by a generic motivation',()=>{
+  const audit = text => auditText(text, {profile:'proposal'}).findings.map(finding => finding.ruleId)
+  assert.ok(audit('이 회사의 앱은 여러 서비스에 공용 화면을 제공합니다. 이처럼 앱 운영 업무 자체를 맡고 싶어 지원했습니다.').includes('proposal-employer-summary-as-motivation'))
+  assert.ok(audit('이처럼 운영 범위를 넓혀 보고 싶어서 지원했습니다.').includes('proposal-employer-summary-as-motivation'))
+  assert.deepEqual(audit('앱 세 곳에서 인증 요청을 하나의 공용 모듈로 옮겼습니다. 기존 버전을 운영하면서 신버전 출시를 맡았습니다.'), [])
+  assert.equal(auditText('이처럼 운영 범위를 넓혀 보고 싶어 지원했습니다.', {profile:'voice'}).findings.length, 0)
+})
+
 test('the legacy prompt receives the same required writing and review guidance',()=>{
   const system=buildAuthoringPrompt({task:'원고 작성',sources:[{id:'source',text:'자료'}]}).messages[0].content
   assert.match(system,/삭제할 때 사라지는 구체적인/)

@@ -37,6 +37,14 @@
       "message": "인사·지원 선언 대신 관계·프로젝트·담당 범위·확인한 결과로 시작하세요."
     },
     {
+      "id": "proposal-employer-summary-as-motivation",
+      "profiles": [
+        "proposal"
+      ],
+      "pattern": "(?:(?:업무|역할|일)\\s*자체를\\s*맡고\\s*싶(?:어|어서)\\s*지원했|이처럼\\s+[^.!?]{0,110}(?:맡고|넓혀\\s*보고)\\s*싶(?:어|어서)\\s*지원했)",
+      "message": "회사 정보에서 일반적인 지원 희망으로 이어지는지 확인하세요. 지원자가 직접 맡은 일과 내린 결정을 근거로 문단을 다시 쓰세요."
+    },
+    {
       "id": "vague-conclusion",
       "profiles": [
         "public",
