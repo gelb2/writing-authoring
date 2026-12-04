@@ -43,7 +43,9 @@ test('the proposal audit flags employer description followed by a generic motiva
   const audit = text => auditText(text, {profile:'proposal'}).findings.map(finding => finding.ruleId)
   assert.ok(audit('이 회사의 앱은 여러 서비스에 공용 화면을 제공합니다. 이처럼 앱 운영 업무 자체를 맡고 싶어 지원했습니다.').includes('proposal-employer-summary-as-motivation'))
   assert.ok(audit('이처럼 운영 범위를 넓혀 보고 싶어서 지원했습니다.').includes('proposal-employer-summary-as-motivation'))
+  assert.ok(audit('새 버전 개발과 배포 이후 문제 대응을 한 역할로 맡고 싶어 지원했습니다.').includes('proposal-employer-summary-as-motivation'))
   assert.deepEqual(audit('앱 세 곳에서 인증 요청을 하나의 공용 모듈로 옮겼습니다. 기존 버전을 운영하면서 신버전 출시를 맡았습니다.'), [])
+  assert.deepEqual(audit('새 버전을 출시하고 배포 뒤 발견한 재연결 오류를 수정했습니다.'), [])
   assert.equal(auditText('이처럼 운영 범위를 넓혀 보고 싶어 지원했습니다.', {profile:'voice'}).findings.length, 0)
 })
 
