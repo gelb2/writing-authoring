@@ -1,7 +1,8 @@
 import {openingFence, closesFence} from './markdown.mjs'
 // Preserve offsets and never rewrite source. Ignore Markdown syntax/data, not its prose.
-function proseLines(text) {
-  let fence = null, yaml = text.startsWith('---\n') || text.startsWith('---\r\n')
+export function proseLines(text) {
+  // An unclosed first divider is ordinary Markdown, not metadata.
+  let fence = null, yaml = /^---\r?\n(?:[^]*?\r?\n)?(?:---|\.\.\.)[^\S\n]*(?:\r?\n|$)/.test(text)
   return text.split(/\r?\n/).map((line, index) => {
     if (yaml) { if (index > 0 && /^(---|\.\.\.)\s*$/.test(line)) yaml = false; return '' }
     if (fence) { if (closesFence(line, fence)) fence=null; return '' }

@@ -4,6 +4,8 @@ function pass(request: {input:{units:Array<{id:string}>;rules:Array<{id:string}>
 import {createAuthoringWorkflow,prepareAuthoring} from 'writing-authoring-kit';
 import {compilePolicy} from 'writing-authoring-kit/core';
 import {auditTextWithRules} from 'writing-authoring-kit/audit';
+import {inspectText,validateRulePack} from 'writing-authoring-kit/rules';
+void inspectText('문구',[validateRulePack({schemaVersion:1,id:'host',rules:[{id:'name',pattern:'이름',message:'확인'}]})]);
 import {prepareAuthoring as pure} from 'writing-authoring-kit/authoring';
 import {readStyleSources} from 'writing-authoring-kit/styles';
 import {createAuthoringWorkflow as workflow} from 'writing-authoring-kit/workflow';

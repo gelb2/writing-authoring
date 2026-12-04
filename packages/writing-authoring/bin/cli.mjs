@@ -6,6 +6,8 @@ import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import path from 'node:path'
 import {lifecycle} from './lifecycle.mjs'
+import {gitHook} from './git-hook.mjs'
+import {checkProject} from '../skills/write-with-voice/scripts/adapters/project-rules.mjs'
 import {main as auditMain} from '../skills/write-with-voice/scripts/audit.mjs'
 const root=fileURLToPath(new URL('../',import.meta.url))
 try{
@@ -38,7 +40,27 @@ try{
    }
   }
   console.log(JSON.stringify(result,null,2))
- }else if(['--help','help',undefined].includes(cmd))console.log('writing-authoring audit FILE [--profile public|report|proposal|voice] [--json]\nwriting-authoring prepare-project CONTEXT.json CONFIG.json\nwriting-authoring prepare CONTEXT.json\nwriting-authoring prompt CONTEXT.json\nwriting-authoring install --client codex|claude --target DIRECTORY\nwriting-authoring configure --target DIRECTORY [--on-conflict package-default|block] [--on-question continue|block]\nwriting-authoring doctor|adopt|update|rollback|uninstall --client codex|claude --target DIRECTORY [--dry-run]')
+ }else if(['install-hook','remove-hook'].includes(cmd)){
+  if(args.length!==3||args[1]!=='--target')throw new Error(`Usage: ${cmd} --target DIRECTORY`)
+  console.log(JSON.stringify(gitHook(cmd,path.resolve(args[2])),null,2))
+ }else if(cmd==='check'){
+  const options={files:[]};let json=false
+  for(let i=1;i<args.length;i++){
+   if(args[i]==='--staged')options.staged=true
+   else if(args[i]==='--json')json=true
+   else if(args[i]==='--target'&&args[i+1])options.baseDir=path.resolve(args[++i])
+   else if(args[i].startsWith('-'))throw new Error('Unknown option: '+args[i])
+   else options.files.push(args[i])
+  }
+  if(options.staged&&options.files.length)throw new Error('Use --staged or file names, not both')
+  const result=checkProject(options)
+  if(json)console.log(JSON.stringify(result,null,2))
+  else {
+   for(const f of result.findings)console.log(`${f.path}:${f.line} [${f.severity}] ${f.message} (${f.excerpt}) ${f.ruleId}`)
+   console.log(`문구 검사: 파일 ${result.checked}개, 지적 ${result.findings.length}개`)
+  }
+  process.exitCode=result.blocked?1:0
+ }else if(['--help','help',undefined].includes(cmd))console.log('writing-authoring audit FILE [--profile public|report|proposal|voice] [--json]\nwriting-authoring prepare-project CONTEXT.json CONFIG.json\nwriting-authoring prepare CONTEXT.json\nwriting-authoring prompt CONTEXT.json\nwriting-authoring install --client codex|claude --target DIRECTORY\nwriting-authoring configure --target DIRECTORY [--on-conflict package-default|block] [--on-question continue|block]\nwriting-authoring check [--staged | FILE...] [--target DIRECTORY] [--json]\nwriting-authoring install-hook|remove-hook --target DIRECTORY\nwriting-authoring doctor|adopt|update|rollback|uninstall --client codex|claude --target DIRECTORY [--dry-run]')
  else if(cmd==='--version')console.log(JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).version)
  else process.exitCode=auditMain(args)
 }catch(error){console.error(error.message);process.exitCode=2}

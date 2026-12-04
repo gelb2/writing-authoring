@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "defensive-claims",
+  "description": "측정·검사 결과에 덧붙인 작성자의 변명",
+  "rules": [
+    {
+      "id": "screenshot-disclaimer",
+      "pattern": "(?:화면\\s*)?전체(?:를\\s*찍은)?\\s*스크린샷은\\s*아니",
+      "message": "캡션에는 화면에 보이는 것을 쓰세요."
+    },
+    {
+      "id": "measurement-disclaimer",
+      "pattern": "(?:측정|성능|수치|FPS|fps|시간)[^.!?]{0,30}(?:사용|환산|해석)하지\\s*않(?:는다|았다|습니다|았습니다)",
+      "message": "측정 대상과 조건을 직접 쓰세요."
+    },
+    {
+      "id": "verdict-disclaimer",
+      "pattern": "(?:검증했다고\\s*표시|통과로\\s*판정|이내라고\\s*표현|성공이라고\\s*(?:말|표현)?)\\s*하지\\s*않",
+      "message": "확인한 결과를 쓰세요."
+    },
+    {
+      "id": "scope-disclaimer",
+      "pattern": "했다는\\s*뜻은\\s*아니",
+      "message": "확인한 범위를 쓰세요."
+    },
+    {
+      "id": "promise-disclaimer",
+      "pattern": "약속하지\\s*않(?:는다|습니다)|확대하지\\s*않습니다",
+      "message": "실제 조건과 비용을 쓰세요."
+    }
+  ]
+}

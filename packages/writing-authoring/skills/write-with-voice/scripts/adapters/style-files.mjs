@@ -29,9 +29,12 @@ export function readStyleSources(refs = [], { baseDir = process.cwd() } = {}) {
     if (ref.section !== undefined && (typeof ref.section !== 'string' || !ref.section.trim())) throw new Error('Invalid section')
     const file=realpathSync(path.resolve(baseDir,ref.path))
     if (!statSync(file).isFile() || statSync(file).size>262144) throw new Error('Style source must be a file <=256 KiB')
+    // This label is sent to the model, so it must not reveal where the project is stored.
+    const relative=path.relative(realpathSync(baseDir),file)
+    const label=path.isAbsolute(relative)?path.basename(file):relative.split(path.sep).join('/')
     const raw=readFileSync(file), hash=createHash('sha256').update(raw).digest('hex')
     if (ref.sha256 !== undefined && ref.sha256 !== hash) throw new Error(`Style hash mismatch: ${ref.path}`)
-    const text=raw.toString('utf8'), provenance={path:file,sha256:hash,section:ref.section ?? null}
+    const text=raw.toString('utf8'), provenance={path:label,sha256:hash,section:ref.section ?? null}
     if (ref.kind==='pack') {
       const pack=JSON.parse(text)
       const allowed=['schemaVersion','id','instructions','voice','examples','scope']
@@ -41,6 +44,6 @@ export function readStyleSources(refs = [], { baseDir = process.cwd() } = {}) {
     }
     const content=ref.section ? section(text,ref.section) : text.trim()
     if (!content) throw new Error('Empty style source')
-    return {schemaVersion:1,id:ref.id ?? file+(ref.section ? '#'+ref.section : ''),priority:ref.priority ?? 20,scope:ref.scope,instructions:[content],voice:{},examples:[],provenance}
+    return {schemaVersion:1,id:ref.id ?? label+(ref.section ? '#'+ref.section : ''),priority:ref.priority ?? 20,scope:ref.scope,instructions:[content],voice:{},examples:[],provenance}
   })
 }

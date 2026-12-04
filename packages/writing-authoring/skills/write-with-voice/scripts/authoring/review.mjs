@@ -18,7 +18,7 @@ export function reviewRules(policy,task,textContracts={}) {
         heading=line
         if(source!=='current-request')continue
       }
-      if(!line.trim()||/^---\s*$|^(name|description):|^\|[\s:|-]+\|$/.test(line))continue
+      if(!line.trim()||/^---\s*$|^\|[\s:|-]+\|$/.test(line)||source!=='current-request'&&/^(name|description):/.test(line))continue
       const value=line.trim(), key=ruleFingerprint(JSON.stringify([source,heading,value]))
       const occurrence=(ids.get(key)??0)+1
       ids.set(key,occurrence)

@@ -1,6 +1,6 @@
 {
   "name": "writing-authoring-kit",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "description": "근거와 사용자 목소리를 보존하는 한국어 글쓰기 스킬·검사 도구",
   "type": "module",
   "private": false,
@@ -14,6 +14,7 @@
   "exports": {
     ".": "./skills/write-with-voice/scripts/core.mjs",
     "./core": "./skills/write-with-voice/scripts/core/policy.mjs",
+    "./rules": "./skills/write-with-voice/scripts/core/rule-packs.mjs",
     "./audit": "./skills/write-with-voice/scripts/core/audit.mjs",
     "./authoring": "./skills/write-with-voice/scripts/authoring/prepare.mjs",
     "./styles": "./skills/write-with-voice/scripts/adapters/style-files.mjs",

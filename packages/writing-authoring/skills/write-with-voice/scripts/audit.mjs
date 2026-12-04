@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-import { readFileSync } from 'node:fs'
+import { readFileSync, realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { prepareAuthoring, auditText, buildAuthoringPrompt } from './core.mjs'
+import { validateCheck } from './adapters/project-rules.mjs'
 export function main(args) {
   const [command,...rest]=args
   if(command==='prepare-project'){
@@ -10,7 +11,8 @@ export function main(args) {
     const context=JSON.parse(readFileSync(rest[0],'utf8'))
     const configFile=path.resolve(rest[1]), config=JSON.parse(readFileSync(configFile,'utf8'))
     if(context.styleSources!==undefined)throw new Error('Use config styleSources with prepare-project; use prepare for inline references')
-    if(!config || Array.isArray(config) || Object.keys(config).some(k=>k!=='styleSources'))throw new Error('Invalid project configuration')
+    if(!config || Array.isArray(config) || Object.keys(config).some(k=>!['styleSources','check'].includes(k)))throw new Error('Invalid project configuration')
+    if(config.check!==undefined)validateCheck(config.check)
     const result=prepareAuthoring({...context,styleSources:config.styleSources ?? []},{baseDir:path.dirname(configFile)})
     console.log(JSON.stringify(result,null,2));return result.policy.ready ? 0 : 1
   }
@@ -42,6 +44,6 @@ export function main(args) {
   }
   return results.some(r=>r.requiresReview)?1:0
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+if(process.argv[1]&&realpathSync(process.argv[1])===realpathSync(fileURLToPath(import.meta.url))){
   try{process.exitCode=main(process.argv.slice(2))}catch(error){console.error(error.message);process.exitCode=2}
 }

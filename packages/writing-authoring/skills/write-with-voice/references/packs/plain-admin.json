@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "plain-admin",
+  "description": "관리자 화면과 보고서에 남은 개발 용어",
+  "rules": [
+    {
+      "id": "canon",
+      "pattern": "(?<!수)정본",
+      "message": "자료·설정·공통 규칙처럼 대상을 바로 쓰세요."
+    },
+    {
+      "id": "knowledge-copy",
+      "pattern": "지식본",
+      "message": "답변 자료라고 쓰세요."
+    },
+    {
+      "id": "evidence-chain",
+      "pattern": "근거\\s*사슬",
+      "message": "원문과 연결 자료라고 쓰세요."
+    },
+    {
+      "id": "fact-packet",
+      "pattern": "사실\\s*패킷",
+      "message": "확인한 자료라고 쓰세요."
+    },
+    {
+      "id": "snapshot",
+      "pattern": "snapshot|스냅샷",
+      "message": "저장본이나 답변 자료라고 쓰세요."
+    },
+    {
+      "id": "revision",
+      "pattern": "revision",
+      "message": "작업본·수정본·완성본 번호로 쓰세요."
+    },
+    {
+      "id": "publication-state",
+      "pattern": "활성\\s*publication",
+      "message": "현재 공개본이라고 쓰세요."
+    },
+    {
+      "id": "pipeline",
+      "pattern": "파이프라인",
+      "message": "수집·작성·게시처럼 실제 업무를 쓰세요."
+    },
+    {
+      "id": "webhook",
+      "pattern": "webhook|웹훅",
+      "message": "알림 받을 곳이나 알림 채널로 쓰세요."
+    },
+    {
+      "id": "fallback",
+      "pattern": "fallback|폴백",
+      "message": "예비 사진이나 대체 동작으로 쓰세요."
+    },
+    {
+      "id": "immutable",
+      "pattern": "불변",
+      "message": "변경할 수 없는 기록이라고 쓰세요."
+    },
+    {
+      "id": "hash",
+      "pattern": "\\bhash\\b|해시",
+      "message": "내용 확인값이라고 쓰세요."
+    },
+    {
+      "id": "bytes",
+      "pattern": "\\bbytes?\\b",
+      "message": "바이트라고 쓰세요."
+    },
+    {
+      "id": "hero",
+      "pattern": "\\bhero\\b",
+      "message": "대표 사진이라고 쓰세요."
+    },
+    {
+      "id": "masthead",
+      "pattern": "masthead",
+      "message": "상단 제목이나 제호로 쓰세요."
+    },
+    {
+      "id": "database",
+      "pattern": "\\bDB\\b",
+      "message": "데이터베이스나 운영 데이터로 쓰세요."
+    },
+    {
+      "id": "legacy",
+      "pattern": "레거시",
+      "message": "이전 자료나 기존 방식으로 쓰세요."
+    },
+    {
+      "id": "crud",
+      "pattern": "\\bCRUD\\b",
+      "message": "추가·수정·삭제처럼 실제 동작을 쓰세요."
+    },
+    {
+      "id": "queue",
+      "pattern": "(?:편집|작업)\\s*Queue",
+      "message": "대기 목록이라고 쓰세요."
+    },
+    {
+      "id": "slug",
+      "pattern": "슬러그",
+      "message": "주소 이름이라고 쓰세요."
+    },
+    {
+      "id": "field-diff",
+      "pattern": "필드\\s*diff",
+      "message": "바뀐 항목이라고 쓰세요."
+    }
+  ]
+}

@@ -19,6 +19,7 @@
 |---|---|
 | writing-authoring-kit | Node API와 이전 API 호환 |
 | /core | 정책 합성 |
+| /rules | 규칙팩 검증과 문구 검사 |
 | /audit | 규칙을 전달받는 문구 검사 |
 | /authoring | 의존성을 주입하는 입력 준비 |
 | /document | 장문 분할·재결합과 작성·검토 실행 |

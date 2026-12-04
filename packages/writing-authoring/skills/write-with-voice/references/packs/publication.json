@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "publication",
+  "description": "공개 글과 화면에 드러난 내부 운영 설명과 상투적 편집 문구",
+  "rules": [
+    {
+      "id": "admin-approval",
+      "pattern": "관리자\\s*(?:검수|승인)",
+      "message": "관리자의 검수·승인 절차를 공개 문구에서 빼세요."
+    },
+    {
+      "id": "publishing-state",
+      "pattern": "게시\\s*(?:승인|상태)",
+      "message": "게시 승인과 상태 설명을 공개 문구에서 빼세요."
+    },
+    {
+      "id": "automatic-publishing",
+      "pattern": "자동\\s*게시",
+      "message": "자동 게시 정책을 공개 문구에서 빼세요."
+    },
+    {
+      "id": "review-state",
+      "pattern": "검수\\s*(?:상태|완료|전|후|페이지|경로|종료)",
+      "message": "검수 과정 대신 독자가 볼 내용을 쓰세요."
+    },
+    {
+      "id": "source-storage",
+      "pattern": "원문\\s*URL",
+      "message": "원문 저장 과정을 설명하지 말고 출처 링크를 다세요."
+    },
+    {
+      "id": "future-chatbot",
+      "pattern": "향후\\s*챗봇",
+      "message": "내부 처리 계획을 공개 문구에서 빼세요."
+    },
+    {
+      "id": "player-implementation",
+      "pattern": "개인정보\\s*보호\\s*강화\\s*플레이어",
+      "message": "플레이어 구현 설명 대신 영상 내용을 쓰세요."
+    },
+    {
+      "id": "meaning-disclaimer",
+      "pattern": "그\\s*자체로[^.!?。]*뜻하지\\s*않",
+      "message": "면책 대신 확인한 사실을 쓰세요."
+    },
+    {
+      "id": "completion-disclaimer",
+      "pattern": "완료\\s*여부[^.!?。]*(?:판정|미표기)",
+      "message": "판정 방식 대신 현재 상태를 쓰세요."
+    },
+    {
+      "id": "operating-principle",
+      "pattern": "운영\\s*원칙",
+      "message": "내부 운영 원칙을 공개 문구에서 빼세요."
+    },
+    {
+      "id": "collection-process",
+      "pattern": "수집과\\s*게시",
+      "message": "수집·게시 과정을 공개 문구에서 빼세요."
+    },
+    {
+      "id": "generic-editorial",
+      "pattern": "살펴본다|정리한다|의미가\\s*있다|주목된다|기대된다|시사한다",
+      "message": "새 사실이 없는 편집 문구인지 확인하세요.",
+      "severity": "review"
+    }
+  ]
+}

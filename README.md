@@ -1,6 +1,6 @@
 # Writing Authoring
 
-[![Version 0.10.1](https://img.shields.io/badge/version-0.10.1-blue)](packages/writing-authoring/CHANGELOG.md)
+[![Version 0.11.0](https://img.shields.io/badge/version-0.11.0-blue)](packages/writing-authoring/CHANGELOG.md)
 [![MIT License](https://img.shields.io/badge/license-MIT-green)](packages/writing-authoring/LICENSE)
 [![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-339933?logo=nodedotjs&logoColor=white)](docs/user/INSTALLATION.md)
 [![JavaScript ESM](https://img.shields.io/badge/JavaScript-ESM-F7DF1E?logo=javascript&logoColor=black)](docs/user/USAGE.md)
@@ -9,7 +9,7 @@
 [![macOS tested](https://img.shields.io/badge/macOS-tested-555555)](docs/user/ARCHITECTURE.md)
 [![npm](https://img.shields.io/npm/v/writing-authoring-kit?logo=npm)](docs/user/INSTALLATION.md)
 
-npm의 공개 버전은 [0.10.0](https://www.npmjs.com/package/writing-authoring-kit/v/0.10.0)입니다. [0.10.1 수정판](https://github.com/gelb2/writing-authoring/releases/tag/v0.10.1)은 GitHub에서 받을 수 있으며, 이 문서의 0.10.1 npm 설치 명령은 레지스트리에 게시한 뒤 사용할 수 있습니다.
+npm의 공개 버전은 [0.10.0](https://www.npmjs.com/package/writing-authoring-kit/v/0.10.0)입니다. [0.10.1 수정판](https://github.com/gelb2/writing-authoring/releases/tag/v0.10.1)은 GitHub에서 받을 수 있으며, 이 문서의 0.11.0 npm 설치 명령은 레지스트리에 게시한 뒤 사용할 수 있습니다.
 
 웹·앱 문구와 원고를 쓰기 전에 글쓰기 규칙을 전달하는 스킬과 JavaScript 라이브러리입니다. 프로젝트의 문체와 사실은 유지하고, 요청하지 않은 면책과 반복 설명은 덜어내도록 지시합니다.
 
@@ -39,7 +39,7 @@ npm 패키지는 `writing-authoring-kit`입니다. 공개 소스와 릴리스는
 Claude·Codex에 글이나 화면 작성을 맡기려면 먼저 아래와 같이 npm 패키지를 설치해 스킬 설치 명령을 준비합니다.
 
 ```sh
-npm install --save-dev writing-authoring-kit@0.10.1
+npm install --save-dev writing-authoring-kit@0.11.0
 npx --no-install writing-authoring install --client codex --target .
 ```
 
@@ -56,7 +56,7 @@ Claude에서는 `--client claude`를 사용해 주세요. 설치 후 새 세션�
 기사·보고서·UI 문구를 자동으로 만드는 프로그램을 개발할 때 사용하는 Node.js 라이브러리입니다. 프로그램 실행 시 사용하는 의존성으로 설치합니다.
 
 ```sh
-npm install writing-authoring-kit@0.10.1
+npm install writing-authoring-kit@0.11.0
 ```
 
 작성 지침 준비 → 작성 → 조건·의미 검토 → 필요 시 재작성 → 화면 표시·파일 저장 순서로 연결합니다. `write`는 기존 모델 호출을, `consume`은 완성된 문자열을 사용하는 코드를 받습니다.

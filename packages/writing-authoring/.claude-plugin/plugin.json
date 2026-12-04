@@ -1,6 +1,6 @@
 {
   "name": "writing-authoring",
-  "version": "0.10.1",
+  "version": "0.11.0",
   "description": "근거와 사용자 목소리를 보존하는 한국어 글쓰기·문구 검토 도구",
   "license": "MIT",
   "skills": "./skills/"

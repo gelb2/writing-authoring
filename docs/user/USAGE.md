@@ -74,6 +74,58 @@ writing-authoring prepare-project context.json .writing-authoring.json
 
 프로필은 `public`, `report`, `proposal`, `voice`입니다. 종료 코드는 지적 없음 `0`, 검토할 표현 있음 `1`, 입력 오류 `2`입니다. 검사기는 알려진 표현을 찾아 위치와 이유를 반환합니다. 원문은 수정하지 않습니다.
 
+## 프로젝트 규칙을 강제하기
+
+프로젝트 루트의 `.writing-authoring.json`에 사용할 규칙팩과 파일을 지정합니다.
+
+```json
+{
+  "check": {
+    "packs": ["./writing-rules.json"],
+    "surfaces": {"proposal": ["resume", "proposal"]},
+    "targets": [
+      {"files": ["src/app/**/*.tsx"], "exclude": ["src/app/admin/**"], "packs": ["publication"]},
+      {"files": ["src/app/admin/**/*.tsx"], "packs": ["plain-admin"]}
+    ],
+    "allow": [
+      {"rule": "publication/admin-approval", "contains": "관리자 승인을 요청하세요", "reason": "실제 가입 절차"}
+    ]
+  }
+}
+```
+
+`packs`는 모든 대상에 적용합니다. `surfaces`는 작성 실행기가 해당 매체의 글을 쓸 때 추가합니다. 기본 규칙팩은 다음과 같습니다.
+
+| 이름 | 찾는 문구 |
+|---|---|
+| publication | 공개 글에 드러난 내부 운영 설명 |
+| plain-admin | 관리자 화면에 남은 개발 용어 |
+| resume | 지원서에 지어낸 동기와 포부 |
+| proposal | 제안서의 상투적인 약속과 일반 절차 |
+| defensive-claims | 측정·검사 결과에 덧붙인 변명 |
+| plain-korean | 어색하거나 뜻이 드러나지 않는 표현 |
+
+회사 이름이나 제품 용어처럼 공개하지 않을 규칙은 프로젝트의 JSON 파일에 둡니다.
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "my-project",
+  "rules": [
+    {"id": "old-name", "pattern": "옛 서비스명", "message": "새 서비스명을 쓰세요.", "severity": "block"}
+  ]
+}
+```
+
+`block`은 검사를 실패시키고 `review`는 지적만 출력합니다. 소스 파일에서는 한글이 포함된 문자열과 화면 텍스트를 검사합니다. 주석과 영문 문자열은 검사하지 않습니다.
+
+```sh
+npm exec -- writing-authoring check
+npm exec -- writing-authoring install-hook --target .
+```
+
+기존 pre-commit 훅이나 `core.hooksPath`가 있으면 설치기는 파일을 바꾸지 않고 추가할 명령을 알려 줍니다. CI에서는 `check`를 실행하세요.
+
 ## 화면 문자열 조건과 리소스
 
 ```js
