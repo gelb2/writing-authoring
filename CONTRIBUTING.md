@@ -4,7 +4,7 @@
 
 동작을 바꾸는 수정에는 재현 입력과 예상 결과를 적어 주세요. 문체 검사에는 문제 문장뿐 아니라 그대로 통과해야 할 문장도 넣습니다. 설치기를 수정할 때는 관리 대상 밖의 파일이 바뀌지 않는지 확인합니다.
 
-패키지 작업을 이어받을 때는 [인수인계](docs/maintainers/HANDOVER.md)에서 현재 상태를 확인해 주세요. 실제 모델 검사와 비공개 게시 명령은 [검사·배포 절차](docs/maintainers/OPERATIONS.md)에 있습니다.
+패키지 작업을 이어받을 때는 [인수인계](docs/maintainers/HANDOVER.md)에서 현재 상태를 확인해 주세요. 실제 모델 검사와 게시 명령은 [검사·배포 절차](docs/maintainers/OPERATIONS.md)에 있습니다.
 
 문서를 바꿀 때는 [정본과 갱신 순서](docs/maintainers/DOCUMENTS.md)를 따릅니다. 사용자 문서는 패키지 안의 정본을 수정하고 같은 이름의 `docs/user/` 사본을 맞춥니다. 배포 검사는 두 폴더의 Markdown 목록과 내용을 대조합니다.
 

@@ -2,7 +2,7 @@
 
 ## 새 체크아웃
 
-저장소 루트에서 실행한다. Node.js 20 이상, npm, Git이 필요하다. GitHub 비공개 자산을 받을 때는 해당 저장소에 접근 가능한 gh 인증을 사용한다.
+저장소 루트에서 실행한다. Node.js 20 이상, npm, Git이 필요하다. 릴리스를 게시할 때는 gh 인증을 사용한다.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -82,7 +82,7 @@ node scripts/prepare-platform-fixtures.mjs
 1. 변경을 끝내고 npm run release:version -- <version>으로 버전을 맞춘다. CHANGELOG와 LIFECYCLE, 인수인계의 현재 상태를 갱신한다. 이 문서의 현재·이전 tarball 예제도 맞춘다.
 2. npm test, release:build, 이전 tarball을 지정한 release:verify를 실행한다. 동작 변경에 해당하는 실제 모델·플랫폼 검사를 추가한다. 검사 결과가 준비되면 독립 최종검수를 수행한다.
 3. Git 차이와 제작자의 변 보존을 확인하고 커밋·push한다. 릴리스는 해당 소스 커밋을 가리킨다.
-4. gh release create로 새 태그에 tgz, 두 ZIP, SHA256SUMS를 올린다. 공개 배포용 저장소에서 릴리스를 게시한다. 비공개 개발 이력과 원본 자료를 복사하지 않는다.
+4. gh release create로 새 태그에 tgz, 두 ZIP, SHA256SUMS를 올린다. 원본 프로젝트 자료를 포함하지 않는다.
 5. 새 폴더로 배포 자산을 다시 내려받아 모든 해시를 검증한다. 받은 tgz를 별도 소비 폴더에 설치한다. 그 폴더에 내용이 `해요체로 쓴다.`인 voice.md를 만들고 scripts/release-consumer.mjs를 check.mjs로 복사한다. 소비 폴더를 현재 작업 경로로 삼아 node check.mjs를 실행한다. 이 시험은 해당 폴더의 voice.md를 읽는다.
 6. 원격 main·릴리스 대상·공개 상태와 인계 문서를 다시 읽는다. 검사 기록에 버전·자산 해시·명령·결과와 미실행 항목을 남긴다.
 
