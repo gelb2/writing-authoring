@@ -90,11 +90,12 @@ node scripts/prepare-platform-fixtures.mjs
 
 ## npm 게시
 
-`npm whoami --registry=https://registry.npmjs.org`로 게시 계정을 확인한다. 로그인과 2FA 승인은 배포 환경에서 수행한다. 토큰을 저장소나 검증 기록에 넣지 않는다.
+`main`에 새 버전을 합치고 CI가 통과하면 배포 작업을 실행한다. GitHub Actions가 검사한 뒤 npm에 게시하므로 로그인이나 2FA 승인이 필요하지 않다.
 
 ```sh
-npm publish artifacts/release/writing-authoring-kit-0.11.0.tgz --access public --registry=https://registry.npmjs.org/
-npm view writing-authoring-kit@0.11.0 version dist.integrity --registry=https://registry.npmjs.org/
+gh workflow run npm-publish.yml --repo gelb2/writing-authoring --ref main
 ```
+
+npm의 신뢰 게시자는 저장소 `gelb2/writing-authoring`, 파일 `npm-publish.yml`, 환경 `npm-public`으로 등록한다. 저장소 이름이나 파일 이름을 바꾸면 다시 등록한다. 이미 게시한 버전은 건너뛴다.
 
 게시한 압축물의 SHA-512와 레지스트리의 `dist.integrity`를 비교한다. 새 소비 폴더에 레지스트리의 정확한 버전을 설치한 뒤 타입·실행과 스킬 설치를 검사한다. npm 게시와 GitHub 공개 상태는 각각 확인한다.

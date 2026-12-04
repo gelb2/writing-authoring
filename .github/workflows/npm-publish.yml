@@ -1,0 +1,41 @@
+name: Publish to npm
+on: workflow_dispatch
+permissions: {}
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'gelb2/writing-authoring' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm-public
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      # npm exchanges this short-lived identity for publish access, so no token is stored.
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24.15.0
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - name: Build and test the package, including an update from the current npm version
+        run: |
+          npm run release:build
+          previous=$(npm pack writing-authoring-kit@latest --pack-destination "$RUNNER_TEMP" --silent)
+          if [ "$previous" != "writing-authoring-kit-$(node -p 'require("./packages/writing-authoring/package.json").version').tgz" ]; then
+            export WRITING_PREVIOUS_TARBALL="$RUNNER_TEMP/$previous"
+          fi
+          npm run release:verify
+      - name: Publish a version that is not on npm yet
+        run: |
+          version=$(node -p 'require("./packages/writing-authoring/package.json").version')
+          if npm view "writing-authoring-kit@$version" version --prefer-online 2>/dev/null | grep -qx "$version"; then
+            echo "writing-authoring-kit@$version is already published."
+          else
+            npm publish "artifacts/release/writing-authoring-kit-$version.tgz" --access public
+          fi

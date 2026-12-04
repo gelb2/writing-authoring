@@ -9,7 +9,7 @@
 [![macOS tested](https://img.shields.io/badge/macOS-tested-555555)](docs/user/ARCHITECTURE.md)
 [![npm](https://img.shields.io/npm/v/writing-authoring-kit?logo=npm)](docs/user/INSTALLATION.md)
 
-npm의 공개 버전은 [0.10.0](https://www.npmjs.com/package/writing-authoring-kit/v/0.10.0)입니다. [0.10.1 수정판](https://github.com/gelb2/writing-authoring/releases/tag/v0.10.1)은 GitHub에서 받을 수 있으며, 이 문서의 0.11.0 npm 설치 명령은 레지스트리에 게시한 뒤 사용할 수 있습니다.
+최신 공개 버전은 [npm](https://www.npmjs.com/package/writing-authoring-kit)에서 확인할 수 있습니다.
 
 웹·앱 문구와 원고를 쓰기 전에 글쓰기 규칙을 전달하는 스킬과 JavaScript 라이브러리입니다. 프로젝트의 문체와 사실은 유지하고, 요청하지 않은 면책과 반복 설명은 덜어내도록 지시합니다.
 
